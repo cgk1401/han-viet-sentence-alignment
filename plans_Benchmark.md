@@ -1,0 +1,130 @@
+# Kế hoạch Benchmark Đánh giá Phương pháp Dóng hàng Câu Hán – Việt
+
+> Tài liệu này được lập và **đóng băng trước khi cài đặt thuật toán gióng hàng (Bước 5)** nhằm đảm bảo quá trình so sánh giữa **DP thuần độ dài**, **DP + Phiên âm Bridge**, và **BertAlign (LaBSE)** hoàn toàn công bằng, khách quan và bám sát tiêu chuẩn nghiệm thu của [00_docs/Guideline.pdf](00_docs/Guideline.pdf).
+
+---
+
+## 1. Mục tiêu & Nguyên tắc công bằng (Pre-Implementation Lock)
+
+### 1.1. Các phương án đem ra so sánh
+1. **Method A — `DP-Length` (Baseline)**:
+   - Quy hoạch động tối ưu theo tỷ lệ độ dài (`số từ Việt / số chữ Hán`), độ lệch vị trí tương đối trong block, và penalty kiểu ánh xạ (`1-1`, `1-2`, `2-1`, `1-3`, `3-1`, `4-1`).
+2. **Method B — `DP-LexBridge` (DP nâng cao thuần Python)**:
+   - Vẫn chạy DP nhẹ (không cần model AI), nhưng bổ sung tín hiệu đối chiếu **tầng Phiên âm Hán–Việt** (khớp tên riêng, chức danh Phật học, số hiệu, thuật ngữ Hán–Việt giữa `Hán ↔ Phiên âm ↔ Việt`) kết hợp độ dài và vị trí.
+3. **Method C — `BertAlign` (Semantic Alignment với LaBSE)**:
+   - Dùng `bfsujason/bertalign` với embedding đa ngữ `sentence-transformers/LaBSE` (`768` chiều) trên từng cặp block song ngữ đồng bộ, truyền `is_split=True` từ kết quả tách câu sạch ở Bước 4.
+
+### 1.2. Nguyên tắc chống sai lệch / thiên vị
+- **Khóa tập Gold Standard trước khi chạy thử nghiệm**: Không sửa lại Gold Standard theo kết quả đầu ra của bất kỳ phương pháp nào; chỉ chỉnh Gold Standard nếu phát hiện lỗi gõ tay hoặc hiểu nhầm nghĩa nguồn–đích trước khi chấm.
+- **Cùng một đầu vào chuẩn (Bước 3 & Bước 4)**:
+  - Cả 3 phương pháp đều nhận **cùng danh sách block đồng bộ từ Bước 3** và **cùng danh sách câu đã tách từ Bước 4**.
+  - Lưu ý: Tầng `phienam_text` chỉ dùng cho **Method B** trong hàm tính điểm nội bộ; **tuyệt đối không xuất Phiên âm vào kết quả cặp Hán–Việt cuối cùng** ở cả 3 phương pháp.
+- **Không điều chỉnh tham số riêng cho từng block test**: Các siêu tham số (penalty, `opt_ratio`, trọng số bridge, `max_align`, `skip`) được đặt cố định trên toàn bộ tài liệu (hoặc chỉnh trên tập phát triển riêng ngoài tập test).
+
+---
+
+## 2. Đặc điểm dữ liệu nền hiện có (sau Bước 2)
+
+Từ [q5_decoded.txt](data_processed/02_decoded_txt/q5_decoded.txt) (`144,846` ký tự) và [q6_decoded.txt](data_processed/02_decoded_txt/q6_decoded.txt) (`112,439` ký tự):
+- **Quyển 5**: `52` mốc Anchor CBETA duy nhất:
+  - `34` mốc xuất hiện `>= 3` lần (đồng bộ đủ 3 luồng Hán – Phiên âm – Việt).
+  - `18` mốc chỉ xuất hiện `1` lần (mốc con nằm bên trong một mục lớn mà vế Việt dịch gộp vào mục trước).
+- **Quyển 6**: `24` mốc Anchor CBETA duy nhất:
+  - `20` mốc xuất hiện `>= 3` lần (đồng bộ đủ 3 luồng).
+  - `1` mốc xuất hiện `2` lần (`[1148b25]`).
+  - `3` mốc chỉ xuất hiện `1` lần (`[1147b16]`, `[1147b17]`, `[1147c06]`).
+
+> **Hệ quả bắt buộc cho Bước 3**: Các mốc con chỉ xuất hiện ở 1 vế phải được gom vào block đồng bộ cha trước khi tách câu và benchmark, bảo đảm **100% block benchmark có đủ cả hai vế Hán và Dịch Việt**.
+
+---
+
+## 3. Thiết kế Tập Gold Standard Benchmark (`benchmark/gold_pairs.json` / `.tsv`)
+
+### 3.1. Chiến lược chọn mẫu phân tầng (Stratified Sampling)
+Chọn **6 block đại diện** phủ đủ cả Quyển 5 và Quyển 6, từ dễ đến khó (ước lượng tổng cộng ~`150–250` cặp câu chuẩn), tách riêng 2 nhóm vai trò:
+- **Dev Set (2 block — dùng kiểm tra bug & tinh chỉnh siêu tham số chung)**:
+  1. **Q5 Ngắn – Chuẩn**: `[1139a12]` (~`81` chữ Hán) — văn xuôi quy tắc ngắn, kiểm tra `1-1` / `1-2`.
+  2. **Q6 Ngắn – Mở đầu**: `[1143b12]` (*Tọa tham*, ~`182` chữ Hán) — có ký tự CJK tương thích ở Q6, thuật ngữ chức danh Tăng đoàn (`Đường ty hành giả`, `Thủ tọa`, `Trụ trì`), có chú thích trong ngoặc `(...)`.
+- **Blind Test Set (4 block — KHÓA CỨNG, chỉ chạy 1 lần khi chấm điểm so sánh)**:
+  3. **Q5 Trung bình – Có trích dẫn kinh & Phạn ngữ**: `[1139c04]` (~`148` chữ Hán) hoặc `[1139a28]` (~`316` chữ Hán) — kiểm tra độ bền khi có tên riêng/thuật ngữ chuyển âm và cấu trúc câu dài.
+  4. **Q5 Khó – Gộp mốc con đa đoạn**: `[1141a25]` (gom cả `[1141a26]`, `[1141a27]`, `[1141a28]`) — kiểm tra khả năng không bị trôi lệch khi block Việt gộp nhiều đoạn con Hán.
+  5. **Q6 Trung bình – Nghi lễ phức hợp**: `[1148a25]` (~`421` chữ Hán) hoặc `[1148b18]` — câu dài, nhiều phép liệt kê nghi thức, dịch ý và đảo vế.
+  6. **Q6 Khó – Điều khoản đánh số & văn vần/chú ngữ**: Trích 1 phần chuẩn (hoặc trọn block) của `[1144b16]` (*Nhật dụng quĩ phạm*, có danh sách `1., 2., ...`, bài kệ, chú ngữ Phạn) hoặc `[1146b10]` (có 2 mốc con `[1147b16]`, `[1147b17]`).
+
+### 3.2. Quy trình tạo Gold Standard thủ công
+1. Sau khi hoàn thành **Bước 3** (có các block đồng bộ sạch) và **Bước 4** (có câu Hán & câu Việt đã tách sạch), xuất riêng 6 block trên ra file bảng chấm tay `benchmark/raw_to_annotate/`.
+2. Người thực hiện tự ghép cặp chuẩn **Hán ↔ Việt** cho từng block dựa trên:
+   - Đối chiếu trực tiếp nghĩa câu Hán, Phiên âm Hán–Việt và Dịch nghĩa Việt.
+   - Quy tắc của [Guideline.pdf](00_docs/Guideline.pdf) (Mục 3.1 & Mục 6): ưu tiên đơn vị nhỏ nhất có nghĩa đầy đủ (`1-1`, `1-n`, `n-1`, chỉ dùng `n-m` khi bản dịch tái cấu trúc mạnh).
+   - Bảo đảm mỗi câu trong block xuất hiện đúng 1 lần theo thứ tự tuyến tính (trừ khi thật sự có câu thiếu/thừa trong bản dịch thì gắn nhãn `1-0` hoặc `0-1` để đo riêng).
+3. Lưu kết quả chuẩn hóa vào `benchmark/gold_set.json` với định dạng mỗi cặp:
+   ```json
+   {
+     "block_id": "[1143b12]",
+     "volume": 6,
+     "han_indices": [0, 1, 2],
+     "viet_indices": [0],
+     "type": "3-1",
+     "han": "...",
+     "viet": "..."
+   }
+   ```
+   *(Việc lưu kèm `han_indices` và `viet_indices` dựa trên mảng câu của Bước 4 giúp tính tự động **Precision / Recall / F1 theo cặp** chính xác tuyệt đối, không bị lệch do dấu cách.)*
+
+---
+
+## 4. Bộ Chỉ số Đánh giá (Evaluation Metrics)
+
+### 4.1. Chỉ số chính (tự động từ `han_indices` và `viet_indices`)
+1. **Strict Pair Exact Match (`P / R / F1`)**:
+   - Một cặp dự đoán `(H_idx_set, V_idx_set)` được tính là **đúng tuyệt đối** khi khớp cả tập chỉ số Hán lẫn tập chỉ số Việt với Gold Standard.
+   - Đây là chỉ số khắt khe nhất để phân định độ chính xác ranh giới câu giữa DP và BertAlign.
+2. **Alignment Error Rate theo Guideline (`Guideline Error Rate`)**:
+   - Chấm mẫu đầu ra theo đúng 3 loại lỗi của `Guideline.pdf` (Mục 7–8):
+     - `OMISSION`: Vế Việt bỏ sót ý quan trọng của vế Hán.
+     - `ADDITION`: Vế Việt chứa thêm nội dung của câu/đoạn khác.
+     - `MISSING`: Cặp bị khuyết một vế (`1-0`, `0-1`) hoặc bỏ sót đoạn nguồn khỏi đầu ra.
+   - Công thức: `Tỷ lệ lỗi = Số cặp lỗi / Tổng số cặp kiểm tra` (Ngưỡng nghiệm thu `<= 30%`, mục tiêu an toàn `<= 20%`).
+3. **Sentence Coverage (`Độ phủ câu`)**:
+   - Tỷ lệ `%` số câu Hán và số câu Việt ở Bước 4 được đưa vào bảng kết quả cuối (mục tiêu `100%`, `0` cặp rỗng).
+4. **Mapping Type Distribution (`1-1`, `1-n`, `n-1`, `n-m`)**:
+   - Kiểm tra xem thuật toán có lạm dụng `n-m` hoặc gom cục quá dài hay không.
+
+### 4.2. Chỉ số vận hành (chi phí thực thi)
+- **Thời gian chạy toàn văn (Wall-clock time)** trên cùng máy (hoặc ghi rõ CPU vs Colab GPU).
+- **Dung lượng môi trường / độ phức tạp cài đặt & khả năng tái lập** (phải cài ~`2 GB` model vs `0 MB` thuần Python).
+
+---
+
+## 5. Kịch bản Thực thi & Tiêu chí Chốt Phương án
+
+### Trình tự các bước thực hiện tiếp theo
+1. **Bước 3 (`src/03_parse_sections.py`)**: Bóc tách 3 luồng Hán – Phiên âm – Việt, xử lý các mốc con để tạo bộ block đồng bộ `100%` đủ 2 vế; kiểm tra toàn văn 76 mốc.
+2. **Bước 4 (`src/04_segment_sentences.py`)**: Tách câu Hán & câu Việt sạch (không cắt vụn theo dấu phẩy một cách máy móc); kiểm tra tỷ lệ số câu trên từng block.
+3. **Tạo & khóa Benchmark (`benchmark/gold_set.json`)**: Thực hiện gán nhãn tay 2 block Dev + 4 block Test dựa trên output cố định của Bước 3–4.
+4. **Chạy benchmark 3 phương pháp** (`Method A: DP-Length`, `Method B: DP-LexBridge`, `Method C: BertAlign`) qua một script chấm điểm chung `benchmark/evaluate.py` xuất bảng so sánh ra `benchmark/results.md`.
+5. **Quyết định chọn thuật toán chính thức cho Bước 5**:
+   - Nếu `Method C (BertAlign)` vượt `Method B (DP-LexBridge)` **>= 5% Strict F1** (hoặc giảm rõ rệt lỗi `OMISSION`/`ADDITION` trên các block khó như `[1141a25]`, `[1144b16]`) → Chọn **BertAlign** làm thuật toán chính cho Bước 5.
+   - Nếu `Method B` đạt độ chính xác tương đương hoặc chênh lệch **< 5%** mà nhanh gọn, dễ tái lập `0 MB` model → Chọn **DP-LexBridge** (hoặc dùng DP-LexBridge làm phương án mặc định offline và BertAlign làm tùy chọn nâng cao).
+6. **Chạy toàn văn Bước 5 → Hậu kiểm toàn văn (Mục 6) → Bước 6 (`src/06_export_deliverables.py`)**: Kết hợp quét Semantic QA toàn văn để sửa các cặp nghi ngờ và kiểm tra mẫu ngẫu nhiên ngoài tập benchmark, bảo đảm tỷ lệ lỗi thực tế `<= 20%` theo `Guideline.pdf`.
+
+---
+
+## 6. Hậu kiểm Toàn văn bằng Semantic QA Scanner (Post-Alignment QA)
+
+### 6.1. Nguyên tắc sử dụng (tránh thiên vị chấm điểm)
+- **Không dùng để phân thắng thua giữa `DP` và `BertAlign`**: Nếu Bước 5 chạy `BertAlign` (vốn dùng `LaBSE`) rồi lấy chính `LaBSE` làm thước đo thì sẽ bị thiên vị vòng tròn. Vì vậy, việc **chọn thuật toán** vẫn dựa trên `benchmark/gold_set.json`.
+- **Mục đích chính**: Sau khi đã chạy xong Bước 5 trên toàn bộ Quyển 5 & Quyển 6, dùng bộ quét ngữ nghĩa + heuristic để **rà soát 100% các cặp đã dóng**, tự động khoanh vùng các cặp có nguy cơ cao bị lệch nghĩa, `OMISSION`, `ADDITION` hoặc đứt ranh giới mà không cần đọc thủ công toàn bộ ~1.600 cặp.
+
+### 6.2. Quy trình quét 2 tầng
+1. **Tầng 1 — Cờ cảnh báo hình thức & từ khóa (`0 MB`, chạy tức thì trên CPU)**:
+   - **Lệch độ dài cực đoan**: Đánh dấu các cặp có tỷ lệ `số từ Việt / số chữ Hán` bất thường (ví dụ `< 0.7` dễ là `OMISSION`, hoặc `> 4.5` dễ là `ADDITION`).
+   - **Mất số đếm / từ khóa đối chiếu**: So chữ số hoặc danh hiệu/tên riêng (dựa trên cầu nối Phiên âm của Bước 3) giữa vế Hán và vế Việt; báo cờ nếu xuất hiện một bên mà mất hẳn ở bên còn lại.
+2. **Tầng 2 — Quét tương đồng ngữ nghĩa toàn văn (Model độc lập)**:
+   - Dùng một mô hình embedding đa ngữ **ưu tiên khác họ với `LaBSE`** (ví dụ `BAAI/bge-m3` trên Google Colab GPU, hoặc nếu chỉ có môi trường nhẹ thì dùng cosine từ model phụ trợ khác) để tính `semantic_score = cosine_sim(han, viet)` cho `100%` các cặp.
+   - Xếp hạng toàn bộ kết quả theo `semantic_score` từ thấp lên cao (kết hợp cờ Tầng 1) và xuất ra `benchmark/qa_suspect_pairs.tsv` gồm **Top 50–100 cặp nghi ngờ nhất** (kèm `block_id`, `type`, `semantic_score`, `len_ratio`, `han`, `viet`).
+
+### 6.3. Cách nghiệm thu & xử lý kết quả QA
+- Rà soát thủ công danh sách `qa_suspect_pairs.tsv` cùng một mẫu ngẫu nhiên ngoài danh sách đó:
+  - Phân loại lỗi đúng theo `Guideline.pdf` (`OMISSION`, `ADDITION`, `MISSING`).
+  - Sửa trực tiếp quy tắc tách câu (Bước 4) hoặc tinh chỉnh lại ranh giới cặp cho các block bị lỗi lặp lại trước khi đóng gói TSV/XLSX cuối cùng ở Bước 6.
