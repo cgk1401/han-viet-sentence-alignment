@@ -128,3 +128,27 @@ Chọn **6 block đại diện** phủ đủ cả Quyển 5 và Quyển 6, từ 
 - Rà soát thủ công danh sách `qa_suspect_pairs.tsv` cùng một mẫu ngẫu nhiên ngoài danh sách đó:
   - Phân loại lỗi đúng theo `Guideline.pdf` (`OMISSION`, `ADDITION`, `MISSING`).
   - Sửa trực tiếp quy tắc tách câu (Bước 4) hoặc tinh chỉnh lại ranh giới cặp cho các block bị lỗi lặp lại trước khi đóng gói TSV/XLSX cuối cùng ở Bước 6.
+
+---
+
+## 7. Kiểm định Tự động Định dạng Bàn giao & Checklist Báo cáo (`REPORT.md`)
+
+### 7.1. Kiểm định Định dạng TSV / XLSX tự động (chạy ở Bước 6)
+Viết hàm kiểm tra tự động sau khi xuất `SACTUBACHTRUONGTHANHQUY_parallel.tsv` và `.xlsx`, yêu cầu **Pass 100%** các điều kiện theo Mục 2–3 của [00_docs/Guideline.pdf](00_docs/Guideline.pdf):
+- **Tệp `.tsv`**:
+  - Mỗi dòng vật lý tách bằng đúng `1` ký tự `\t` thành đúng 2 vế `(Hán, Việt)` khác rỗng (`MISSING = 0`).
+  - Không chứa `\t` hay `\n`/`\r` bên trong từng vế; không dùng nhiều dấu cách thay `\t`.
+- **Tệp `.xlsx`**:
+  - Tồn tại sheet tên chính xác `DONG_HANG`.
+  - Hàng đầu tiên là tiêu đề đúng 2 cột `Hán` và `Việt` (không cột STT xen giữa, không gộp ô, không dòng trống, không công thức bắt đầu bằng `=`).
+  - Từ hàng thứ 2 trở đi, từng hàng `(Hán, Việt)` **khớp 100% từng dòng** với file `.tsv`.
+- **Đối chiếu PDF gốc tối thiểu 5 trang ngẫu nhiên** (theo `HUONG_DAN.docx`): xác nhận các trang mẫu trong `q5_decoded.txt` / `q6_decoded.txt` đúng thứ tự, đủ chữ so với PDF gốc trước khi đóng gói `03_text_sach/han.txt` và `viet.txt`.
+
+### 7.2. Checklist các mục bắt buộc ghi vào `REPORT.md` khi nộp bài
+1. **Thông tin nguồn & công cụ xử lý**: Tên 2 file PDF gốc, phương pháp trích xuất (`PyMuPDF`), giải mã (`VNI` + `Q6 CMap`), và thuật toán gióng hàng được chọn.
+2. **Thống kê toàn văn**: Tổng số cặp song ngữ, tổng số câu/dòng Hán, tổng số câu/dòng Việt, phân bố các kiểu `1-1`, `1-n`, `n-1`, `n-m`.
+3. **Kết quả Benchmark chọn phương pháp (Mục 3–5)**: Bảng so sánh `Strict F1` và tỷ lệ lỗi giữa `DP-Length`, `DP-LexBridge`, và `BertAlign` trên 6 block chuẩn (đáp ứng Mục 9 của `Guideline.pdf`).
+4. **Kết quả tự kiểm tra chất lượng & định dạng (Mục 6–7.1)**:
+   - Kết quả đối chiếu >= 5 trang ngẫu nhiên giữa PDF gốc và text sạch.
+   - Kết quả Semantic QA (`qa_suspect_pairs.tsv`) + kiểm tra mẫu ngẫu nhiên ngoài tập QA: số cặp kiểm tra, số lỗi theo từng loại `OMISSION`, `ADDITION`, `MISSING`, và tỷ lệ lỗi cuối cùng (`<= 30%`, mục tiêu `<= 20%`).
+   - Kết quả kiểm định tự động định dạng TSV/XLSX (`Pass/Fail`).
