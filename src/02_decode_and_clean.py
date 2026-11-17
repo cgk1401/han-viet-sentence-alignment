@@ -34,6 +34,8 @@ def process_q5_text(raw_text: str) -> str:
     """
     Xử lý giải mã và làm sạch toàn bộ văn bản Quyển 5.
     """
+    # Cắt bỏ các khối 'LỜI BÀN' trước khi tách trang để xử lý trọn vẹn khối vắt qua nhiều trang
+    raw_text = remove_commentary_blocks(raw_text)
     pages = raw_text.split("=== TRANG ")
     cleaned_pages = []
 
@@ -49,8 +51,6 @@ def process_q5_text(raw_text: str) -> str:
         cleaned = remove_running_headers_footers(content)
         # 2. Xóa các chỉ mục chú thích biên tập [1], [2]
         cleaned = strip_editorial_notes(cleaned)
-        # 3. Cắt bỏ khối 'Lời bàn' của dịch giả
-        cleaned = remove_commentary_blocks(cleaned)
 
         # 4. Phân biệt dòng Hán vs dòng tiếng Việt/VNI
         processed_lines = []

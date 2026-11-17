@@ -68,21 +68,23 @@ def strip_editorial_notes(text: str) -> str:
 
 def remove_commentary_blocks(text: str) -> str:
     """
-    Cắt bỏ các khối 'LỜI BÀN' (Lời bàn của ban dịch giả ở Q5).
-    Khối này thường bắt đầu bằng: 'LỜI BÀN:' hoặc 'LỜI BÀN CỦA DỊCH GIẢ:'
-    kéo dài cho tới khi gặp tiêu đề mục in hoa hoặc mốc CBETA tiếp theo.
+    Cắt bỏ các khối 'LỜI BÀN' (lời bình của dịch giả ở Quyển 5, không có trong nguyên tác Hán).
+    Xử lý xuyên qua ngắt trang nhưng vẫn bảo toàn các banner '=== TRANG X ==='.
     """
     if not text:
         return ""
 
-    # Pattern nhận diện khối lời bàn: từ 'LỜI BÀN' cho tới hết đoạn hoặc đến mốc tiếp theo
     pattern = (
         r"(?:LỜI\s+BÀN|LÔØI\s+BAØN)(?:\s+CỦA\s+DỊCH\s+GIẢ)?\s*:?"
         r"[\s\S]*?"
-        r"(?=(?:\[\d{4}[a-z]\d{2}\]|SAÉC\s+TU|SẮC\s+TU|=== TRANG|\Z))"
+        r"(?:\*\s*\n\s*\*(?:\s+\*)*|\Z)"
     )
-    cleaned = re.sub(pattern, "\n", text, flags=re.IGNORECASE)
-    return cleaned
+
+    def _keep_page_banners(match: re.Match) -> str:
+        banners = re.findall(r"=== TRANG \d+ ===", match.group(0))
+        return ("\n" + "\n\n".join(banners) + "\n") if banners else "\n"
+
+    return re.sub(pattern, _keep_page_banners, text, flags=re.IGNORECASE)
 
 
 def normalize_cjk_text(text: str) -> str:
