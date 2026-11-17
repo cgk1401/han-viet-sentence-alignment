@@ -20,6 +20,7 @@ STEPS = [
     (1, "src/01_extract_raw.py", "Trích xuất Raw Text từ 2 file PDF gốc"),
     (2, "src/02_decode_and_clean.py", "Giải mã VNI (Q5), sửa CMap (Q6) và làm sạch"),
     (3, "src/03_parse_sections.py", "Bóc tách Section Triplet (Hán - Phiên âm - Việt) & khóa Anchor"),
+    (4, "src/04_segment_sentences.py", "Phân đoạn câu Hán & Việt chuẩn hóa"),
 ]
 
 
@@ -79,7 +80,7 @@ def main():
     total_elapsed = time.time() - total_start
     print("\n" + "*" * 75)
     print(f"  ĐÃ HOÀN TẤT CÁC BƯỚC HIỆN CÓ (1-{total_steps}) TRONG {total_elapsed:.2f} GIÂY!")
-    print("  Kết quả mới nhất nằm tại: data_processed/03_sections/")
+    print("  Kết quả mới nhất nằm tại: data_processed/04_sentences/")
     print("*" * 75)
 
 
