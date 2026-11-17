@@ -41,18 +41,18 @@ Từ [q5_decoded.txt](data_processed/02_decoded_txt/q5_decoded.txt) (`144,846` k
 ## 3. Thiết kế Tập Gold Standard Benchmark (`benchmark/gold_pairs.json` / `.tsv`)
 
 ### 3.1. Chiến lược chọn mẫu phân tầng (Stratified Sampling)
-Chọn **6 block đại diện** phủ đủ cả Quyển 5 và Quyển 6, từ dễ đến khó (ước lượng tổng cộng ~`150–250` cặp câu chuẩn), tách riêng 2 nhóm vai trò:
+Đã trích xuất cố định **6 block đại diện** (`2,204` chữ Hán, `11,315` ký tự Việt) vào [benchmark/benchmark_blocks.json](benchmark/benchmark_blocks.json) và [benchmark/review_blocks.md](benchmark/review_blocks.md), tách riêng 2 nhóm vai trò:
 - **Dev Set (2 block — dùng kiểm tra bug & tinh chỉnh siêu tham số chung)**:
-  1. **Q5 Ngắn – Chuẩn**: `[1139a12]` (~`81` chữ Hán) — văn xuôi quy tắc ngắn, kiểm tra `1-1` / `1-2`.
-  2. **Q6 Ngắn – Mở đầu**: `[1143b12]` (*Tọa tham*, ~`182` chữ Hán) — có ký tự CJK tương thích ở Q6, thuật ngữ chức danh Tăng đoàn (`Đường ty hành giả`, `Thủ tọa`, `Trụ trì`), có chú thích trong ngoặc `(...)`.
+  1. `dev_q5_short` — `[1139a12]` (*Tọa cụ*, Q5, trang 50–51, `106` ký tự Hán): văn xuôi quy tắc ngắn, có chú thích kích thước `(佛一磔手...)` và quy đổi `# 0m72`.
+  2. `dev_q6_short` — `[1143b12]` (*Tọa tham*, Q6, trang 3–5, `245` ký tự Hán): mở đầu Q6, có chữ Hán tương thích `U+F900–U+FAFF` (`參`, `行`, `寮`...), thuật ngữ chức danh Tăng đoàn, chú trong ngoặc `(...)`.
 - **Blind Test Set (4 block — KHÓA CỨNG, chỉ chạy 1 lần khi chấm điểm so sánh)**:
-  3. **Q5 Trung bình – Có trích dẫn kinh & Phạn ngữ**: `[1139c04]` (~`148` chữ Hán) hoặc `[1139a28]` (~`316` chữ Hán) — kiểm tra độ bền khi có tên riêng/thuật ngữ chuyển âm và cấu trúc câu dài.
-  4. **Q5 Khó – Gộp mốc con đa đoạn**: `[1141a25]` (gom cả `[1141a26]`, `[1141a27]`, `[1141a28]`) — kiểm tra khả năng không bị trôi lệch khi block Việt gộp nhiều đoạn con Hán.
-  5. **Q6 Trung bình – Nghi lễ phức hợp**: `[1148a25]` (~`421` chữ Hán) hoặc `[1148b18]` — câu dài, nhiều phép liệt kê nghi thức, dịch ý và đảo vế.
-  6. **Q6 Khó – Điều khoản đánh số & văn vần/chú ngữ**: Trích 1 phần chuẩn (hoặc trọn block) của `[1144b16]` (*Nhật dụng quĩ phạm*, có danh sách `1., 2., ...`, bài kệ, chú ngữ Phạn) hoặc `[1146b10]` (có 2 mốc con `[1147b16]`, `[1147b17]`).
+  3. `test_q5_med` — `[1139c04]` (*Số châu / Xâu chuỗi hạt để lần*, Q5, trang 62–63, `189` ký tự Hán): trích dẫn kinh, hội thoại lồng ngoặc kép, từ Phạn chuyển âm.
+  4. `test_q5_hard` — `[1141a01]` (*Đại quải đáp qui đường*, Q5, trang 92–98, `684` ký tự Hán): gom cả `4` mốc con `[1141a25]..[1141a28]`, có cả văn xuôi nghi thức lẫn bảng biểu danh sách.
+  5. `test_q6_med` — `[1148a25]` (*Đại dạ niệm tụng*, Q6, trang 80–85, `552` ký tự Hán): nghi thức tang lễ phức tạp, chú tụng niệm trong ngoặc `(...)`, nhiều động từ liệt kê liên tiếp.
+  6. `test_q6_hard` — `[1148b18]` (*Tống vong / Đưa đám tang*, Q6, trang 85–88, `428` ký tự Hán): chứa mốc con `[1148b25]` vốn xuất hiện ở Hán và Việt nhưng khuyết ở Phiên âm.
 
 ### 3.2. Quy trình tạo Gold Standard thủ công
-1. Sau khi hoàn thành **Bước 3** (có các block đồng bộ sạch) và **Bước 4** (có câu Hán & câu Việt đã tách sạch), xuất riêng 6 block trên ra file bảng chấm tay `benchmark/raw_to_annotate/`.
+1. Các block gốc đã được trích trước từ sau Bước 2 vào `benchmark/benchmark_blocks.json` và `benchmark/review_blocks.md` (độc lập hoàn toàn với code Bước 3–4).
 2. Người thực hiện tự ghép cặp chuẩn **Hán ↔ Việt** cho từng block dựa trên:
    - Đối chiếu trực tiếp nghĩa câu Hán, Phiên âm Hán–Việt và Dịch nghĩa Việt.
    - Quy tắc của [Guideline.pdf](00_docs/Guideline.pdf) (Mục 3.1 & Mục 6): ưu tiên đơn vị nhỏ nhất có nghĩa đầy đủ (`1-1`, `1-n`, `n-1`, chỉ dùng `n-m` khi bản dịch tái cấu trúc mạnh).

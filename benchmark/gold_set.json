@@ -1,0 +1,49 @@
+{
+  "version": "1.0",
+  "status": "pending_annotation",
+  "notes": "Điền danh sách cặp chuẩn (han, viet, type) cho từng block trước khi chạy evaluate.py. Chỉ giữ Hán văn và Dịch nghĩa Việt (đã bỏ [anchor], trang, Phiên âm).",
+  "blocks": [
+    {
+      "block_id": "dev_q5_short",
+      "anchor_id": "[1139a12]",
+      "split": "dev",
+      "volume": 5,
+      "pairs": []
+    },
+    {
+      "block_id": "dev_q6_short",
+      "anchor_id": "[1143b12]",
+      "split": "dev",
+      "volume": 6,
+      "pairs": []
+    },
+    {
+      "block_id": "test_q5_med",
+      "anchor_id": "[1139c04]",
+      "split": "test",
+      "volume": 5,
+      "pairs": []
+    },
+    {
+      "block_id": "test_q5_hard",
+      "anchor_id": "[1141a01]",
+      "split": "test",
+      "volume": 5,
+      "pairs": []
+    },
+    {
+      "block_id": "test_q6_med",
+      "anchor_id": "[1148a25]",
+      "split": "test",
+      "volume": 6,
+      "pairs": []
+    },
+    {
+      "block_id": "test_q6_hard",
+      "anchor_id": "[1148b18]",
+      "split": "test",
+      "volume": 6,
+      "pairs": []
+    }
+  ]
+}
