@@ -1,0 +1,186 @@
+"""
+src/aligners/bertalign_runner.py
+--------------------------------
+Method C: Wrapper chạy BertAlign (LaBSE) cho máy có GPU / Google Colab.
+- KHÔNG tự tải model khi chỉ import hoặc chưa chạy trực tiếp.
+- Truyền trực tiếp danh sách câu sạch từ Bước 4 với `is_split=True`.
+- Hỗ trợ `--benchmark-only` (6 block chuẩn) hoặc chạy toàn văn (47 blocks),
+  xuất đúng định dạng JSON để `benchmark/evaluate.py` chấm điểm trực tiếp.
+"""
+
+import argparse
+import sys
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+if __package__ is None:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from aligners.common import build_pair_record, run_aligner_pipeline
+
+
+def _merge_empty_beads(beads: List[tuple]) -> List[tuple]:
+    """
+    Gộp các cặp thiếu một vế (1-0 hoặc 0-1) vào cặp kề cạnh để tuân thủ Guideline.pdf
+    (không để dòng MISSING trống một vế).
+    """
+    merged: List[tuple] = []
+    pending_h: List[int] = []
+    pending_v: List[int] = []
+
+    for h_idxs, v_idxs in beads:
+        h_list = list(h_idxs)
+        v_list = list(v_idxs)
+        if h_list and v_list:
+            if pending_h or pending_v:
+                h_list = pending_h + h_list
+                v_list = pending_v + v_list
+                pending_h, pending_v = [], []
+            merged.append((h_list, v_list))
+        else:
+            if merged and not (pending_h or pending_v):
+                prev_h, prev_v = merged[-1]
+                merged[-1] = (prev_h + h_list, prev_v + v_list)
+            else:
+                pending_h.extend(h_list)
+                pending_v.extend(v_list)
+
+    if pending_h or pending_v:
+        if merged:
+            prev_h, prev_v = merged[-1]
+            merged[-1] = (prev_h + pending_h, prev_v + pending_v)
+        else:
+            merged.append((pending_h, pending_v))
+
+    return merged
+
+
+def make_bertalign_fn(
+    max_align: int = 8,
+    top_k: int = 3,
+    win: int = 5,
+    skip: float = -0.1,
+    merge_empty: bool = False,
+    bertalign_dir: Optional[str] = None,
+):
+    candidate_dirs = []
+    if bertalign_dir:
+        candidate_dirs.append(Path(bertalign_dir))
+    project_root = Path(__file__).resolve().parents[2]
+    candidate_dirs.extend([
+        project_root / "bertalign_repo",
+        project_root.parent / "bertalign_repo",
+        project_root / "bertalign",
+        project_root.parent / "bertalign",
+    ])
+    for d in candidate_dirs:
+        if (d / "bertalign" / "__init__.py").is_file() and str(d) not in sys.path:
+            sys.path.insert(0, str(d))
+
+    try:
+        import faiss
+        import bertalign.utils as ba_utils
+        import bertalign.corelib as ba_corelib
+        import bertalign.aligner as ba_aligner
+        from bertalign import Bertalign
+    except ImportError as exc:
+        raise RuntimeError(
+            "Chưa cài thư viện `bertalign` trên máy này.\n"
+            "Trên máy có GPU/Colab/Marimo, hãy chạy:\n"
+            "  git clone https://github.com/bfsujason/bertalign.git bertalign_repo\n"
+            "  pip install torch sentence-transformers faiss-cpu numba sentence-splitter googletrans\n"
+            "Xem chi tiết tại README_BERTALIGN_REMOTE.md."
+        ) from exc
+
+    # googletrans>=4.0.2 chuyển detect() sang async gây AttributeError ở bertalign/utils.py.
+    # Với Hán-Việt và is_split=True ta nhận diện cục bộ ('zh'/'vi'), không cần gọi mạng.
+    def _local_detect_lang(text: str) -> str:
+        cjk = sum(1 for ch in text[:500] if 0x4E00 <= ord(ch) <= 0x9FFF)
+        return "zh" if cjk > len(text[:500]) * 0.2 else "vi"
+
+    ba_utils.detect_lang = _local_detect_lang
+    ba_aligner.detect_lang = _local_detect_lang
+
+    # bertalign/corelib.py gọi cứng faiss.StandardGpuResources() vốn không có trong faiss-cpu.
+    # Vì từng Section Block rất gọn (< vài trăm câu), IndexFlatIP trên CPU chạy tức thì và cho kết quả y hệt.
+    if not hasattr(faiss, "StandardGpuResources"):
+        def _cpu_find_top_k_sents(src_vecs, tgt_vecs, k=3):
+            index = faiss.IndexFlatIP(tgt_vecs.shape[1])
+            index.add(tgt_vecs)
+            return index.search(src_vecs, k)
+
+        ba_corelib.find_top_k_sents = _cpu_find_top_k_sents
+        ba_aligner.find_top_k_sents = _cpu_find_top_k_sents
+
+    def align_block(block: Dict[str, Any]) -> List[Dict[str, Any]]:
+        h_sents = block["han_sents"]
+        v_sents = block["viet_sents"]
+        if not h_sents or not v_sents:
+            return []
+
+        src = "\n".join(h_sents)
+        tgt = "\n".join(v_sents)
+
+        aligner = Bertalign(
+            src,
+            tgt,
+            max_align=max_align,
+            top_k=top_k,
+            win=win,
+            skip=skip,
+            margin=True,
+            len_penalty=True,
+            is_split=True,
+        )
+        aligner.align_sents()
+
+        beads = list(aligner.result)
+        if merge_empty:
+            beads = _merge_empty_beads(beads)
+
+        return [build_pair_record(block, list(h_idxs), list(v_idxs)) for h_idxs, v_idxs in beads]
+
+    return align_block
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Chạy Method C: BertAlign (LaBSE) trên máy có GPU/Colab.")
+    parser.add_argument("--sections_dir", default="data_processed/03_sections")
+    parser.add_argument("--sentences_dir", default="data_processed/04_sentences")
+    parser.add_argument("--benchmark_blocks", default="benchmark/benchmark_blocks.json")
+    parser.add_argument("--benchmark-only", action="store_true")
+    parser.add_argument("--max_align", type=int, default=8, help="Số câu tối đa gom 1 cặp (mặc định: 8)")
+    parser.add_argument("--top_k", type=int, default=3)
+    parser.add_argument("--win", type=int, default=5)
+    parser.add_argument("--skip", type=float, default=-0.1)
+    parser.add_argument(
+        "--merge-empty",
+        action="store_true",
+        help="Gộp cặp 1-0/0-1 vào cặp kề cạnh (khuyên bật khi xuất bản cuối; nên tắt khi chấm benchmark trung thực)",
+    )
+    parser.add_argument("--bertalign_dir", default=None, help="Đường dẫn tới thư mục repo bertalign đã clone (tùy chọn)")
+    parser.add_argument("--output", default=None)
+    args = parser.parse_args()
+
+    out = args.output or ("benchmark/preds/bertalign.json" if args.benchmark_only else "data_processed/05_aligned/bertalign_full.json")
+    align_fn = make_bertalign_fn(
+        max_align=args.max_align,
+        top_k=args.top_k,
+        win=args.win,
+        skip=args.skip,
+        merge_empty=args.merge_empty,
+        bertalign_dir=args.bertalign_dir,
+    )
+    run_aligner_pipeline(
+        method_name="BertAlign (LaBSE)",
+        align_block_fn=align_fn,
+        sections_dir=Path(args.sections_dir),
+        sentences_dir=Path(args.sentences_dir),
+        output_path=Path(out),
+        benchmark_blocks_path=Path(args.benchmark_blocks),
+        benchmark_only=args.benchmark_only,
+    )
+
+
+if __name__ == "__main__":
+    main()
