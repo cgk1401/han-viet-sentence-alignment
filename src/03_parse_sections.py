@@ -72,7 +72,7 @@ def count_cjk(text: str) -> int:
 
 
 def is_book_wrapper_line(line: str) -> bool:
-    s = line.strip()
+    s = normalize_cjk_compat(line.strip())
     if not s or s == "*":
         return True
     return any(p.match(s) for p in _BOOK_WRAPPER_PATTERNS)

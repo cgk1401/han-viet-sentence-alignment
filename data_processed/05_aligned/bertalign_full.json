@@ -1,6 +1,6 @@
 {
   "method": "BertAlign (LaBSE)",
-  "elapsed_seconds": 12.9489,
+  "elapsed_seconds": 14.7184,
   "total_pairs": 964,
   "pairs": [
     {
@@ -15816,14 +15816,13 @@
       "volume": 6,
       "pages": "97-99",
       "han_indices": [
-        12,
-        13
+        12
       ],
       "viet_indices": [
         8
       ],
-      "type": "2-1",
-      "han": "鄉人諷經回向並同。勅修百丈清規卷第六終。",
+      "type": "1-1",
+      "han": "鄉人諷經回向並同。",
       "viet": "Những người đồng hương tụng kinh và hồi hướng cũng giống như thế."
     }
   ],

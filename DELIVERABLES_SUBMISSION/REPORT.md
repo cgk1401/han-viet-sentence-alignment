@@ -1,6 +1,6 @@
 # Báo cáo Nghiệm thu Đồ án Dóng hàng Hán – Việt
 **Tác phẩm:** *Sắc Tứ Bách Trượng Thanh Quy* (勅修百丈清規) — Quyển 5 & Quyển 6  
-**Ngày xuất báo cáo:** 2026-11-18 15:59:51
+**Ngày xuất báo cáo:** 2026-11-18 16:38:36
 
 ---
 
@@ -10,22 +10,22 @@
 | **Nguồn gốc PDF** | `SacTuBachTruongThanhQuy-q5.pdf` (`176,627` ký tự raw) & `SacTuBachTruongThanhQuy-q6.pdf` (`117,606` ký tự raw) |
 | **Trích xuất Text (Bước 1)** | `PyMuPDF (fitz)` — đọc trực tiếp text layer theo từng trang, tránh lỗi tách chữ khoảng trắng (`t h ọ`) của `pypdf` |
 | **Giải mã & Làm sạch (Bước 2)** | Quyển 5: chuyển mã VNI-Windows → Unicode NFC (`137,909` ký tự), cắt sạch `LỜI BÀN` vắt trang; Quyển 6: sửa bảng mã CMap hoán đổi (`112,439` ký tự) |
-| **Phân luồng & Tách câu (Bước 3–4)** | Bóc tách `47` Section Blocks phủ `76` mốc CBETA (chuẩn hóa chữ Hán `U+F900–U+FAFF`); tách `2,158` câu Hán & `1,133` câu Việt bảo vệ ngoặc `(...)` |
-| **Thuật toán Gióng hàng (Bước 5)** | **BertAlign (LaBSE)** (`max_align=8`, `is_split=True`, `merge-empty`, thời gian chạy: `12.9489s`) |
+| **Phân luồng & Tách câu (Bước 3–4)** | Bóc tách `47` Section Blocks phủ `76` mốc CBETA (chuẩn hóa chữ Hán `U+F900–U+FAFF`); tách `2,157` câu Hán & `1,133` câu Việt bảo vệ ngoặc `(...)` |
+| **Thuật toán Gióng hàng (Bước 5)** | **BertAlign (LaBSE)** (`max_align=8`, `is_split=True`, `merge-empty`, thời gian chạy: `14.7184s`) |
 
 ---
 
 ## 2. Thống kê Kết quả Toàn văn
 - **Tổng số cặp song ngữ hợp lệ:** **`964` cặp** (Quyển 5: `473` cặp; Quyển 6: `491` cặp)
-- **Tổng số câu/dòng Hán sạch (`03_text_sach/han.txt`):** `2,158` dòng (`100%` câu Hán được gióng hàng)
+- **Tổng số câu/dòng Hán sạch (`03_text_sach/han.txt`):** `2,157` dòng (`100%` câu Hán được gióng hàng)
 - **Tổng số câu/dòng Việt sạch (`03_text_sach/viet.txt`):** `1,133` dòng (`100%` câu Việt được gióng hàng)
 - **Số cặp khuyết vế (`MISSING`):** `0` cặp
 
 ### Phân bố các kiểu ánh xạ
 | Kiểu ánh xạ | Số lượng | Tỷ lệ |
 |---|---:|---:|
-| `2-1` | 300 | 31.1% |
-| `1-1` | 293 | 30.4% |
+| `2-1` | 299 | 31.0% |
+| `1-1` | 294 | 30.5% |
 | `3-1` | 134 | 13.9% |
 | `4-1` | 60 | 6.2% |
 | `5-1` | 33 | 3.4% |
@@ -86,4 +86,4 @@
 |---|:---:|---|---|
 | `[1136c18]` (Q5) | `4-1` | 凡行者初受度牒。以柈袱托呈本師兩序各處。插香禮三拜。選日設旛剃頭按律。 | Phàm hành giả mới nhận được độ điệp, dùng mâm gỗ có nắp đậy bằng vải đựng tờ độ điệp trình bổn sư của mình và lưỡng tự Đông – Tây xem. |
 | `[1143b24]` (Q6) | `3-1` | 今時叢林有多眾處。猶特講晚參以存古意。謂之大坐參。 | Ngày nay, các Tùng lâm nhiều chúng Tăng, do vậy đặc biệt thực hiện việc vãn tham (tham vấn buổi chiều) để bảo tồn ý của người xưa, gọi là Đại toạ tham. |
-| `[1149a20]` (Q6) | `2-1` | 鄉人諷經回向並同。勅修百丈清規卷第六終。 | Những người đồng hương tụng kinh và hồi hướng cũng giống như thế. |
+| `[1149a20]` (Q6) | `1-1` | 鄉人諷經回向並同。 | Những người đồng hương tụng kinh và hồi hướng cũng giống như thế. |
