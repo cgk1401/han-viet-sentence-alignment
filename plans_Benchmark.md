@@ -7,6 +7,7 @@
 ## 1. Mục tiêu & Nguyên tắc công bằng (Pre-Implementation Lock)
 
 ### 1.1. Các phương án đem ra so sánh
+
 1. **Method A — `DP-Length` (Baseline)**:
    - Quy hoạch động tối ưu theo tỷ lệ độ dài (`số từ Việt / số chữ Hán`), độ lệch vị trí tương đối trong block, và penalty kiểu ánh xạ (`1-1`, `1-2`, `2-1`, `1-3`, `3-1`, `4-1`).
 2. **Method B — `DP-LexBridge` (DP nâng cao thuần Python)**:
@@ -15,6 +16,7 @@
    - Dùng `bfsujason/bertalign` với embedding đa ngữ `sentence-transformers/LaBSE` (`768` chiều) trên từng cặp block song ngữ đồng bộ, truyền `is_split=True` từ kết quả tách câu sạch ở Bước 4.
 
 ### 1.2. Nguyên tắc chống sai lệch / thiên vị
+
 - **Khóa tập Gold Standard trước khi chạy thử nghiệm**: Không sửa lại Gold Standard theo kết quả đầu ra của bất kỳ phương pháp nào; chỉ chỉnh Gold Standard nếu phát hiện lỗi gõ tay hoặc hiểu nhầm nghĩa nguồn–đích trước khi chấm.
 - **Cùng một đầu vào chuẩn (Bước 3 & Bước 4)**:
   - Cả 3 phương pháp đều nhận **cùng danh sách block đồng bộ từ Bước 3** và **cùng danh sách câu đã tách từ Bước 4**.
@@ -26,6 +28,7 @@
 ## 2. Đặc điểm dữ liệu nền hiện có (sau Bước 2)
 
 Từ [q5_decoded.txt](data_processed/02_decoded_txt/q5_decoded.txt) (`144,846` ký tự) và [q6_decoded.txt](data_processed/02_decoded_txt/q6_decoded.txt) (`112,439` ký tự):
+
 - **Quyển 5**: `52` mốc Anchor CBETA duy nhất:
   - `34` mốc xuất hiện `>= 3` lần (đồng bộ đủ 3 luồng Hán – Phiên âm – Việt).
   - `18` mốc chỉ xuất hiện `1` lần (mốc con nằm bên trong một mục lớn mà vế Việt dịch gộp vào mục trước).
@@ -41,7 +44,9 @@ Từ [q5_decoded.txt](data_processed/02_decoded_txt/q5_decoded.txt) (`144,846` k
 ## 3. Thiết kế Tập Gold Standard Benchmark (`benchmark/gold_pairs.json` / `.tsv`)
 
 ### 3.1. Chiến lược chọn mẫu phân tầng (Stratified Sampling)
+
 Đã trích xuất cố định **6 block đại diện** (`2,204` chữ Hán, `11,315` ký tự Việt) vào [benchmark/benchmark_blocks.json](benchmark/benchmark_blocks.json) và [benchmark/review_blocks.md](benchmark/review_blocks.md), tách riêng 2 nhóm vai trò:
+
 - **Dev Set (2 block — dùng kiểm tra bug & tinh chỉnh siêu tham số chung)**:
   1. `dev_q5_short` — `[1139a12]` (*Tọa cụ*, Q5, trang 50–51, `106` ký tự Hán): văn xuôi quy tắc ngắn, có chú thích kích thước `(佛一磔手...)` và quy đổi `# 0m72`.
   2. `dev_q6_short` — `[1143b12]` (*Tọa tham*, Q6, trang 3–5, `245` ký tự Hán): mở đầu Q6, có chữ Hán tương thích `U+F900–U+FAFF` (`參`, `行`, `寮`...), thuật ngữ chức danh Tăng đoàn, chú trong ngoặc `(...)`.
@@ -52,6 +57,7 @@ Từ [q5_decoded.txt](data_processed/02_decoded_txt/q5_decoded.txt) (`144,846` k
   6. `test_q6_hard` — `[1148b18]` (*Tống vong / Đưa đám tang*, Q6, trang 85–88, `428` ký tự Hán): chứa mốc con `[1148b25]` vốn xuất hiện ở Hán và Việt nhưng khuyết ở Phiên âm.
 
 ### 3.2. Quy trình tạo Gold Standard thủ công
+
 1. Các block gốc đã được trích trước từ sau Bước 2 vào `benchmark/benchmark_blocks.json` và `benchmark/review_blocks.md` (độc lập hoàn toàn với code Bước 3–4).
 2. Người thực hiện tự ghép cặp chuẩn **Hán ↔ Việt** cho từng block dựa trên:
    - Đối chiếu trực tiếp nghĩa câu Hán, Phiên âm Hán–Việt và Dịch nghĩa Việt.
@@ -69,6 +75,7 @@ Từ [q5_decoded.txt](data_processed/02_decoded_txt/q5_decoded.txt) (`144,846` k
      "viet": "..."
    }
    ```
+
    *(Việc lưu kèm `han_indices` và `viet_indices` dựa trên mảng câu của Bước 4 giúp tính tự động **Precision / Recall / F1 theo cặp** chính xác tuyệt đối, không bị lệch do dấu cách.)*
 
 ---
@@ -76,6 +83,7 @@ Từ [q5_decoded.txt](data_processed/02_decoded_txt/q5_decoded.txt) (`144,846` k
 ## 4. Bộ Chỉ số Đánh giá (Evaluation Metrics)
 
 ### 4.1. Chỉ số chính (tự động từ `han_indices` và `viet_indices`)
+
 1. **Strict Pair Exact Match (`P / R / F1`)**:
    - Một cặp dự đoán `(H_idx_set, V_idx_set)` được tính là **đúng tuyệt đối** khi khớp cả tập chỉ số Hán lẫn tập chỉ số Việt với Gold Standard.
    - Đây là chỉ số khắt khe nhất để phân định độ chính xác ranh giới câu giữa DP và BertAlign.
@@ -91,6 +99,7 @@ Từ [q5_decoded.txt](data_processed/02_decoded_txt/q5_decoded.txt) (`144,846` k
    - Kiểm tra xem thuật toán có lạm dụng `n-m` hoặc gom cục quá dài hay không.
 
 ### 4.2. Chỉ số vận hành (chi phí thực thi)
+
 - **Thời gian chạy toàn văn (Wall-clock time)** trên cùng máy (hoặc ghi rõ CPU vs Colab GPU).
 - **Dung lượng môi trường / độ phức tạp cài đặt & khả năng tái lập** (phải cài ~`2 GB` model vs `0 MB` thuần Python).
 
@@ -99,6 +108,7 @@ Từ [q5_decoded.txt](data_processed/02_decoded_txt/q5_decoded.txt) (`144,846` k
 ## 5. Kịch bản Thực thi & Tiêu chí Chốt Phương án
 
 ### Trình tự các bước thực hiện tiếp theo
+
 1. **Bước 3 (`src/03_parse_sections.py`)**: Bóc tách 3 luồng Hán – Phiên âm – Việt, xử lý các mốc con để tạo bộ block đồng bộ `100%` đủ 2 vế; kiểm tra toàn văn 76 mốc.
 2. **Bước 4 (`src/04_segment_sentences.py`)**: Tách câu Hán & câu Việt sạch (không cắt vụn theo dấu phẩy một cách máy móc); kiểm tra tỷ lệ số câu trên từng block.
 3. **Tạo & khóa Benchmark (`benchmark/gold_set.json`)**: Thực hiện gán nhãn tay 2 block Dev + 4 block Test dựa trên output cố định của Bước 3–4.
@@ -113,10 +123,12 @@ Từ [q5_decoded.txt](data_processed/02_decoded_txt/q5_decoded.txt) (`144,846` k
 ## 6. Hậu kiểm Toàn văn bằng Semantic QA Scanner (Post-Alignment QA)
 
 ### 6.1. Nguyên tắc sử dụng (tránh thiên vị chấm điểm)
+
 - **Không dùng để phân thắng thua giữa `DP` và `BertAlign`**: Nếu Bước 5 chạy `BertAlign` (vốn dùng `LaBSE`) rồi lấy chính `LaBSE` làm thước đo thì sẽ bị thiên vị vòng tròn. Vì vậy, việc **chọn thuật toán** vẫn dựa trên `benchmark/gold_set.json`.
 - **Mục đích chính**: Sau khi đã chạy xong Bước 5 trên toàn bộ Quyển 5 & Quyển 6, dùng bộ quét ngữ nghĩa + heuristic để **rà soát 100% các cặp đã dóng**, tự động khoanh vùng các cặp có nguy cơ cao bị lệch nghĩa, `OMISSION`, `ADDITION` hoặc đứt ranh giới mà không cần đọc thủ công toàn bộ ~1.600 cặp.
 
 ### 6.2. Quy trình quét 2 tầng
+
 1. **Tầng 1 — Cờ cảnh báo hình thức & từ khóa (`0 MB`, chạy tức thì trên CPU)**:
    - **Lệch độ dài cực đoan**: Đánh dấu các cặp có tỷ lệ `số từ Việt / số chữ Hán` bất thường (ví dụ `< 0.7` dễ là `OMISSION`, hoặc `> 4.5` dễ là `ADDITION`).
    - **Mất số đếm / từ khóa đối chiếu**: So chữ số hoặc danh hiệu/tên riêng (dựa trên cầu nối Phiên âm của Bước 3) giữa vế Hán và vế Việt; báo cờ nếu xuất hiện một bên mà mất hẳn ở bên còn lại.
@@ -125,6 +137,7 @@ Từ [q5_decoded.txt](data_processed/02_decoded_txt/q5_decoded.txt) (`144,846` k
    - Xếp hạng toàn bộ kết quả theo `semantic_score` từ thấp lên cao (kết hợp cờ Tầng 1) và xuất ra `benchmark/qa_suspect_pairs.tsv` gồm **Top 50–100 cặp nghi ngờ nhất** (kèm `block_id`, `type`, `semantic_score`, `len_ratio`, `han`, `viet`).
 
 ### 6.3. Cách nghiệm thu & xử lý kết quả QA
+
 - Rà soát thủ công danh sách `qa_suspect_pairs.tsv` cùng một mẫu ngẫu nhiên ngoài danh sách đó:
   - Phân loại lỗi đúng theo `Guideline.pdf` (`OMISSION`, `ADDITION`, `MISSING`).
   - Sửa trực tiếp quy tắc tách câu (Bước 4) hoặc tinh chỉnh lại ranh giới cặp cho các block bị lỗi lặp lại trước khi đóng gói TSV/XLSX cuối cùng ở Bước 6.
@@ -134,7 +147,9 @@ Từ [q5_decoded.txt](data_processed/02_decoded_txt/q5_decoded.txt) (`144,846` k
 ## 7. Kiểm định Tự động Định dạng Bàn giao & Checklist Báo cáo (`REPORT.md`)
 
 ### 7.1. Kiểm định Định dạng TSV / XLSX tự động (chạy ở Bước 6)
+
 Viết hàm kiểm tra tự động sau khi xuất `SACTUBACHTRUONGTHANHQUY_parallel.tsv` và `.xlsx`, yêu cầu **Pass 100%** các điều kiện theo Mục 2–3 của [00_docs/Guideline.pdf](00_docs/Guideline.pdf):
+
 - **Tệp `.tsv`**:
   - Mỗi dòng vật lý tách bằng đúng `1` ký tự `\t` thành đúng 2 vế `(Hán, Việt)` khác rỗng (`MISSING = 0`).
   - Không chứa `\t` hay `\n`/`\r` bên trong từng vế; không dùng nhiều dấu cách thay `\t`.
@@ -145,6 +160,7 @@ Viết hàm kiểm tra tự động sau khi xuất `SACTUBACHTRUONGTHANHQUY_para
 - **Đối chiếu PDF gốc tối thiểu 5 trang ngẫu nhiên** (theo `HUONG_DAN.docx`): xác nhận các trang mẫu trong `q5_decoded.txt` / `q6_decoded.txt` đúng thứ tự, đủ chữ so với PDF gốc trước khi đóng gói `03_text_sach/han.txt` và `viet.txt`.
 
 ### 7.2. Checklist các mục bắt buộc ghi vào `REPORT.md` khi nộp bài
+
 1. **Thông tin nguồn & công cụ xử lý**: Tên 2 file PDF gốc, phương pháp trích xuất (`PyMuPDF`), giải mã (`VNI` + `Q6 CMap`), và thuật toán gióng hàng được chọn.
 2. **Thống kê toàn văn**: Tổng số cặp song ngữ, tổng số câu/dòng Hán, tổng số câu/dòng Việt, phân bố các kiểu `1-1`, `1-n`, `n-1`, `n-m`.
 3. **Kết quả Benchmark chọn phương pháp (Mục 3–5)**: Bảng so sánh `Strict F1` và tỷ lệ lỗi giữa `DP-Length`, `DP-LexBridge`, và `BertAlign` trên 6 block chuẩn (đáp ứng Mục 9 của `Guideline.pdf`).

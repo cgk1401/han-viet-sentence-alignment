@@ -1,0 +1,35 @@
+{
+  "pdf_name": "Bàng Cư Sĩ Ngữ Lục - Zh - X1336.pdf",
+  "total_prose_lines": 251,
+  "q1_pt": 300.0,
+  "q3_pt": 348.0,
+  "iqr_pt": 48.0,
+  "threshold_pt": 228.0,
+  "warning_count": 3,
+  "warnings": [
+    {
+      "page": 1,
+      "x0": 50.0,
+      "x1": 134.0,
+      "width": 84.0,
+      "text": "著眼。」祖直下",
+      "next_line": "上"
+    },
+    {
+      "page": 1,
+      "x0": 50.0,
+      "x1": 62.0,
+      "width": 12.0,
+      "text": "上",
+      "next_line": "一日又問祖曰：「如水無筋骨，能勝萬斛舟，此理如何？」"
+    },
+    {
+      "page": 5,
+      "x0": 50.0,
+      "x1": 134.0,
+      "width": 84.0,
+      "text": "居士到芙蓉山大",
+      "next_line": "毓縮手曰：「生心受施，淨名早訶。去此一機，居士還甘"
+    }
+  ]
+}

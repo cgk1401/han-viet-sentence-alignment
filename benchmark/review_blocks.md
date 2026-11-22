@@ -3,11 +3,14 @@
 Dùng làm đầu vào kiểm chứng Bước 3 (tách 3 luồng), Bước 4 (tách câu) và tạo đáp án chuẩn `gold_set.json` trước khi chạy thử Bước 5.
 
 ---
+
 ## `dev_q5_short` — [1139a12] | Split: `dev` | Quyển 5 (Trang 50-51)
+
 - **Tiêu đề**: `坐具` / `TỌA CỤ` / `TỌA CỤ`
 - **Các mốc Anchor chứa bên trong**: `[1139a12]`
 
 ### 1. Hán văn (`han_clean`)
+
 ```text
 [1139a12] 梵云尼師壇。此云隨坐衣。根本毘柰
 耶云。尼師但那唐言坐具。五分律云為護身護衣
@@ -17,6 +20,7 @@ Dùng làm đầu vào kiểm chứng Bước 3 (tách 3 luồng), Bước 4 (t�
 ```
 
 ### 2. Phiên âm Hán–Việt (`phienam_clean`)
+
 ```text
 [1139a12] Phạn vân ni-sư-đàn, thử vân tùy toạ y.
 Căn bổn tì-nại-da vân: “Ni-sư-đãn-na đường ngôn
@@ -30,6 +34,7 @@ xích lục thốn).
 ```
 
 ### 3. Dịch nghĩa tiếng Việt (`viet_clean`)
+
 ```text
 [1139a12] Tọa cụ tiếng Phạn là ni-sư-đàn, có nghĩa
 là tùy tọa cụ. Căn bổn tì-nại da nói: “Ni-sư-đãn-na
@@ -43,11 +48,14 @@ rưỡi” (một chét tay Phật dài hai thước bốn tấc Tàu
 ```
 
 ---
+
 ## `dev_q6_short` — [1143b12] | Split: `dev` | Quyển 6 (Trang 3-5)
+
 - **Tiêu đề**: `坐參` / `TOẠ THAM` / `NGỒI TĨNH TÂM TRƯỚC KHI THAM VẤN`
 - **Các mốc Anchor chứa bên trong**: `[1143b12]`
 
 ### 1. Hán văn (`han_clean`)
+
 ```text
 [1143b12]齋罷。堂司行者覆首座。僧堂眾寮前各
 掛坐參牌。將晡時僧堂內裝香點燈。鳴眾寮前
@@ -63,6 +71,7 @@ rưỡi” (một chét tay Phật dài hai thước bốn tấc Tàu
 ```
 
 ### 2. Phiên âm Hán–Việt (`phienam_clean`)
+
 ```text
 [1143b12] Trai bãi, Đường ty hành giả phúc Thủ toạ,
 Tăng đường chúng liêu tiền các quải toạ tham bài.
@@ -86,6 +95,7 @@ chi, toại hữu phóng tham chi thuyết.
 ```
 
 ### 3. Dịch nghĩa tiếng Việt (`viet_clean`)
+
 ```text
 [1143b12] Sau khi thọ trai xong, Đường ty hành giả
 vâng lời Thủ toạ treo bảng thông báo Toạ tham trước
@@ -114,11 +124,14 @@ nói “Phóng tham”.
 ```
 
 ---
+
 ## `test_q5_med` — [1139c04] | Split: `test` | Quyển 5 (Trang 62-63)
+
 - **Tiêu đề**: `數珠` / `SỐ CHÂU` / `XÂU CHUỖI HẠT ĐỂ LẦN`
 - **Các mốc Anchor chứa bên trong**: `[1139c04]`
 
 ### 1. Hán văn (`han_clean`)
+
 ```text
 [1139c04] 牟尼曼陀羅經云。梵語鉢塞莫。梁云
 數珠。系念修業之具也。木槵子經云。昔有國王
@@ -132,6 +145,7 @@ nói “Phóng tham”.
 ```
 
 ### 2. Phiên âm Hán–Việt (`phienam_clean`)
+
 ```text
 [1139c04] Mâu-ni-mạn-đà-la kinh vân: “Phạn ngữ
 Bát-tắc-mạc, Lương vân sổ châu, hệ niệm tu nghiệp
@@ -152,6 +166,7 @@ nghiệp, hoạch thường lạc quả’. Vương ngôn: ‘Ngã
 ```
 
 ### 3. Dịch nghĩa tiếng Việt (`viet_clean`)
+
 ```text
 [1139c04] Kinh Mâu-ni-man-đà-la chép: “Tiếng
 Phạn là bát-tắc-mạc, tiếng Hán (đời Lương) gọi là
@@ -176,11 +191,14 @@ nguyện phụng trì lời Phật dạy!’”.
 ```
 
 ---
+
 ## `test_q5_hard` — [1141a01] | Split: `test` | Quyển 5 (Trang 92-98)
+
 - **Tiêu đề**: `大掛搭歸堂` / `ĐẠI QUẢI ĐÁP QUI ĐƯỜNG` / `GHI TÊN CHO NHIỀU NGƯỜI Ở LẠI CHÙA`
 - **Các mốc Anchor chứa bên trong**: `[1141a01], [1141a25], [1141a26], [1141a27], [1141a28]`
 
 ### 1. Hán văn (`han_clean`)
+
 ```text
 [1141a01] 堂司承侍司報榜。即令行者請新到
 茶。各懷度牒。參頭預備小香合。準歸堂時用。
@@ -218,6 +236,7 @@ nguyện phụng trì lời Phật dạy!’”.
 ```
 
 ### 2. Phiên âm Hán–Việt (`phienam_clean`)
+
 ```text
 [1141a01] Đường ty thừa thị ti báo bảng, tức lệnh
 hành giả thỉnh tân đáo trà. Các hoài độ điệp. Tham
@@ -277,6 +296,7 @@ danh, dư giai bất cụ.
 ```
 
 ### 3. Dịch nghĩa tiếng Việt (`viet_clean`)
+
 ```text
 [1141a01] Đường ty thừa hành bảng báo tiếp nhận
 của thị ty, liền bảo hành giả mời thỉnh những người
@@ -362,11 +382,14 @@ còn kỳ dư đều không nêu ra.
 ```
 
 ---
+
 ## `test_q6_med` — [1148a25] | Split: `test` | Quyển 6 (Trang 80-85)
+
 - **Tiêu đề**: `大夜念誦` / `ĐẠI DẠ NIỆM TỤNG` / `TỤNG NIỆM BAN ĐÊM`
 - **Các mốc Anchor chứa bên trong**: `[1148a25]`
 
 ### 1. Hán văn (`han_clean`)
+
 ```text
 [1148a25]來早出喪。隔日午後堂司行者覆住持兩
 序報眾。掛念誦牌。預報庫司造祭食差人。鋪排
@@ -397,6 +420,7 @@ còn kỳ dư đều không nêu ra.
 ```
 
 ### 2. Phiên âm Hán–Việt (`phienam_clean`)
+
 ```text
 [1148a25] Lai tảo xuất táng. Cách nhật ngọ hậu,
 Đường ty hành giả phúc Trụ trì Lưỡng tự báo chúng,
@@ -445,6 +469,7 @@ cựu hương nhân pháp quyến thứ đệ thiết tế, mạt cử
 ```
 
 ### 3. Dịch nghĩa tiếng Việt (`viet_clean`)
+
 ```text
 [1148a25] Trước ngày đưa đám tang, sau bữa trưa,
 Thị giả Duy-na thưa với Trụ trì, Lưỡng tụ và báo với
@@ -504,11 +529,14 @@ rồi hồi hướng giống như Tri khách đã làm.
 ```
 
 ---
+
 ## `test_q6_hard` — [1148b18] | Split: `test` | Quyển 6 (Trang 85-88)
+
 - **Tiêu đề**: `送亡` / `TỐNG VONG` / `ĐƯA ĐÁM TANG`
 - **Các mốc Anchor chứa bên trong**: `[1148b18], [1148b25]`
 
 ### 1. Hán văn (`han_clean`)
+
 ```text
 [1148b18]凡出喪庫司預分付監作行者。辦柴化
 亡。差撥行僕。鐃鈸鼓樂幡花香燭擡龕喪儀一切
@@ -533,6 +561,7 @@ rồi hồi hướng giống như Tri khách đã làm.
 ```
 
 ### 2. Phiên âm Hán–Việt (`phienam_clean`)
+
 ```text
 [1148b18] Phàm xuất táng, Khố ty dự phân phó giám
 tác hành giả, biện sài hóa vong, sai bát hành bộc, nao
@@ -570,6 +599,7 @@ tống. Duy-na tuỳ khám, đô tự áp tang.
 ```
 
 ### 3. Dịch nghĩa tiếng Việt (`viet_clean`)
+
 ```text
 [1148b18] Khi tống táng, Khố ty phải chuẩn bị trước,
 sai bảo giám sát các hành giả, chuẩn bị củi để thiêu

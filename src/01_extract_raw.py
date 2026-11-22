@@ -7,14 +7,123 @@ Giữ nguyên layout và định dạng nguyên bản, đánh dấu từng trang
 để phục vụ truy vết (traceability) đối chiếu theo yêu cầu của Guideline.
 """
 
+import sys
+import json
 import time
 import argparse
 from pathlib import Path
-from typing import Optional, Dict, Any
+from typing import Optional, Dict, Any, List, Tuple
 try:
     import pymupdf as fitz
 except ImportError:
     import fitz
+
+
+BOOK_PROFILES: Dict[str, Dict[str, Any]] = {
+    "bachtruong": {
+        "default_out_dir": "data_processed/01_raw_txt",
+        "targets": [
+            ("SacTuBachTruongThanhQuy-q5.pdf", "q5_raw.txt"),
+            ("SacTuBachTruongThanhQuy-q6.pdf", "q6_raw.txt"),
+        ],
+    },
+    "bangcusi": {
+        "default_out_dir": "data_processed_bangcusi/01_raw_txt",
+        "targets": [
+            ("Bàng Cư Sĩ Ngữ Lục - Vi - Dương Đình Hỷ.pdf", "vi_raw.txt"),
+            ("Bàng Cư Sĩ Ngữ Lục - Zh - X1336.pdf", "zh_raw.txt"),
+        ],
+    },
+}
+
+_ZH_PROSE_SKIP_TITLES = {
+    "龐居士語錄 X69n1336",
+    "龐居士語錄卷上",
+    "節度使于頔編集",
+    "優婆塞世燈重梓",
+    "語錄",
+}
+_ZH_SENTENCE_END_CHARS = set("。！？）」』")
+
+
+def scan_zh_truncation_warnings(
+    pdf_path: Path,
+    stop_marker: str = "龐居士詩卷中",
+) -> Dict[str, Any]:
+    """
+    Quét cảnh báo dòng văn xuôi nghi bị cụt chữ dựa trên ngưỡng ngoại lai Tukey IQR
+    (w = x1 - x0 < Q1 - 1.5 * IQR).
+    """
+    prose_lines: List[Tuple[int, float, float, float, str]] = []
+    stopped = False
+
+    with fitz.open(pdf_path) as doc:
+        for page_idx, page in enumerate(doc, start=1):
+            if stopped:
+                break
+            page_dict = page.get_text("dict")
+            for block in page_dict.get("blocks", []):
+                if "lines" not in block:
+                    continue
+                for line in block["lines"]:
+                    txt = "".join(span.get("text", "") for span in line.get("spans", [])).strip()
+                    if not txt:
+                        continue
+                    if stop_marker and stop_marker in txt:
+                        stopped = True
+                        break
+                    x0, _, x1, _ = line["bbox"]
+                    width = round(x1 - x0, 1)
+                    prose_lines.append((page_idx, round(x0, 1), round(x1, 1), width, txt))
+                if stopped:
+                    break
+
+    if not prose_lines:
+        return {
+            "pdf_name": pdf_path.name,
+            "total_prose_lines": 0,
+            "q1_pt": 0.0,
+            "q3_pt": 0.0,
+            "iqr_pt": 0.0,
+            "threshold_pt": 0.0,
+            "warning_count": 0,
+            "warnings": [],
+        }
+
+    sorted_widths = sorted(item[3] for item in prose_lines)
+    n = len(sorted_widths)
+    q1 = sorted_widths[n // 4]
+    q3 = sorted_widths[(3 * n) // 4]
+    iqr = round(q3 - q1, 2)
+    threshold = round(q1 - 1.5 * iqr, 2)
+
+    warnings: List[Dict[str, Any]] = []
+    for idx, (pno, x0, x1, width, txt) in enumerate(prose_lines):
+        if txt in _ZH_PROSE_SKIP_TITLES:
+            continue
+        if txt[-1] in _ZH_SENTENCE_END_CHARS:
+            continue
+        if width < threshold:
+            next_line = prose_lines[idx + 1][4] if idx + 1 < len(prose_lines) else ""
+            warnings.append({
+                "page": pno,
+                "x0": x0,
+                "x1": x1,
+                "width": width,
+                "text": txt,
+                "next_line": next_line,
+            })
+
+    return {
+        "pdf_name": pdf_path.name,
+        "total_prose_lines": len(prose_lines),
+        "q1_pt": q1,
+        "q3_pt": q3,
+        "iqr_pt": iqr,
+        "threshold_pt": threshold,
+        "warning_count": len(warnings),
+        "warnings": warnings,
+    }
 
 
 class RawPdfExtractor:
@@ -101,24 +210,29 @@ class RawPdfExtractor:
         }
 
 
-def run_extraction(pdf_dir: Path, output_dir: Path, max_pages: Optional[int] = None) -> Dict[str, Any]:
+def run_extraction(
+    pdf_dir: Path,
+    output_dir: Path,
+    max_pages: Optional[int] = None,
+    book: str = "bachtruong",
+) -> Dict[str, Any]:
     """
-    Hàm thực thi trích xuất cho cả 2 Quyển 5 và Quyển 6.
+    Hàm thực thi trích xuất raw text cho toàn bộ file PDF thuộc profile sách đã chọn.
     """
+    if book not in BOOK_PROFILES:
+        raise ValueError(f"Book profile không hợp lệ: {book}. Chọn từ: {list(BOOK_PROFILES)}")
+
     pdf_dir = Path(pdf_dir)
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    targets = [
-        ("SacTuBachTruongThanhQuy-q5.pdf", "q5_raw.txt"),
-        ("SacTuBachTruongThanhQuy-q6.pdf", "q6_raw.txt"),
-    ]
+    targets = BOOK_PROFILES[book]["targets"]
 
     summaries = {}
     total_start = time.time()
 
     print("=" * 70)
-    print("STAGE 1: TRÍCH XUẤT RAW TEXT TỪ PDF (PyMuPDF)")
+    print(f"STAGE 1: TRÍCH XUẤT RAW TEXT TỪ PDF (PyMuPDF) [book={book}]")
     print(f"Thư mục nguồn PDF:   {pdf_dir}")
     print(f"Thư mục lưu kết quả: {output_dir}")
     print("=" * 70)
@@ -137,6 +251,19 @@ def run_extraction(pdf_dir: Path, output_dir: Path, max_pages: Optional[int] = N
         extractor.save_to_disk(out_file)
         summaries[pdf_name] = extractor.get_summary()
 
+    if book == "bangcusi":
+        zh_pdf = pdf_dir / "Bàng Cư Sĩ Ngữ Lục - Zh - X1336.pdf"
+        if zh_pdf.exists():
+            warn_report = scan_zh_truncation_warnings(zh_pdf)
+            warn_path = output_dir / "zh_truncation_warnings.json"
+            warn_path.write_text(json.dumps(warn_report, ensure_ascii=False, indent=2), encoding="utf-8")
+            print(
+                f"\n[!] Quét dòng cụt văn xuôi Zh: phát hiện {warn_report['warning_count']} dòng nghi cụt "
+                f"(ngưỡng Tukey Q1 - 1.5*IQR < {warn_report['threshold_pt']} pt; "
+                f"Q1={warn_report['q1_pt']}, Q3={warn_report['q3_pt']}, IQR={warn_report['iqr_pt']})"
+            )
+            print(f"    -> Đã lưu log: {warn_path}")
+
     elapsed = time.time() - total_start
     print("\n" + "=" * 70)
     print(f"HOÀN THÀNH STAGE 1 TRONG {elapsed:.2f} GIÂY")
@@ -149,7 +276,17 @@ def run_extraction(pdf_dir: Path, output_dir: Path, max_pages: Optional[int] = N
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Trích xuất text layer thô từ PDF Bách Trượng Thanh Quy.")
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+
+    parser = argparse.ArgumentParser(description="Trích xuất text layer thô từ các file PDF gốc.")
+    parser.add_argument(
+        "--book",
+        type=str,
+        choices=list(BOOK_PROFILES.keys()),
+        default="bachtruong",
+        help="Chọn bộ sách cần xử lý (mặc định: bachtruong)",
+    )
     parser.add_argument(
         "--pdf_dir",
         type=str,
@@ -159,8 +296,8 @@ def main():
     parser.add_argument(
         "--out_dir",
         type=str,
-        default="data_processed/01_raw_txt",
-        help="Thư mục lưu raw text (mặc định: data_processed/01_raw_txt)",
+        default=None,
+        help="Thư mục lưu raw text (mặc định tự chọn theo --book)",
     )
     parser.add_argument(
         "--max_pages",
@@ -170,7 +307,8 @@ def main():
     )
 
     args = parser.parse_args()
-    run_extraction(Path(args.pdf_dir), Path(args.out_dir), args.max_pages)
+    out_dir = args.out_dir or BOOK_PROFILES[args.book]["default_out_dir"]
+    run_extraction(Path(args.pdf_dir), Path(out_dir), args.max_pages, book=args.book)
 
 
 if __name__ == "__main__":
