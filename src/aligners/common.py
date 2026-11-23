@@ -16,11 +16,25 @@ from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
 Transition = Tuple[int, int, float]
 
+BOOK_ALIGN_PROFILES: Dict[str, Dict[str, str]] = {
+    "bachtruong": {
+        "sections_dir": "data_processed/03_sections",
+        "sentences_dir": "data_processed/04_sentences",
+        "aligned_dir": "data_processed/05_aligned",
+    },
+    "bangcusi": {
+        "sections_dir": "data_processed_bangcusi/03_sections",
+        "sentences_dir": "data_processed_bangcusi/04_sentences",
+        "aligned_dir": "data_processed_bangcusi/05_aligned",
+    },
+}
+
 
 def load_alignment_blocks(
     sections_dir: Path,
     sentences_dir: Path,
     only_anchors: Optional[Sequence[str]] = None,
+    book: str = "bachtruong",
 ) -> List[Dict[str, Any]]:
     """
     Nạp danh sách Section Block kèm mảng câu Hán và Việt đã tách sẵn từ Bước 4.
@@ -29,9 +43,13 @@ def load_alignment_blocks(
     sentences_dir = Path(sentences_dir)
 
     sections: List[Dict[str, Any]] = []
-    for vol in (5, 6):
-        sec_path = sections_dir / f"q{vol}_sections.json"
-        if sec_path.exists():
+    if book == "bachtruong":
+        for vol in (5, 6):
+            sec_path = sections_dir / f"q{vol}_sections.json"
+            if sec_path.exists():
+                sections.extend(json.loads(sec_path.read_text(encoding="utf-8")))
+    else:
+        for sec_path in sorted(sections_dir.glob("*_sections.json")):
             sections.extend(json.loads(sec_path.read_text(encoding="utf-8")))
 
     han_data = json.loads((sentences_dir / "sentences_han.json").read_text(encoding="utf-8"))
@@ -55,6 +73,8 @@ def load_alignment_blocks(
             "anchor_id": sec["main_anchor"],
             "volume": sec["volume"],
             "pages": sec["pages"],
+            "block_type": sec.get("block_type", "prose"),
+            "line_matched": sec.get("line_matched"),
             "han_text": sec.get("han_text", ""),
             "phienam_text": sec.get("phienam_text", ""),
             "viet_text": sec.get("viet_text", ""),
@@ -81,7 +101,18 @@ def build_pair_record(
     v_idx_clean = [int(j) for j in viet_indices]
     h_sents = block["han_sents"]
     v_sents = block["viet_sents"]
-    han_str = "".join(h_sents[i] for i in h_idx_clean)
+
+    if block.get("block_type") == "poem" and len(h_idx_clean) > 1:
+        parts: List[str] = []
+        for idx in h_idx_clean:
+            part = h_sents[idx]
+            if parts and parts[-1] and parts[-1][-1] not in "。！？；，":
+                parts[-1] = parts[-1] + "，"
+            parts.append(part)
+        han_str = "".join(parts)
+    else:
+        han_str = "".join(h_sents[i] for i in h_idx_clean)
+
     viet_str = " ".join(v_sents[j] for j in v_idx_clean)
     return {
         "block_id": block["block_id"],
@@ -185,12 +216,13 @@ def run_aligner_pipeline(
     output_path: Path,
     benchmark_blocks_path: Optional[Path] = None,
     benchmark_only: bool = False,
+    book: str = "bachtruong",
 ) -> Dict[str, Any]:
     """
     Hàm điều phối chung để chạy bất kỳ aligner nào trên tập Benchmark hoặc toàn văn.
     """
     only_anchors = load_benchmark_anchors(benchmark_blocks_path) if benchmark_only and benchmark_blocks_path else None
-    blocks = load_alignment_blocks(sections_dir, sentences_dir, only_anchors=only_anchors)
+    blocks = load_alignment_blocks(sections_dir, sentences_dir, only_anchors=only_anchors, book=book)
 
     t0 = time.time()
     all_pairs: List[Dict[str, Any]] = []

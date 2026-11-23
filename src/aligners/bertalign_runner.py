@@ -9,6 +9,7 @@ Method C: Wrapper chạy BertAlign (LaBSE) cho máy có GPU / Google Colab.
 """
 
 import argparse
+import json
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -16,7 +17,7 @@ from typing import Any, Dict, List, Optional
 if __package__ is None:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from aligners.common import build_pair_record, run_aligner_pipeline
+from aligners.common import BOOK_ALIGN_PROFILES, build_pair_record, run_aligner_pipeline
 
 
 def _merge_empty_beads(beads: List[tuple]) -> List[tuple]:
@@ -117,6 +118,8 @@ def make_bertalign_fn(
         v_sents = block["viet_sents"]
         if not h_sents or not v_sents:
             return []
+        if block.get("block_type") == "poem" and len(h_sents) == len(v_sents):
+            return [build_pair_record(block, [i], [i]) for i in range(len(h_sents))]
 
         src = "\n".join(h_sents)
         tgt = "\n".join(v_sents)
@@ -144,9 +147,19 @@ def make_bertalign_fn(
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+
     parser = argparse.ArgumentParser(description="Chạy Method C: BertAlign (LaBSE) trên máy có GPU/Colab.")
-    parser.add_argument("--sections_dir", default="data_processed/03_sections")
-    parser.add_argument("--sentences_dir", default="data_processed/04_sentences")
+    parser.add_argument(
+        "--book",
+        type=str,
+        choices=list(BOOK_ALIGN_PROFILES.keys()),
+        default="bachtruong",
+        help="Chọn bộ sách cần xử lý (mặc định: bachtruong)",
+    )
+    parser.add_argument("--sections_dir", default=None)
+    parser.add_argument("--sentences_dir", default=None)
     parser.add_argument("--benchmark_blocks", default="benchmark/benchmark_blocks.json")
     parser.add_argument("--benchmark-only", action="store_true")
     parser.add_argument("--max_align", type=int, default=8, help="Số câu tối đa gom 1 cặp (mặc định: 8)")
@@ -162,7 +175,18 @@ def main():
     parser.add_argument("--output", default=None)
     args = parser.parse_args()
 
-    out = args.output or ("benchmark/preds/bertalign.json" if args.benchmark_only else "data_processed/05_aligned/bertalign_full.json")
+    profile = BOOK_ALIGN_PROFILES[args.book]
+    sections_dir = args.sections_dir or profile["sections_dir"]
+    sentences_dir = args.sentences_dir or profile["sentences_dir"]
+    if args.output:
+        out = args.output
+    elif args.benchmark_only:
+        out = "benchmark/preds/bertalign.json"
+    elif args.book == "bangcusi":
+        out = f"{profile['aligned_dir']}/bertalign_full.json"
+    else:
+        out = "data_processed/05_aligned/bertalign_full.json"
+
     align_fn = make_bertalign_fn(
         max_align=args.max_align,
         top_k=args.top_k,
@@ -174,12 +198,26 @@ def main():
     run_aligner_pipeline(
         method_name="BertAlign (LaBSE)",
         align_block_fn=align_fn,
-        sections_dir=Path(args.sections_dir),
-        sentences_dir=Path(args.sentences_dir),
+        sections_dir=Path(sections_dir),
+        sentences_dir=Path(sentences_dir),
         output_path=Path(out),
         benchmark_blocks_path=Path(args.benchmark_blocks),
         benchmark_only=args.benchmark_only,
+        book=args.book,
     )
+
+    if args.book == "bangcusi" and not args.merge_empty:
+        payload = json.loads(Path(out).read_text(encoding="utf-8"))
+        unmatched = [
+            p for p in payload.get("pairs", [])
+            if len(p.get("han_indices", [])) == 0 or len(p.get("viet_indices", [])) == 0
+        ]
+        audit_path = Path(out).parent / "unmatched_audit.json"
+        audit_path.write_text(
+            json.dumps({"total_unmatched": len(unmatched), "pairs": unmatched}, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+        print(f"[*] Audit 0-1/1-0 ({len(unmatched)} cặp) -> {audit_path}")
 
 
 if __name__ == "__main__":
