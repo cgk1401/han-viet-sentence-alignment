@@ -1,0 +1,93 @@
+{
+  "stream_b_input_pairs": 400,
+  "stream_b_output_pairs": 395,
+  "stream_a_pairs": 1728,
+  "merged_total_pairs": 2123,
+  "median_vi_han_ratio": 0.9437,
+  "truncation_seams_used": [
+    "祖直下上一日又問祖曰：「",
+    "居士到芙蓉山大毓縮手曰：「生心"
+  ],
+  "action_counts": {
+    "drop_source_truncation": 2,
+    "merge_split_quote_with_next": 1,
+    "drop_unmatched_omission": 1,
+    "resplit_12_10_to_two_11": 1,
+    "merge_continuation_with_prev": 1
+  },
+  "events": [
+    {
+      "block_id": "bcs_d02_mato",
+      "action": "drop_source_truncation",
+      "original_type": "1-5",
+      "matched_seams": [
+        "祖直下上一日又問祖曰：「"
+      ],
+      "han": "祖直下上一日又問祖曰：「如水無筋骨，能勝萬斛舟，此理如何？」",
+      "viet": "-Chỉ có hòa thượng là người chơi được đàn không dây. Cư sĩ bèn lạy. Mã Tổ trở về phòng phương trượng. Bàng Uẩn nói với theo: -Hòa thượng khéo quá hóa vụng! 3. -Một hôm ông hỏi Mã Tổ: -Nước không gân cốt sao mang nổi thuyền nặng vạn hộc?"
+    },
+    {
+      "block_id": "bcs_d05_bachlinh",
+      "action": "merge_split_quote_with_next",
+      "from_types": [
+        "1-0",
+        "1-2"
+      ],
+      "to_type": "2-2",
+      "han": "靈曰：「誰不恁麼？誰不恁麼？」",
+      "viet": "-Ai không? Ai không?"
+    },
+    {
+      "block_id": "bcs_d09_daiduc",
+      "action": "drop_source_truncation",
+      "original_type": "2-3",
+      "matched_seams": [
+        "居士到芙蓉山大毓縮手曰：「生心"
+      ],
+      "han": "居士到芙蓉山大毓縮手曰：「生心受施，淨名早訶。去此一機，居士還甘否？」",
+      "viet": "1. -Một hôm ông đến thăm Đại Dục ở núi Phù Dung. Đại Dục dâng cơm, ông đưa tay nhận; Đại Dục rụt tay lại bảo: -Khi xưa Tịnh Danh chỉ trích thọ khí khi tâm động, nay cơ này ông có chấp nhận không?"
+    },
+    {
+      "block_id": "bcs_d13_daidongphote",
+      "action": "drop_unmatched_omission",
+      "original_type": "1-0",
+      "han": "濟曰：「粥飯底僧，一任點檢。」",
+      "viet": ""
+    },
+    {
+      "block_id": "bcs_d14d_mucdong",
+      "action": "resplit_12_10_to_two_11",
+      "from_types": [
+        "1-2",
+        "1-0"
+      ],
+      "to_types": [
+        "1-1",
+        "1-1"
+      ],
+      "pairs": [
+        {
+          "han": "士曰：「今日什麼時也？」",
+          "viet": "-Hôm nay ngày mấy?"
+        },
+        {
+          "han": "童曰：「插田時也。」",
+          "viet": "-Ngày gieo mạ."
+        }
+      ]
+    },
+    {
+      "block_id": "bcs_d16c_cusimat",
+      "action": "merge_continuation_with_prev",
+      "from_types": [
+        "1-1",
+        "0-1"
+      ],
+      "to_type": "1-2",
+      "ratio_before": 0.882,
+      "ratio_after": 1.412,
+      "han": "居士將入滅，謂靈照曰：「視日早晚及午以報。」",
+      "viet": "Cư sĩ sắp mất bảo Linh Chiếu: -Con ra xem mặt trời lên tới đâu. Nếu là chính ngọ thì báo cho ta biết."
+    }
+  ]
+}
