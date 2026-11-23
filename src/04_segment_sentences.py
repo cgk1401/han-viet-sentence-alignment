@@ -19,7 +19,7 @@ import json
 import time
 import argparse
 from pathlib import Path
-from typing import List, Dict, Any
+from typing import List, Dict, Any, Optional
 
 
 BOOK_SEGMENT_PROFILES: Dict[str, Dict[str, str]] = {
@@ -35,7 +35,8 @@ BOOK_SEGMENT_PROFILES: Dict[str, Dict[str, str]] = {
 
 
 _HAN_END_PUNCT = set("。！？；")
-_PAREN_TRAIL_KEEP = set("。！？；也者之等")
+_HAN_CLOSING_QUOTES = set("」』”’")
+_PAREN_TRAIL_KEEP = set("。！？；也者之等」』”’")
 
 _PROTECTED_PATTERNS = [
     (re.compile(r"\bv\.\s*v\.", re.IGNORECASE), lambda m: m.group(0).replace(".", "<DOT>")),
@@ -47,7 +48,8 @@ _PROTECTED_PATTERNS = [
 
 def segment_han_text(text: str) -> List[str]:
     """
-    Tách văn bản Hán thành từng câu, bảo vệ dấu câu bên trong ngoặc đơn (...).
+    Tách văn bản Hán thành từng câu, bảo vệ dấu câu bên trong ngoặc đơn (...),
+    đồng thời nuốt các dấu đóng ngoặc trích dẫn (」』”’) đứng ngay sau dấu ngắt câu.
     """
     if not text:
         return []
@@ -62,7 +64,9 @@ def segment_han_text(text: str) -> List[str]:
     paren_start_buf_idx = -1
 
     n = len(clean)
-    for i, ch in enumerate(clean):
+    i = 0
+    while i < n:
+        ch = clean[i]
         buf.append(ch)
         if ch == "(":
             if paren_depth == 0:
@@ -82,10 +86,18 @@ def segment_han_text(text: str) -> List[str]:
                         buf = []
                     paren_start_buf_idx = -1
         elif ch in _HAN_END_PUNCT and paren_depth == 0:
+            j = i + 1
+            while j < n and clean[j] in _HAN_CLOSING_QUOTES:
+                buf.append(clean[j])
+                j += 1
             sent = "".join(buf).strip()
             if sent:
                 sents.append(sent)
             buf = []
+            i = j
+            continue
+
+        i += 1
 
     tail = "".join(buf).strip()
     if tail:
@@ -205,7 +217,8 @@ def segment_poem_lines(text: str) -> List[str]:
 def segment_dialogue_vietnamese(text: str) -> List[str]:
     """
     Tách văn bản đối thoại tiếng Việt: giữ nguyên ranh giới lượt thoại bắt đầu
-    bằng '-' hoặc '1. -', rồi tách câu tự nhiên bên trong mỗi lượt thoại.
+    bằng '-' hoặc '1. -', giữ dòng dẫn thoại kết thúc bằng ':' gắn với lời thoại
+    '-' ngay sau, rồi tách câu tự nhiên bên trong mỗi lượt thoại.
     """
     if not text:
         return []
@@ -223,8 +236,12 @@ def segment_dialogue_vietnamese(text: str) -> List[str]:
         if not s:
             _flush_turn()
             continue
-        if cur_turn and re.match(r"^(?:-|(?:\d{1,2}\.\s*-))", s):
-            _flush_turn()
+        if cur_turn:
+            prev_ends_colon = cur_turn[-1].endswith(":")
+            is_numbered_turn = bool(re.match(r"^\d{1,2}\.\s*-", s))
+            is_dash_turn = s.startswith("-")
+            if is_numbered_turn or (is_dash_turn and not prev_ends_colon):
+                _flush_turn()
         cur_turn.append(s)
 
     _flush_turn()
@@ -235,22 +252,58 @@ def segment_dialogue_vietnamese(text: str) -> List[str]:
     return sents
 
 
-def _audit_segmentation(han_sentences: List[Dict[str, Any]], viet_sentences: List[Dict[str, Any]]) -> None:
+def _audit_segmentation(
+    han_sentences: List[Dict[str, Any]],
+    viet_sentences: List[Dict[str, Any]],
+    block_types: Optional[Dict[str, str]] = None,
+) -> None:
     """
     In báo cáo tự kiểm tra chất lượng tách câu (Gate Bước 4).
     """
+    han_empty = sum(1 for s in han_sentences if not s["text"].strip())
+    viet_empty = sum(1 for s in viet_sentences if not s["text"].strip())
     han_broken_paren = sum(1 for s in han_sentences if s["text"].count("(") != s["text"].count(")"))
     viet_broken_paren = sum(1 for s in viet_sentences if s["text"].count("(") != s["text"].count(")"))
+    han_leading_quote = sum(1 for s in han_sentences if s["text"] and s["text"][0] in _HAN_CLOSING_QUOTES)
     short_han = [s for s in han_sentences if len(s["text"]) <= 2]
     short_viet = [s for s in viet_sentences if s["word_count"] <= 1]
     long_han = sorted(han_sentences, key=lambda s: s["char_count"], reverse=True)[:3]
 
     print("\n[*] Tự kiểm tra chất lượng tách câu (Gate Bước 4):")
+    print(f"    - Câu rỗng: Hán={han_empty}, Việt={viet_empty}")
     print(f"    - Câu vỡ cặp ngoặc `()`: Hán={han_broken_paren}, Việt={viet_broken_paren}")
+    print(f"    - Câu Hán mở đầu bằng dấu đóng ngoặc (」』”’): {han_leading_quote}")
     print(f"    - Mảnh quá ngắn (Hán<=2c, Việt<=1w): Hán={len(short_han)}, Việt={len(short_viet)}")
     print("    - Top 3 câu Hán dài nhất:")
     for s in long_han:
         print(f"      * {s['block_id']}#{s['sentence_idx']} ({s['char_count']}c): {s['text'][:60]}...")
+
+    if block_types:
+        han_by_block: Dict[str, int] = {}
+        viet_by_block: Dict[str, int] = {}
+        for s in han_sentences:
+            han_by_block[s["block_id"]] = han_by_block.get(s["block_id"], 0) + 1
+        for s in viet_sentences:
+            viet_by_block[s["block_id"]] = viet_by_block.get(s["block_id"], 0) + 1
+
+        distinct_types = list(dict.fromkeys(block_types.values()))
+        if len(distinct_types) > 1:
+            print("    - Thống kê theo block_type:")
+            for bt in distinct_types:
+                bids = [bid for bid, t in block_types.items() if t == bt]
+                h_cnt = sum(han_by_block.get(bid, 0) for bid in bids)
+                v_cnt = sum(viet_by_block.get(bid, 0) for bid in bids)
+                print(f"      * {bt:<10}: {len(bids):>3} blocks | Hán={h_cnt:,} | Việt={v_cnt:,}")
+
+        dialogue_bids = [bid for bid, t in block_types.items() if t == "dialogue"]
+        if dialogue_bids:
+            print(f"\n[*] Bảng số câu theo từng Dialogue block ({len(dialogue_bids)} blocks):")
+            print(f"    {'block_id':<24} {'Hán':>6} {'Việt':>6} {'Chênh':>7}")
+            print("    " + "-" * 47)
+            for bid in dialogue_bids:
+                hc = han_by_block.get(bid, 0)
+                vc = viet_by_block.get(bid, 0)
+                print(f"    {bid:<24} {hc:>6} {vc:>6} {vc - hc:>+7}")
 
 
 def run_segmentation(input_dir: Path, output_dir: Path, book: str = "bachtruong") -> None:
@@ -289,6 +342,7 @@ def run_segmentation(input_dir: Path, output_dir: Path, book: str = "bachtruong"
 
     han_sentences: List[Dict[str, Any]] = []
     viet_sentences: List[Dict[str, Any]] = []
+    block_types: Dict[str, str] = {}
 
     for block in all_blocks:
         block_id = block["block_id"]
@@ -296,6 +350,7 @@ def run_segmentation(input_dir: Path, output_dir: Path, book: str = "bachtruong"
         vol = block["volume"]
         pages = block["pages"]
         btype = block.get("block_type", "prose")
+        block_types[block_id] = btype
 
         if btype == "poem":
             h_sents = segment_poem_lines(block.get("han_text", ""))
@@ -340,7 +395,7 @@ def run_segmentation(input_dir: Path, output_dir: Path, book: str = "bachtruong"
     print(f"    - Tổng số câu Hán:        {len(han_sentences):,}")
     print(f"    - Tổng số câu tiếng Việt: {len(viet_sentences):,}")
 
-    _audit_segmentation(han_sentences, viet_sentences)
+    _audit_segmentation(han_sentences, viet_sentences, block_types=block_types)
 
     elapsed = time.time() - start_time
     print(f"\n[✓] Hoàn thành Stage 4 trong {elapsed:.2f}s")

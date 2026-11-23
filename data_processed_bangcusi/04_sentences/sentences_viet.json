@@ -1,5 +1,4433 @@
 [
   {
+    "block_id": "bcs_d00_tieutruyen",
+    "anchor_id": "d00_tieutruyen",
+    "volume": 1,
+    "pages": "Vi:6|Zh:1-7",
+    "sentence_idx": 1,
+    "text": "Nhượng Châu cư sĩ Bàng Uẩn tên tự Đạo Huyền là người huyện Hành Dương, Hành Châu.",
+    "word_count": 17
+  },
+  {
+    "block_id": "bcs_d00_tieutruyen",
+    "anchor_id": "d00_tieutruyen",
+    "volume": 1,
+    "pages": "Vi:6|Zh:1-7",
+    "sentence_idx": 2,
+    "text": "Gia đình vốn theo Đạo Nho, ông sớm ngộ trần lao, chí cầu chân đế.",
+    "word_count": 15
+  },
+  {
+    "block_id": "bcs_d00_tieutruyen",
+    "anchor_id": "d00_tieutruyen",
+    "volume": 1,
+    "pages": "Vi:6|Zh:1-7",
+    "sentence_idx": 3,
+    "text": "Dù cư sĩ ở đâu, hoặc đi và tới nơi nào cũng có người đặt câu hỏi, và cư sĩ đều trả lời thỏa đáng, như vang theo trống.",
+    "word_count": 29
+  },
+  {
+    "block_id": "bcs_d00_tieutruyen",
+    "anchor_id": "d00_tieutruyen",
+    "volume": 1,
+    "pages": "Vi:6|Zh:1-7",
+    "sentence_idx": 4,
+    "text": "Ông không phải là loại người có thể đánh giá hay xếp hạng vào loại người nào được.",
+    "word_count": 18
+  },
+  {
+    "block_id": "bcs_d01_thachdau",
+    "anchor_id": "d01_thachdau",
+    "volume": 1,
+    "pages": "Vi:6|Zh:1",
+    "sentence_idx": 1,
+    "text": "1. -Khoảng đầu năm Đường Trinh Nguyên ông đến thăm Thạch Đầu hỏi",
+    "word_count": 13
+  },
+  {
+    "block_id": "bcs_d01_thachdau",
+    "anchor_id": "d01_thachdau",
+    "volume": 1,
+    "pages": "Vi:6|Zh:1",
+    "sentence_idx": 2,
+    "text": "-Người không làm bạn với vạn pháp là ai?",
+    "word_count": 9
+  },
+  {
+    "block_id": "bcs_d01_thachdau",
+    "anchor_id": "d01_thachdau",
+    "volume": 1,
+    "pages": "Vi:6|Zh:1",
+    "sentence_idx": 3,
+    "text": "Thạch Đầu lấy tay bịt miệng ông.",
+    "word_count": 7
+  },
+  {
+    "block_id": "bcs_d01_thachdau",
+    "anchor_id": "d01_thachdau",
+    "volume": 1,
+    "pages": "Vi:6|Zh:1",
+    "sentence_idx": 4,
+    "text": "Ông hoát nhiên có tỉnh.",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d01_thachdau",
+    "anchor_id": "d01_thachdau",
+    "volume": 1,
+    "pages": "Vi:6|Zh:1",
+    "sentence_idx": 5,
+    "text": "2. -Một hôm Thạch Đầu hỏi ông: -Từ khi ông gặp lão tăng, việc hàng ngày thế nào?",
+    "word_count": 18
+  },
+  {
+    "block_id": "bcs_d01_thachdau",
+    "anchor_id": "d01_thachdau",
+    "volume": 1,
+    "pages": "Vi:6|Zh:1",
+    "sentence_idx": 6,
+    "text": "-Nếu hỏi việc hàng ngày thì con không có chỗ mở miệng.",
+    "word_count": 12
+  },
+  {
+    "block_id": "bcs_d01_thachdau",
+    "anchor_id": "d01_thachdau",
+    "volume": 1,
+    "pages": "Vi:6|Zh:1",
+    "sentence_idx": 7,
+    "text": "-Vì tôi biết ông như thế nên nay tôi mới hỏi.",
+    "word_count": 11
+  },
+  {
+    "block_id": "bcs_d01_thachdau",
+    "anchor_id": "d01_thachdau",
+    "volume": 1,
+    "pages": "Vi:6|Zh:1",
+    "sentence_idx": 8,
+    "text": "Ông bèn trình lên bài kệ: Việc hàng ngày không khác Riêng tôi tự thấy vui Mọi việc chẳng nắm bỏ Mọi chốn chẳng nghịch suôi Gò núi hết bụi đời Thần thông và diệu dụng Xách nước, bổ củi thôi.",
+    "word_count": 41
+  },
+  {
+    "block_id": "bcs_d01_thachdau",
+    "anchor_id": "d01_thachdau",
+    "volume": 1,
+    "pages": "Vi:6|Zh:1",
+    "sentence_idx": 9,
+    "text": "Thạch Đầu chấp nhận và hỏi: -Ông sẽ mặc áo đen hay áo trắng?",
+    "word_count": 14
+  },
+  {
+    "block_id": "bcs_d01_thachdau",
+    "anchor_id": "d01_thachdau",
+    "volume": 1,
+    "pages": "Vi:6|Zh:1",
+    "sentence_idx": 10,
+    "text": "-Xin cho con theo sở nguyện.",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d01_thachdau",
+    "anchor_id": "d01_thachdau",
+    "volume": 1,
+    "pages": "Vi:6|Zh:1",
+    "sentence_idx": 11,
+    "text": "Do đó ông không cạo đầu, không nhuộm áo.",
+    "word_count": 9
+  },
+  {
+    "block_id": "bcs_d02_mato",
+    "anchor_id": "d02_mato",
+    "volume": 1,
+    "pages": "Vi:7|Zh:1",
+    "sentence_idx": 1,
+    "text": "1. -Sau ông tới Giang Tây tham Mã Tổ.",
+    "word_count": 9
+  },
+  {
+    "block_id": "bcs_d02_mato",
+    "anchor_id": "d02_mato",
+    "volume": 1,
+    "pages": "Vi:7|Zh:1",
+    "sentence_idx": 2,
+    "text": "Ông hỏi: -Người không cùng vạn pháp làm bạn là ai?",
+    "word_count": 11
+  },
+  {
+    "block_id": "bcs_d02_mato",
+    "anchor_id": "d02_mato",
+    "volume": 1,
+    "pages": "Vi:7|Zh:1",
+    "sentence_idx": 3,
+    "text": "-Đợi tới khi ông hớp một ngụm cạn hết nước Tây Giang tôi sẽ bảo ông.",
+    "word_count": 16
+  },
+  {
+    "block_id": "bcs_d02_mato",
+    "anchor_id": "d02_mato",
+    "volume": 1,
+    "pages": "Vi:7|Zh:1",
+    "sentence_idx": 4,
+    "text": "Ngay câu nói ấy ông lãnh ngộ huyền chỉ.",
+    "word_count": 9
+  },
+  {
+    "block_id": "bcs_d02_mato",
+    "anchor_id": "d02_mato",
+    "volume": 1,
+    "pages": "Vi:7|Zh:1",
+    "sentence_idx": 5,
+    "text": "Bèn trình bài kệ: Mười phương đều tụ lại Người người học vô vi Đây là trường chọn Phật Tâm Không trúng kỳ thi.",
+    "word_count": 24
+  },
+  {
+    "block_id": "bcs_d02_mato",
+    "anchor_id": "d02_mato",
+    "volume": 1,
+    "pages": "Vi:7|Zh:1",
+    "sentence_idx": 6,
+    "text": "Ông ở lại tham học với Mã Tổ hai năm.",
+    "word_count": 10
+  },
+  {
+    "block_id": "bcs_d02_mato",
+    "anchor_id": "d02_mato",
+    "volume": 1,
+    "pages": "Vi:7|Zh:1",
+    "sentence_idx": 7,
+    "text": "Ông có viết bài kệ: Có trai chẳng cưới vợ Có gái chẳng gả chồng Cả nhà vui hội họp Cùng bàn lý vô sanh.",
+    "word_count": 25
+  },
+  {
+    "block_id": "bcs_d02_mato",
+    "anchor_id": "d02_mato",
+    "volume": 1,
+    "pages": "Vi:7|Zh:1",
+    "sentence_idx": 8,
+    "text": "2. -Một hôm ông hỏi Mã Tổ: -Một người chẳng rõ bản lai, thỉnh hòa thượng ngưởng mặt.",
+    "word_count": 18
+  },
+  {
+    "block_id": "bcs_d02_mato",
+    "anchor_id": "d02_mato",
+    "volume": 1,
+    "pages": "Vi:7|Zh:1",
+    "sentence_idx": 9,
+    "text": "Mã Tổ cúi mặt xuống.",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d02_mato",
+    "anchor_id": "d02_mato",
+    "volume": 1,
+    "pages": "Vi:7|Zh:1",
+    "sentence_idx": 10,
+    "text": "-Chỉ có hòa thượng là người chơi được đàn không dây.",
+    "word_count": 11
+  },
+  {
+    "block_id": "bcs_d02_mato",
+    "anchor_id": "d02_mato",
+    "volume": 1,
+    "pages": "Vi:7|Zh:1",
+    "sentence_idx": 11,
+    "text": "Cư sĩ bèn lạy.",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d02_mato",
+    "anchor_id": "d02_mato",
+    "volume": 1,
+    "pages": "Vi:7|Zh:1",
+    "sentence_idx": 12,
+    "text": "Mã Tổ trở về phòng phương trượng.",
+    "word_count": 7
+  },
+  {
+    "block_id": "bcs_d02_mato",
+    "anchor_id": "d02_mato",
+    "volume": 1,
+    "pages": "Vi:7|Zh:1",
+    "sentence_idx": 13,
+    "text": "Bàng Uẩn nói với theo: -Hòa thượng khéo quá hóa vụng!",
+    "word_count": 11
+  },
+  {
+    "block_id": "bcs_d02_mato",
+    "anchor_id": "d02_mato",
+    "volume": 1,
+    "pages": "Vi:7|Zh:1",
+    "sentence_idx": 14,
+    "text": "3. -Một hôm ông hỏi Mã Tổ: -Nước không gân cốt sao mang nổi thuyền nặng vạn hộc?",
+    "word_count": 18
+  },
+  {
+    "block_id": "bcs_d02_mato",
+    "anchor_id": "d02_mato",
+    "volume": 1,
+    "pages": "Vi:7|Zh:1",
+    "sentence_idx": 15,
+    "text": "-Nơi đây chẳng có nước, cũng chẳng có thuyền, nói gân cốt cái gì?",
+    "word_count": 14
+  },
+  {
+    "block_id": "bcs_d02b_duocson",
+    "anchor_id": "d02b_duocson",
+    "volume": 1,
+    "pages": "Vi:7-8|Zh:1",
+    "sentence_idx": 1,
+    "text": "1. -Ông tới tham Dược Sơn.",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d02b_duocson",
+    "anchor_id": "d02b_duocson",
+    "volume": 1,
+    "pages": "Vi:7-8|Zh:1",
+    "sentence_idx": 2,
+    "text": "Dược Sơn hỏi: -Chuyện ấy có thể chứa trong nhất thừa không?",
+    "word_count": 12
+  },
+  {
+    "block_id": "bcs_d02b_duocson",
+    "anchor_id": "d02b_duocson",
+    "volume": 1,
+    "pages": "Vi:7-8|Zh:1",
+    "sentence_idx": 3,
+    "text": "-Con hàng ngày lo kiếm bữa, không biết chuyện ấy có trong nhất thừa không?",
+    "word_count": 15
+  },
+  {
+    "block_id": "bcs_d02b_duocson",
+    "anchor_id": "d02b_duocson",
+    "volume": 1,
+    "pages": "Vi:7-8|Zh:1",
+    "sentence_idx": 4,
+    "text": "-Ông chẳng gặp Thạch Đầu có đúng không?",
+    "word_count": 8
+  },
+  {
+    "block_id": "bcs_d02b_duocson",
+    "anchor_id": "d02b_duocson",
+    "volume": 1,
+    "pages": "Vi:7-8|Zh:1",
+    "sentence_idx": 5,
+    "text": "-Giơ tay lên, hạ tay xuống chưa phải là hảo thủ.",
+    "word_count": 11
+  },
+  {
+    "block_id": "bcs_d02b_duocson",
+    "anchor_id": "d02b_duocson",
+    "volume": 1,
+    "pages": "Vi:7-8|Zh:1",
+    "sentence_idx": 6,
+    "text": "-Làm phương trượng lão tăng bận lắm!",
+    "word_count": 7
+  },
+  {
+    "block_id": "bcs_d02b_duocson",
+    "anchor_id": "d02b_duocson",
+    "volume": 1,
+    "pages": "Vi:7-8|Zh:1",
+    "sentence_idx": 7,
+    "text": "-Trân trọng!",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d02b_duocson",
+    "anchor_id": "d02b_duocson",
+    "volume": 1,
+    "pages": "Vi:7-8|Zh:1",
+    "sentence_idx": 8,
+    "text": "-Giơ tay lên, hạ tay xuống là hảo thủ.",
+    "word_count": 9
+  },
+  {
+    "block_id": "bcs_d02b_duocson",
+    "anchor_id": "d02b_duocson",
+    "volume": 1,
+    "pages": "Vi:7-8|Zh:1",
+    "sentence_idx": 9,
+    "text": "-Câu hỏi về nhất thừa đã mất rồi!",
+    "word_count": 8
+  },
+  {
+    "block_id": "bcs_d02b_duocson",
+    "anchor_id": "d02b_duocson",
+    "volume": 1,
+    "pages": "Vi:7-8|Zh:1",
+    "sentence_idx": 10,
+    "text": "-Phải, phải.",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d02b_duocson",
+    "anchor_id": "d02b_duocson",
+    "volume": 1,
+    "pages": "Vi:7-8|Zh:1",
+    "sentence_idx": 11,
+    "text": "2. -Khi ông từ biệt, Dược Sơn sai 10 thiền khách tiễn đến cửa, ông chỉ tuyết đang rơi nói: -Tuyết đẹp thay!",
+    "word_count": 23
+  },
+  {
+    "block_id": "bcs_d02b_duocson",
+    "anchor_id": "d02b_duocson",
+    "volume": 1,
+    "pages": "Vi:7-8|Zh:1",
+    "sentence_idx": 12,
+    "text": "Từng phiến, từng phiến không rơi chỗ khác.",
+    "word_count": 8
+  },
+  {
+    "block_id": "bcs_d02b_duocson",
+    "anchor_id": "d02b_duocson",
+    "volume": 1,
+    "pages": "Vi:7-8|Zh:1",
+    "sentence_idx": 13,
+    "text": "Có Toàn thiền khách hỏi: -Rơi xuống đâu vậy?",
+    "word_count": 9
+  },
+  {
+    "block_id": "bcs_d02b_duocson",
+    "anchor_id": "d02b_duocson",
+    "volume": 1,
+    "pages": "Vi:7-8|Zh:1",
+    "sentence_idx": 14,
+    "text": "Ông cho một tát tai, Toàn thiền khách kêu lên: -Sao thô bạo vậy?",
+    "word_count": 14
+  },
+  {
+    "block_id": "bcs_d02b_duocson",
+    "anchor_id": "d02b_duocson",
+    "volume": 1,
+    "pages": "Vi:7-8|Zh:1",
+    "sentence_idx": 15,
+    "text": "-Vậy cũng xưng là thiền khách, ngay lão Diêm Vương cũng chẳng thể tha ông.",
+    "word_count": 15
+  },
+  {
+    "block_id": "bcs_d02b_duocson",
+    "anchor_id": "d02b_duocson",
+    "volume": 1,
+    "pages": "Vi:7-8|Zh:1",
+    "sentence_idx": 16,
+    "text": "-Còn cư sĩ thì sao?",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d02b_duocson",
+    "anchor_id": "d02b_duocson",
+    "volume": 1,
+    "pages": "Vi:7-8|Zh:1",
+    "sentence_idx": 17,
+    "text": "Ông lại tát thêm một cái nữa: -Có mắt như mù, có miệng như câm.",
+    "word_count": 15
+  },
+  {
+    "block_id": "bcs_d03_tephong",
+    "anchor_id": "d03_tephong",
+    "volume": 1,
+    "pages": "Vi:8-9|Zh:1-2",
+    "sentence_idx": 1,
+    "text": "1. -Ông tới thăm Tế Phong, vừa mới bước vào viện Tế Phong đã hỏi: -Kẻ tục nhân này không ngớt tới viện để được gì?",
+    "word_count": 26
+  },
+  {
+    "block_id": "bcs_d03_tephong",
+    "anchor_id": "d03_tephong",
+    "volume": 1,
+    "pages": "Vi:8-9|Zh:1-2",
+    "sentence_idx": 2,
+    "text": "Ông ngoảnh nhìn hai bên rồi hỏi: -Ai nói thế?",
+    "word_count": 10
+  },
+  {
+    "block_id": "bcs_d03_tephong",
+    "anchor_id": "d03_tephong",
+    "volume": 1,
+    "pages": "Vi:8-9|Zh:1-2",
+    "sentence_idx": 3,
+    "text": "Ai nói thế?",
+    "word_count": 3
+  },
+  {
+    "block_id": "bcs_d03_tephong",
+    "anchor_id": "d03_tephong",
+    "volume": 1,
+    "pages": "Vi:8-9|Zh:1-2",
+    "sentence_idx": 4,
+    "text": "Tế Phong hét lớn.",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d03_tephong",
+    "anchor_id": "d03_tephong",
+    "volume": 1,
+    "pages": "Vi:8-9|Zh:1-2",
+    "sentence_idx": 5,
+    "text": "Ông nói: -Là tôi đây!",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d03_tephong",
+    "anchor_id": "d03_tephong",
+    "volume": 1,
+    "pages": "Vi:8-9|Zh:1-2",
+    "sentence_idx": 6,
+    "text": "-Nói thẳng có phải không?",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d03_tephong",
+    "anchor_id": "d03_tephong",
+    "volume": 1,
+    "pages": "Vi:8-9|Zh:1-2",
+    "sentence_idx": 7,
+    "text": "-Còn có gì đàng sau sao?",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d03_tephong",
+    "anchor_id": "d03_tephong",
+    "volume": 1,
+    "pages": "Vi:8-9|Zh:1-2",
+    "sentence_idx": 8,
+    "text": "Ngoảnh đầu lại Tế Phong kêu: -Nhìn kìa!",
+    "word_count": 8
+  },
+  {
+    "block_id": "bcs_d03_tephong",
+    "anchor_id": "d03_tephong",
+    "volume": 1,
+    "pages": "Vi:8-9|Zh:1-2",
+    "sentence_idx": 9,
+    "text": "Nhìn kìa!",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d03_tephong",
+    "anchor_id": "d03_tephong",
+    "volume": 1,
+    "pages": "Vi:8-9|Zh:1-2",
+    "sentence_idx": 10,
+    "text": "-Giặc cỏ đại bại!",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d03_tephong",
+    "anchor_id": "d03_tephong",
+    "volume": 1,
+    "pages": "Vi:8-9|Zh:1-2",
+    "sentence_idx": 11,
+    "text": "Tế Phong không nói gì.",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d03_tephong",
+    "anchor_id": "d03_tephong",
+    "volume": 1,
+    "pages": "Vi:8-9|Zh:1-2",
+    "sentence_idx": 12,
+    "text": "2. -Một hôm ông cùng Tế Phong dạo bước, ông bước lên trước một bước và nói: -Tôi hơn ông một bước.",
+    "word_count": 22
+  },
+  {
+    "block_id": "bcs_d03_tephong",
+    "anchor_id": "d03_tephong",
+    "volume": 1,
+    "pages": "Vi:8-9|Zh:1-2",
+    "sentence_idx": 13,
+    "text": "-Chẳng trước chẳng sau, ông già còn muốn trước.",
+    "word_count": 9
+  },
+  {
+    "block_id": "bcs_d03_tephong",
+    "anchor_id": "d03_tephong",
+    "volume": 1,
+    "pages": "Vi:8-9|Zh:1-2",
+    "sentence_idx": 14,
+    "text": "-Khổ trong khổ không nói thế.",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d03_tephong",
+    "anchor_id": "d03_tephong",
+    "volume": 1,
+    "pages": "Vi:8-9|Zh:1-2",
+    "sentence_idx": 15,
+    "text": "-Sợ tôn ông không cam tâm.",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d03_tephong",
+    "anchor_id": "d03_tephong",
+    "volume": 1,
+    "pages": "Vi:8-9|Zh:1-2",
+    "sentence_idx": 16,
+    "text": "-Nếu tôi không đồng ý thì ông làm gì?",
+    "word_count": 9
+  },
+  {
+    "block_id": "bcs_d03_tephong",
+    "anchor_id": "d03_tephong",
+    "volume": 1,
+    "pages": "Vi:8-9|Zh:1-2",
+    "sentence_idx": 17,
+    "text": "-Nếu tôi có gậy trong tay thì nện ông một trận không thương sót.",
+    "word_count": 14
+  },
+  {
+    "block_id": "bcs_d03_tephong",
+    "anchor_id": "d03_tephong",
+    "volume": 1,
+    "pages": "Vi:8-9|Zh:1-2",
+    "sentence_idx": 18,
+    "text": "Ông liền thoi cho Tế Phong một đấm: -Không tốt lắm.",
+    "word_count": 11
+  },
+  {
+    "block_id": "bcs_d03_tephong",
+    "anchor_id": "d03_tephong",
+    "volume": 1,
+    "pages": "Vi:8-9|Zh:1-2",
+    "sentence_idx": 19,
+    "text": "Tế Phong kiếm gậy ông ngăn lại;",
+    "word_count": 7
+  },
+  {
+    "block_id": "bcs_d03_tephong",
+    "anchor_id": "d03_tephong",
+    "volume": 1,
+    "pages": "Vi:8-9|Zh:1-2",
+    "sentence_idx": 20,
+    "text": "-Hôm nay giặc cỏ đại bại rồi.",
+    "word_count": 7
+  },
+  {
+    "block_id": "bcs_d03_tephong",
+    "anchor_id": "d03_tephong",
+    "volume": 1,
+    "pages": "Vi:8-9|Zh:1-2",
+    "sentence_idx": 21,
+    "text": "Tế Phong cười lớn: -Là tôi vụng về hay ông khéo léo.",
+    "word_count": 12
+  },
+  {
+    "block_id": "bcs_d03_tephong",
+    "anchor_id": "d03_tephong",
+    "volume": 1,
+    "pages": "Vi:8-9|Zh:1-2",
+    "sentence_idx": 22,
+    "text": "Ông vỗ tay: -Thế là hòa!",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d03_tephong",
+    "anchor_id": "d03_tephong",
+    "volume": 1,
+    "pages": "Vi:8-9|Zh:1-2",
+    "sentence_idx": 23,
+    "text": "3. -Một hôm ông hỏi Tế Phong: -Từ đây đến đỉnh núi xa bao nhiêu dậm?",
+    "word_count": 16
+  },
+  {
+    "block_id": "bcs_d03_tephong",
+    "anchor_id": "d03_tephong",
+    "volume": 1,
+    "pages": "Vi:8-9|Zh:1-2",
+    "sentence_idx": 24,
+    "text": "-Ông từ đâu tới?",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d03_tephong",
+    "anchor_id": "d03_tephong",
+    "volume": 1,
+    "pages": "Vi:8-9|Zh:1-2",
+    "sentence_idx": 25,
+    "text": "-Dốc không thể nói.",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d03_tephong",
+    "anchor_id": "d03_tephong",
+    "volume": 1,
+    "pages": "Vi:8-9|Zh:1-2",
+    "sentence_idx": 26,
+    "text": "-Dốc nhiều ít?",
+    "word_count": 3
+  },
+  {
+    "block_id": "bcs_d03_tephong",
+    "anchor_id": "d03_tephong",
+    "volume": 1,
+    "pages": "Vi:8-9|Zh:1-2",
+    "sentence_idx": 27,
+    "text": "-Một, hai, ba.",
+    "word_count": 3
+  },
+  {
+    "block_id": "bcs_d03_tephong",
+    "anchor_id": "d03_tephong",
+    "volume": 1,
+    "pages": "Vi:8-9|Zh:1-2",
+    "sentence_idx": 28,
+    "text": "-Bốn, năm, sáu.",
+    "word_count": 3
+  },
+  {
+    "block_id": "bcs_d03_tephong",
+    "anchor_id": "d03_tephong",
+    "volume": 1,
+    "pages": "Vi:8-9|Zh:1-2",
+    "sentence_idx": 29,
+    "text": "-Sao không nói bẩy?",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d03_tephong",
+    "anchor_id": "d03_tephong",
+    "volume": 1,
+    "pages": "Vi:8-9|Zh:1-2",
+    "sentence_idx": 30,
+    "text": "-Nếu tôi nói bẩy sẽ có tám.",
+    "word_count": 7
+  },
+  {
+    "block_id": "bcs_d03_tephong",
+    "anchor_id": "d03_tephong",
+    "volume": 1,
+    "pages": "Vi:8-9|Zh:1-2",
+    "sentence_idx": 31,
+    "text": "Cư sĩ nói: -Ông có thể ngưng ở đó.",
+    "word_count": 9
+  },
+  {
+    "block_id": "bcs_d03_tephong",
+    "anchor_id": "d03_tephong",
+    "volume": 1,
+    "pages": "Vi:8-9|Zh:1-2",
+    "sentence_idx": 32,
+    "text": "-Ông cứ tiếp tục.",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d03_tephong",
+    "anchor_id": "d03_tephong",
+    "volume": 1,
+    "pages": "Vi:8-9|Zh:1-2",
+    "sentence_idx": 33,
+    "text": "Cư sĩ hét lớn đi ra.",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d03_tephong",
+    "anchor_id": "d03_tephong",
+    "volume": 1,
+    "pages": "Vi:8-9|Zh:1-2",
+    "sentence_idx": 34,
+    "text": "Tế Phong cũng hét lớn.",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d03_tephong",
+    "anchor_id": "d03_tephong",
+    "volume": 1,
+    "pages": "Vi:8-9|Zh:1-2",
+    "sentence_idx": 35,
+    "text": "4. -Một hôm ông bảo Tế Phong: -Không nên nói trực tiếp.",
+    "word_count": 12
+  },
+  {
+    "block_id": "bcs_d03_tephong",
+    "anchor_id": "d03_tephong",
+    "volume": 1,
+    "pages": "Vi:8-9|Zh:1-2",
+    "sentence_idx": 36,
+    "text": "-Xin Bàng công chỉ cho tôi.",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d03_tephong",
+    "anchor_id": "d03_tephong",
+    "volume": 1,
+    "pages": "Vi:8-9|Zh:1-2",
+    "sentence_idx": 37,
+    "text": "-Sao ông thất thần vậy?",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d03_tephong",
+    "anchor_id": "d03_tephong",
+    "volume": 1,
+    "pages": "Vi:8-9|Zh:1-2",
+    "sentence_idx": 38,
+    "text": "-Tôi có câu hỏi nhưng ông trả lời không được.",
+    "word_count": 10
+  },
+  {
+    "block_id": "bcs_d03_tephong",
+    "anchor_id": "d03_tephong",
+    "volume": 1,
+    "pages": "Vi:8-9|Zh:1-2",
+    "sentence_idx": 39,
+    "text": "-Đúng vậy, đúng như tôi nghĩ.",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 1,
+    "text": "1. -Một hôm Đơn Hà Thiên Nhiên đến thăm ông.",
+    "word_count": 10
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 2,
+    "text": "Vừa tới cửa thì thấy con gái ông là Linh Chiếu đang mang một giỏ rau.",
+    "word_count": 16
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 3,
+    "text": "Đơn Hà hỏi: -Cư sĩ có nhà không?",
+    "word_count": 8
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 4,
+    "text": "Linh Chiếu đặt rỏ rau xuống, lễ phép khoanh tay đứng im.",
+    "word_count": 12
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 5,
+    "text": "Đơn Hà hỏi lại: -Cư sĩ có nhà không?",
+    "word_count": 9
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 6,
+    "text": "Linh Chiếu nhấc giỏ rau lên, bước đi.",
+    "word_count": 8
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 7,
+    "text": "Khi cư sĩ về, Linh Chiếu thuật lại cho ông nghe.",
+    "word_count": 11
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 8,
+    "text": "Cư sĩ hỏi: -Đơn Hà có đây không?",
+    "word_count": 8
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 9,
+    "text": "-Ổng đi rồi!",
+    "word_count": 3
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 10,
+    "text": "-Sữa vẽ trên đất đỏ (chỉ một việc vô dụng).",
+    "word_count": 10
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 11,
+    "text": "2. -Sau, khi Đơn Hà đến thăm ông, mặc dầu ông thấy Đơn Hà đến, ông không đứng dậy nghênh đón hay nói một câu gì.",
+    "word_count": 26
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 12,
+    "text": "Đơn Hà giơ phất tử lên, ông cũng giơ trùy lên.",
+    "word_count": 11
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 13,
+    "text": "Đơn Hà hỏi: -Chỉ là cái này hay còn gì nữa không?",
+    "word_count": 12
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 14,
+    "text": "-Lần này gập ông không giống các lần trước.",
+    "word_count": 9
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 15,
+    "text": "-Chẳng tổn hại thanh danh.",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 16,
+    "text": "-Ông vừa bị một vố.",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 17,
+    "text": "-Nếu là vậy tôi đã bị á khẩu.",
+    "word_count": 8
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 18,
+    "text": "-Ông bị á khẩu là do bản phận sự của ông, và bây giờ ông làm tôi bị lây.",
+    "word_count": 19
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 19,
+    "text": "Đơn Hà ném phất tử xuống và bỏ đi.",
+    "word_count": 9
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 20,
+    "text": "Ông gọi: -Nhiên xà lê!",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 21,
+    "text": "Nhiên xà lê!",
+    "word_count": 3
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 22,
+    "text": "Đơn Hà đi không ngoảnh cổ lại.",
+    "word_count": 7
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 23,
+    "text": "-Ông ta không những câm mà còn điếc nữa!",
+    "word_count": 9
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 24,
+    "text": "3. -Một hôm, Đơn Hà lại đến thăm ông, khi đi tới cửa thì họ gập nhau.",
+    "word_count": 17
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 25,
+    "text": "Đơn Hà hỏi: -Cư sĩ có nhà không?",
+    "word_count": 8
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 26,
+    "text": "-Người đói không chọn thức ăn.",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 27,
+    "text": "-Lão Bàng có nhà không?",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 28,
+    "text": "-Trời xanh!",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 29,
+    "text": "Trời xanh!",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 30,
+    "text": "Bàng cư sĩ nói rồi đi vào nhà.",
+    "word_count": 8
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 31,
+    "text": "Đơn Hà cũng than: -Trời xanh!",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 32,
+    "text": "Trời xanh!",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 33,
+    "text": "Than rồi trở về nhà.",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 34,
+    "text": "4. -Một hôm Đơn Hà hỏi ông: -Gập mặt hôm nay so với hôm qua thế nào?",
+    "word_count": 17
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 35,
+    "text": "-Trỏ cho tôi việc hôm qua thế nào dưới con mắt Thiền.",
+    "word_count": 12
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 36,
+    "text": "-Thiền nhãn có thể chứa ông.",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 37,
+    "text": "-Tôi trong mắt ông.",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 38,
+    "text": "-Mắt tôi rất hẹp, ông kiếm đâu ra chỗ để chứa thân ông?",
+    "word_count": 13
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 39,
+    "text": "-Tại sao mắt lại hẹp?",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 40,
+    "text": "Tại sao lại phải để thân trong đó?",
+    "word_count": 8
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 41,
+    "text": "-Nếu ông nói thêm một lời nữa thì đối thoại đã tròn rồi.",
+    "word_count": 13
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 42,
+    "text": "Đơn Hà không trả lời.",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 43,
+    "text": "-Và lời nói đó thì không ai có thể nói được.",
+    "word_count": 11
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 44,
+    "text": "5. -Một hôm ông tới đứng trước mặt Đơn Hà, hai tay khoanh lại trước ngực.",
+    "word_count": 16
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 45,
+    "text": "Đơn Hà không thèm để ý đến ông, ông đứng một lúc rồi đi ra.",
+    "word_count": 15
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 46,
+    "text": "Khi ông trở lại Đơn Hà tới đứng trước mặt ông, hai tay khoanh trước ngực, sau một lúc trở về phòng phương trượng.",
+    "word_count": 24
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 47,
+    "text": "Đơn Hà nói: -Tôi tới ông đi, chúng ta không đi đâu cả.",
+    "word_count": 13
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 48,
+    "text": "-Cái ông già này tới lui không ngừng bao giờ mới xong?",
+    "word_count": 12
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 49,
+    "text": "-Ông chả có chút từ bi nào.",
+    "word_count": 7
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 50,
+    "text": "-Tôi đã dẫn gã tới mộng.",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 51,
+    "text": "-Lấy gì dẫn?",
+    "word_count": 3
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 52,
+    "text": "Lúc đó Đơn Hà nhấc mũ trên đầu cư sĩ nói: -Ông giống một vị sư già.",
+    "word_count": 17
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 53,
+    "text": "Ông giằng lấy mũ đội lên đầu Đơn Hà: -Ông giống một người tục.",
+    "word_count": 14
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 54,
+    "text": "-Phải đó!",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 55,
+    "text": "Phải đó!",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 56,
+    "text": "-Còn tính khí xưa.",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 57,
+    "text": "Đơn Hà ném mũ xuống đất: -Giống như mũ quan.",
+    "word_count": 10
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 58,
+    "text": "-Phải đó!",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 59,
+    "text": "Phải đó!",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 60,
+    "text": "-Làm sao tôi quên được tính khí xưa?",
+    "word_count": 8
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 61,
+    "text": "Ông phẩy tay ba lần: -Động trời, động đất.",
+    "word_count": 9
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 62,
+    "text": "6. -Một hôm Đơn Hà thấy ông đang tới bèn làm vẻ đang chạy, ông nói: -Đó là thế ném, còn thế gầm thì sao?",
+    "word_count": 25
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 63,
+    "text": "Đơn Hà ngồi xuống.",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 64,
+    "text": "Ông đứng trước mặt Đơn Hà dùng gậy viết số 7, Đơn Hà viết số 1 ở dưới.",
+    "word_count": 18
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 65,
+    "text": "-Vì có số 7 mới thấy số 1. Nhìn thấy số 1 thì quên số 7. Đơn Hà đứng dậy.",
+    "word_count": 20
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 66,
+    "text": "Ông bảo: -Hãy ngồi lâu thêm chút nữa, hãy còn câu nữa.",
+    "word_count": 12
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 67,
+    "text": "-Tôi có thể trước ngữ không?",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 68,
+    "text": "Ông khóc 3 tiếng rồi đi!",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 69,
+    "text": "7. -Một hôm ông cùng Đơn Hà đi dạo, trông thấy một ao nước sâu, trong;",
+    "word_count": 16
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 70,
+    "text": "ông chỉ ao cho Đơn Hà và nói: -Như thế đó không thể phân biệt được.",
+    "word_count": 16
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 71,
+    "text": "-Dĩ nhiên là không.",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 72,
+    "text": "Ông vốc nước vẩy vào Đơn Hà.",
+    "word_count": 7
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 73,
+    "text": "-Đừng làm vậy!",
+    "word_count": 3
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 74,
+    "text": "Đừng làm vậy!",
+    "word_count": 3
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 75,
+    "text": "-Tôi phải làm.",
+    "word_count": 3
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 76,
+    "text": "Đơn Hà cũng vốc nước vẩy vào ông.",
+    "word_count": 8
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 77,
+    "text": "-Ông phải làm gì bây giờ?",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 78,
+    "text": "-Không làm gì khác.",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 79,
+    "text": "-Hiếm người được tiện nghi.",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d04_donha",
+    "anchor_id": "d04_donha",
+    "volume": 1,
+    "pages": "Vi:9-12|Zh:2-3",
+    "sentence_idx": 80,
+    "text": "-Ai thiếu tiện nghi?",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d05_bachlinh",
+    "anchor_id": "d05_bachlinh",
+    "volume": 1,
+    "pages": "Vi:12-13|Zh:3",
+    "sentence_idx": 1,
+    "text": "1. -Một hôm ông và Bách Linh gập nhau trên đường.",
+    "word_count": 11
+  },
+  {
+    "block_id": "bcs_d05_bachlinh",
+    "anchor_id": "d05_bachlinh",
+    "volume": 1,
+    "pages": "Vi:12-13|Zh:3",
+    "sentence_idx": 2,
+    "text": "Bách Linh hỏi ông: -Nam Nhạc đắc lực cú, ông có chỉ cho ai không?",
+    "word_count": 15
+  },
+  {
+    "block_id": "bcs_d05_bachlinh",
+    "anchor_id": "d05_bachlinh",
+    "volume": 1,
+    "pages": "Vi:12-13|Zh:3",
+    "sentence_idx": 3,
+    "text": "-Tôi có chỉ.",
+    "word_count": 3
+  },
+  {
+    "block_id": "bcs_d05_bachlinh",
+    "anchor_id": "d05_bachlinh",
+    "volume": 1,
+    "pages": "Vi:12-13|Zh:3",
+    "sentence_idx": 4,
+    "text": "-Cho ai?",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d05_bachlinh",
+    "anchor_id": "d05_bachlinh",
+    "volume": 1,
+    "pages": "Vi:12-13|Zh:3",
+    "sentence_idx": 5,
+    "text": "Ông tự chỉ vào mình.",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d05_bachlinh",
+    "anchor_id": "d05_bachlinh",
+    "volume": 1,
+    "pages": "Vi:12-13|Zh:3",
+    "sentence_idx": 6,
+    "text": "-Bàng công.",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d05_bachlinh",
+    "anchor_id": "d05_bachlinh",
+    "volume": 1,
+    "pages": "Vi:12-13|Zh:3",
+    "sentence_idx": 7,
+    "text": "-Ông thật hơn cả Văn Thù và Tu Bồ Đề.",
+    "word_count": 10
+  },
+  {
+    "block_id": "bcs_d05_bachlinh",
+    "anchor_id": "d05_bachlinh",
+    "volume": 1,
+    "pages": "Vi:12-13|Zh:3",
+    "sentence_idx": 8,
+    "text": "-Ai được đắc lực cú của ông?",
+    "word_count": 7
+  },
+  {
+    "block_id": "bcs_d05_bachlinh",
+    "anchor_id": "d05_bachlinh",
+    "volume": 1,
+    "pages": "Vi:12-13|Zh:3",
+    "sentence_idx": 9,
+    "text": "Bách Linh đội nón lên đầu, bước đi.",
+    "word_count": 8
+  },
+  {
+    "block_id": "bcs_d05_bachlinh",
+    "anchor_id": "d05_bachlinh",
+    "volume": 1,
+    "pages": "Vi:12-13|Zh:3",
+    "sentence_idx": 10,
+    "text": "-Đi mạnh giỏi.",
+    "word_count": 3
+  },
+  {
+    "block_id": "bcs_d05_bachlinh",
+    "anchor_id": "d05_bachlinh",
+    "volume": 1,
+    "pages": "Vi:12-13|Zh:3",
+    "sentence_idx": 11,
+    "text": "Bách Linh chẳng quay đầu, đi thẳng.",
+    "word_count": 7
+  },
+  {
+    "block_id": "bcs_d05_bachlinh",
+    "anchor_id": "d05_bachlinh",
+    "volume": 1,
+    "pages": "Vi:12-13|Zh:3",
+    "sentence_idx": 12,
+    "text": "2. - Một hôm Bách Linh bảo ông: -Dù ông nói hay không nói thì cũng không thoát, hãy nói cho tôi biết ông không thoát cái gì?",
+    "word_count": 28
+  },
+  {
+    "block_id": "bcs_d05_bachlinh",
+    "anchor_id": "d05_bachlinh",
+    "volume": 1,
+    "pages": "Vi:12-13|Zh:3",
+    "sentence_idx": 13,
+    "text": "Ông nhăn mũi.",
+    "word_count": 3
+  },
+  {
+    "block_id": "bcs_d05_bachlinh",
+    "anchor_id": "d05_bachlinh",
+    "volume": 1,
+    "pages": "Vi:12-13|Zh:3",
+    "sentence_idx": 14,
+    "text": "-Tuyệt diệu!",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d05_bachlinh",
+    "anchor_id": "d05_bachlinh",
+    "volume": 1,
+    "pages": "Vi:12-13|Zh:3",
+    "sentence_idx": 15,
+    "text": "-Ông khen lầm rồi!",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d05_bachlinh",
+    "anchor_id": "d05_bachlinh",
+    "volume": 1,
+    "pages": "Vi:12-13|Zh:3",
+    "sentence_idx": 16,
+    "text": "-Ai không?",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d05_bachlinh",
+    "anchor_id": "d05_bachlinh",
+    "volume": 1,
+    "pages": "Vi:12-13|Zh:3",
+    "sentence_idx": 17,
+    "text": "Ai không?",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d05_bachlinh",
+    "anchor_id": "d05_bachlinh",
+    "volume": 1,
+    "pages": "Vi:12-13|Zh:3",
+    "sentence_idx": 18,
+    "text": "-Bảo trọng.",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d05_bachlinh",
+    "anchor_id": "d05_bachlinh",
+    "volume": 1,
+    "pages": "Vi:12-13|Zh:3",
+    "sentence_idx": 19,
+    "text": "Ông nói rồi đi ra.",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d05_bachlinh",
+    "anchor_id": "d05_bachlinh",
+    "volume": 1,
+    "pages": "Vi:12-13|Zh:3",
+    "sentence_idx": 20,
+    "text": "3. -Một hôm Bách Linh đang ngồi, ông vừa bước vào Bách Linh nắm lấy ông: -Người nay nói, người xưa nói, còn ông nói gì?",
+    "word_count": 26
+  },
+  {
+    "block_id": "bcs_d05_bachlinh",
+    "anchor_id": "d05_bachlinh",
+    "volume": 1,
+    "pages": "Vi:12-13|Zh:3",
+    "sentence_idx": 21,
+    "text": "Ông cho Bách Linh một cái tát, Bách Linh kêu: -Ông không thể nói!",
+    "word_count": 14
+  },
+  {
+    "block_id": "bcs_d05_bachlinh",
+    "anchor_id": "d05_bachlinh",
+    "volume": 1,
+    "pages": "Vi:12-13|Zh:3",
+    "sentence_idx": 22,
+    "text": "-Nếu nói sẽ sai!",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d05_bachlinh",
+    "anchor_id": "d05_bachlinh",
+    "volume": 1,
+    "pages": "Vi:12-13|Zh:3",
+    "sentence_idx": 23,
+    "text": "-Hãy trả tôi cái tát.",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d05_bachlinh",
+    "anchor_id": "d05_bachlinh",
+    "volume": 1,
+    "pages": "Vi:12-13|Zh:3",
+    "sentence_idx": 24,
+    "text": "-Hãy tát tôi.",
+    "word_count": 3
+  },
+  {
+    "block_id": "bcs_d05_bachlinh",
+    "anchor_id": "d05_bachlinh",
+    "volume": 1,
+    "pages": "Vi:12-13|Zh:3",
+    "sentence_idx": 25,
+    "text": "-Bảo trọng!",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d05_bachlinh",
+    "anchor_id": "d05_bachlinh",
+    "volume": 1,
+    "pages": "Vi:12-13|Zh:3",
+    "sentence_idx": 26,
+    "text": "4. -Một hôm ông hỏi Bách Linh: -Làm sao khỏi bị người vu cáo?",
+    "word_count": 14
+  },
+  {
+    "block_id": "bcs_d05_bachlinh",
+    "anchor_id": "d05_bachlinh",
+    "volume": 1,
+    "pages": "Vi:12-13|Zh:3",
+    "sentence_idx": 27,
+    "text": "-Sao tránh được?",
+    "word_count": 3
+  },
+  {
+    "block_id": "bcs_d05_bachlinh",
+    "anchor_id": "d05_bachlinh",
+    "volume": 1,
+    "pages": "Vi:12-13|Zh:3",
+    "sentence_idx": 28,
+    "text": "-Tôi biết rõ!",
+    "word_count": 3
+  },
+  {
+    "block_id": "bcs_d05_bachlinh",
+    "anchor_id": "d05_bachlinh",
+    "volume": 1,
+    "pages": "Vi:12-13|Zh:3",
+    "sentence_idx": 29,
+    "text": "-Gậy không đánh người chẳng làm gì!",
+    "word_count": 7
+  },
+  {
+    "block_id": "bcs_d05_bachlinh",
+    "anchor_id": "d05_bachlinh",
+    "volume": 1,
+    "pages": "Vi:12-13|Zh:3",
+    "sentence_idx": 30,
+    "text": "Ông xoay người bảo Bách Linh: -Hãy đánh tôi!",
+    "word_count": 9
+  },
+  {
+    "block_id": "bcs_d05_bachlinh",
+    "anchor_id": "d05_bachlinh",
+    "volume": 1,
+    "pages": "Vi:12-13|Zh:3",
+    "sentence_idx": 31,
+    "text": "Khi Bách Linh nhặt gậy giơ lên, ông nắm lấy Bách Linh: -Xem ông làm sao thoát?",
+    "word_count": 17
+  },
+  {
+    "block_id": "bcs_d05_bachlinh",
+    "anchor_id": "d05_bachlinh",
+    "volume": 1,
+    "pages": "Vi:12-13|Zh:3",
+    "sentence_idx": 32,
+    "text": "Bách Linh không trả lời.",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 1,
+    "text": "1. -Khi ông cùng Tùng Sơn uống trà, ông giơ chén trà lên hỏi: -Ai cũng có vì sao nói không được?",
+    "word_count": 22
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 2,
+    "text": "-Vì ai cũng có nên không nói được.",
+    "word_count": 8
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 3,
+    "text": "-Vậy vì sao ông nói?",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 4,
+    "text": "-Không thể không nói.",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 5,
+    "text": "-Hiển nhiên!",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 6,
+    "text": "Hiển nhiên!",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 7,
+    "text": "Tùng Sơn uống trà, ông hỏi: -Ông uống trà sao không vái khách?",
+    "word_count": 13
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 8,
+    "text": "-Ai?",
+    "word_count": 1
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 9,
+    "text": "-Tôi!",
+    "word_count": 1
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 10,
+    "text": "-Sao tôi lại phải vái?",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 11,
+    "text": "Về sau Đơn Hà nghe chuyện này bảo: -Nếu không phải là Tùng Sơn thì đã thua lão già này rồi.",
+    "word_count": 21
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 12,
+    "text": "Ông nghe được câu ấy bèn sai người nhắn với Đơn Hà: -Sao không bắt bẻ trước khi tôi giơ tách trà lên?",
+    "word_count": 23
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 13,
+    "text": "2. -Một hôm ông và Tùng Sơn cùng nhìn xem một con trâu cầy, ông chỉ trâu nói: -Nó an lạc nhưng chưa biết mình an lạc.",
+    "word_count": 27
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 14,
+    "text": "-Trừ ông ra thì ai biết tâm trạng nó!",
+    "word_count": 9
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 15,
+    "text": "-Cho tôi biết nó chưa biết gì?",
+    "word_count": 7
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 16,
+    "text": "-Tôi chưa tham Thạch Đầu nên không thể nói!",
+    "word_count": 9
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 17,
+    "text": "-Nếu tham rồi thì sao?",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 18,
+    "text": "Tùng Sơn vỗ tay ba lần.",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 19,
+    "text": "3. -Một hôm ông tới thăm Tùng Sơn, thấy Tùng Sơn cầm gậy bèn hỏi: -Tay ông cầm gì đó?",
+    "word_count": 20
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 20,
+    "text": "-Tôi già rồi, không có cái này không bước được một bước.",
+    "word_count": 12
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 21,
+    "text": "-Dù vậy ông vẫn còn mạnh.",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 22,
+    "text": "Tùng Sơn đánh ông.",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 23,
+    "text": "-Bỏ gậy xuống, tôi hỏi ông một câu.",
+    "word_count": 8
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 24,
+    "text": "Tùng Sơn ném gậy xuống đất.",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 25,
+    "text": "-Ông bạn già lời trước chẳng hợp với lời sau.",
+    "word_count": 10
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 26,
+    "text": "Tùng Sơn hét lớn.",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 27,
+    "text": "-Trời xanh!",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 28,
+    "text": "Hãy còn oán khổ!",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 29,
+    "text": "4. -Một hôm ông và Tùng Sơn cùng đi, thấy một đám tăng đang nhặt rau, lá vàng bỏ đi.",
+    "word_count": 20
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 30,
+    "text": "-Nếu không xanh, không vàng thì sao?",
+    "word_count": 7
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 31,
+    "text": "-Ông nói đi!",
+    "word_count": 3
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 32,
+    "text": "-Đối với hai chúng ta làm chủ, khách là khó nhất.",
+    "word_count": 11
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 33,
+    "text": "-Đến đây ông định làm chủ sao?",
+    "word_count": 7
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 34,
+    "text": "-Ai không thế chứ!",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 35,
+    "text": "-Chẳng phải!",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 36,
+    "text": "Chẳng phải!",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 37,
+    "text": "-Nói chẳng rơi vào xanh hay vàng rất khó.",
+    "word_count": 9
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 38,
+    "text": "-Nhưng ông vừa nói đó!",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 39,
+    "text": "Ông bảo đám tăng: -Trân trọng!",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 40,
+    "text": "-Đại chúng tha ông lạc cơ xứ!",
+    "word_count": 7
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 41,
+    "text": "Ông bèn bỏ đi.",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 42,
+    "text": "5. -Một hôm ông và Tùng Sơn đang nói chuyện, Tùng Sơn nhấc một cái thước trên bàn lên hỏi: -Ông có thấy cái này không?",
+    "word_count": 26
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 43,
+    "text": "-Có thấy.",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 44,
+    "text": "-Thấy gì?",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 45,
+    "text": "-Tùng Sơn!",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 46,
+    "text": "Tùng Sơn!",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 47,
+    "text": "-Ông không được nói ra.",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 48,
+    "text": "-Tại sao không?",
+    "word_count": 3
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 49,
+    "text": "Tùng Sơn ném cái thước xuống, ông nói: -Có đầu không có đuôi làm tôi phát điên.",
+    "word_count": 17
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 50,
+    "text": "-Chẳng phải vậy, hôm nay chẳng phải là ông không nói được sao?",
+    "word_count": 13
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 51,
+    "text": "-Không đầu, không đuôi.",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 52,
+    "text": "-Trong mạnh có yếu, trong yếu có mạnh.",
+    "word_count": 8
+  },
+  {
+    "block_id": "bcs_d06_tungson",
+    "anchor_id": "d06_tungson",
+    "volume": 1,
+    "pages": "Vi:13-15|Zh:4-5",
+    "sentence_idx": 53,
+    "text": "Tùng Sơn ôm ông bảo: -Bạn già chưa chạm tới nó chút nào!",
+    "word_count": 13
+  },
+  {
+    "block_id": "bcs_d07_bankhe",
+    "anchor_id": "d07_bankhe",
+    "volume": 1,
+    "pages": "Vi:15-16|Zh:5",
+    "sentence_idx": 1,
+    "text": "1. -Ông hỏi Bản Khê: -Đơn Hà đánh thị giả là có ý gì?",
+    "word_count": 14
+  },
+  {
+    "block_id": "bcs_d07_bankhe",
+    "anchor_id": "d07_bankhe",
+    "volume": 1,
+    "pages": "Vi:15-16|Zh:5",
+    "sentence_idx": 2,
+    "text": "Đó là đại lão ông xem người dài ngắn thế nào.",
+    "word_count": 11
+  },
+  {
+    "block_id": "bcs_d07_bankhe",
+    "anchor_id": "d07_bankhe",
+    "volume": 1,
+    "pages": "Vi:15-16|Zh:5",
+    "sentence_idx": 3,
+    "text": "-Vì tôi với ông là bạn đồng môn nên mới hỏi.",
+    "word_count": 11
+  },
+  {
+    "block_id": "bcs_d07_bankhe",
+    "anchor_id": "d07_bankhe",
+    "volume": 1,
+    "pages": "Vi:15-16|Zh:5",
+    "sentence_idx": 4,
+    "text": "-Nếu vậy hãy thuật lại từ đầu rồi tôi và ông sẽ thương lượng.",
+    "word_count": 14
+  },
+  {
+    "block_id": "bcs_d07_bankhe",
+    "anchor_id": "d07_bankhe",
+    "volume": 1,
+    "pages": "Vi:15-16|Zh:5",
+    "sentence_idx": 5,
+    "text": "-Đại lão ông không thể nói với ông về thị phi của người.",
+    "word_count": 13
+  },
+  {
+    "block_id": "bcs_d07_bankhe",
+    "anchor_id": "d07_bankhe",
+    "volume": 1,
+    "pages": "Vi:15-16|Zh:5",
+    "sentence_idx": 6,
+    "text": "-Niệm tình ông già cả.",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d07_bankhe",
+    "anchor_id": "d07_bankhe",
+    "volume": 1,
+    "pages": "Vi:15-16|Zh:5",
+    "sentence_idx": 7,
+    "text": "-Tội quá!",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d07_bankhe",
+    "anchor_id": "d07_bankhe",
+    "volume": 1,
+    "pages": "Vi:15-16|Zh:5",
+    "sentence_idx": 8,
+    "text": "Tội quá!",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d07_bankhe",
+    "anchor_id": "d07_bankhe",
+    "volume": 1,
+    "pages": "Vi:15-16|Zh:5",
+    "sentence_idx": 9,
+    "text": "2. -Một hôm Bản Khê thấy ông tới, Bản Khê nhìn ông một lát.",
+    "word_count": 14
+  },
+  {
+    "block_id": "bcs_d07_bankhe",
+    "anchor_id": "d07_bankhe",
+    "volume": 1,
+    "pages": "Vi:15-16|Zh:5",
+    "sentence_idx": 10,
+    "text": "Ông dùng gậy vẽ một vòng tròn trên đất.",
+    "word_count": 9
+  },
+  {
+    "block_id": "bcs_d07_bankhe",
+    "anchor_id": "d07_bankhe",
+    "volume": 1,
+    "pages": "Vi:15-16|Zh:5",
+    "sentence_idx": 11,
+    "text": "Bản Khê bèn bước vào vòng tròn.",
+    "word_count": 7
+  },
+  {
+    "block_id": "bcs_d07_bankhe",
+    "anchor_id": "d07_bankhe",
+    "volume": 1,
+    "pages": "Vi:15-16|Zh:5",
+    "sentence_idx": 12,
+    "text": "Ông hỏi: -Như thế hay không như thế?",
+    "word_count": 8
+  },
+  {
+    "block_id": "bcs_d07_bankhe",
+    "anchor_id": "d07_bankhe",
+    "volume": 1,
+    "pages": "Vi:15-16|Zh:5",
+    "sentence_idx": 13,
+    "text": "Ông ném gậy xuống, đứng im.",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d07_bankhe",
+    "anchor_id": "d07_bankhe",
+    "volume": 1,
+    "pages": "Vi:15-16|Zh:5",
+    "sentence_idx": 14,
+    "text": "Bản Khê bảo: -Ông đến với gậy, ra đi không gậy.",
+    "word_count": 11
+  },
+  {
+    "block_id": "bcs_d07_bankhe",
+    "anchor_id": "d07_bankhe",
+    "volume": 1,
+    "pages": "Vi:15-16|Zh:5",
+    "sentence_idx": 15,
+    "text": "-May được viên thành!",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d07_bankhe",
+    "anchor_id": "d07_bankhe",
+    "volume": 1,
+    "pages": "Vi:15-16|Zh:5",
+    "sentence_idx": 16,
+    "text": "Đừng nhọc xem nó.",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d07_bankhe",
+    "anchor_id": "d07_bankhe",
+    "volume": 1,
+    "pages": "Vi:15-16|Zh:5",
+    "sentence_idx": 17,
+    "text": "Bản Khê vỗ tay: -Tuyệt diệu!",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d07_bankhe",
+    "anchor_id": "d07_bankhe",
+    "volume": 1,
+    "pages": "Vi:15-16|Zh:5",
+    "sentence_idx": 18,
+    "text": "Không gì để được.",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d07_bankhe",
+    "anchor_id": "d07_bankhe",
+    "volume": 1,
+    "pages": "Vi:15-16|Zh:5",
+    "sentence_idx": 19,
+    "text": "Ông nắm lấy gậy, chống mà đi.",
+    "word_count": 7
+  },
+  {
+    "block_id": "bcs_d07_bankhe",
+    "anchor_id": "d07_bankhe",
+    "volume": 1,
+    "pages": "Vi:15-16|Zh:5",
+    "sentence_idx": 20,
+    "text": "Bản Khê nói với theo: -Coi chừng đường!",
+    "word_count": 8
+  },
+  {
+    "block_id": "bcs_d07_bankhe",
+    "anchor_id": "d07_bankhe",
+    "volume": 1,
+    "pages": "Vi:15-16|Zh:5",
+    "sentence_idx": 21,
+    "text": "Ông bảo: -Vì sao?",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d07_bankhe",
+    "anchor_id": "d07_bankhe",
+    "volume": 1,
+    "pages": "Vi:15-16|Zh:5",
+    "sentence_idx": 22,
+    "text": "Vì sao?",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d08_daimai",
+    "anchor_id": "d08_daimai",
+    "volume": 1,
+    "pages": "Vi:16|Zh:5",
+    "sentence_idx": 1,
+    "text": "1. -Ông đến tham Đại Mai.",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d08_daimai",
+    "anchor_id": "d08_daimai",
+    "volume": 1,
+    "pages": "Vi:16|Zh:5",
+    "sentence_idx": 2,
+    "text": "Vừa gập nhau ông hỏi: -Từ lâu đã muốn gập ông, không biết mai đã chín chưa?",
+    "word_count": 17
+  },
+  {
+    "block_id": "bcs_d08_daimai",
+    "anchor_id": "d08_daimai",
+    "volume": 1,
+    "pages": "Vi:16|Zh:5",
+    "sentence_idx": 3,
+    "text": "-Chín rồi!",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d08_daimai",
+    "anchor_id": "d08_daimai",
+    "volume": 1,
+    "pages": "Vi:16|Zh:5",
+    "sentence_idx": 4,
+    "text": "Ông cắn vào đâu?",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d08_daimai",
+    "anchor_id": "d08_daimai",
+    "volume": 1,
+    "pages": "Vi:16|Zh:5",
+    "sentence_idx": 5,
+    "text": "-Tôi thích mứt mai.",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d08_daimai",
+    "anchor_id": "d08_daimai",
+    "volume": 1,
+    "pages": "Vi:16|Zh:5",
+    "sentence_idx": 6,
+    "text": "-Trả hột cho tôi!",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d08_daimai",
+    "anchor_id": "d08_daimai",
+    "volume": 1,
+    "pages": "Vi:16|Zh:5",
+    "sentence_idx": 7,
+    "text": "Đại Mai nói rồi chìa tay ra, ông bèn đi.",
+    "word_count": 10
+  },
+  {
+    "block_id": "bcs_d09_daiduc",
+    "anchor_id": "d09_daiduc",
+    "volume": 1,
+    "pages": "Vi:17|Zh:5-6",
+    "sentence_idx": 1,
+    "text": "1. -Một hôm ông đến thăm Đại Dục ở núi Phù Dung.",
+    "word_count": 12
+  },
+  {
+    "block_id": "bcs_d09_daiduc",
+    "anchor_id": "d09_daiduc",
+    "volume": 1,
+    "pages": "Vi:17|Zh:5-6",
+    "sentence_idx": 2,
+    "text": "Đại Dục dâng cơm, ông đưa tay nhận;",
+    "word_count": 8
+  },
+  {
+    "block_id": "bcs_d09_daiduc",
+    "anchor_id": "d09_daiduc",
+    "volume": 1,
+    "pages": "Vi:17|Zh:5-6",
+    "sentence_idx": 3,
+    "text": "Đại Dục rụt tay lại bảo: -Khi xưa Tịnh Danh chỉ trích thọ khí khi tâm động, nay cơ này ông có chấp nhận không?",
+    "word_count": 25
+  },
+  {
+    "block_id": "bcs_d09_daiduc",
+    "anchor_id": "d09_daiduc",
+    "volume": 1,
+    "pages": "Vi:17|Zh:5-6",
+    "sentence_idx": 4,
+    "text": "-Lúc đó Thiện Hiện chẳng phải là tác gia sao?",
+    "word_count": 10
+  },
+  {
+    "block_id": "bcs_d09_daiduc",
+    "anchor_id": "d09_daiduc",
+    "volume": 1,
+    "pages": "Vi:17|Zh:5-6",
+    "sentence_idx": 5,
+    "text": "-Tôi không quan tâm chuyện đó.",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d09_daiduc",
+    "anchor_id": "d09_daiduc",
+    "volume": 1,
+    "pages": "Vi:17|Zh:5-6",
+    "sentence_idx": 6,
+    "text": "-Cơm đến miệng thì đoạt mất.",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d09_daiduc",
+    "anchor_id": "d09_daiduc",
+    "volume": 1,
+    "pages": "Vi:17|Zh:5-6",
+    "sentence_idx": 7,
+    "text": "Đại Dục bỏ cơm xuống, Bàng Uẩn nói: -Chẳng cần nói thêm một lời nào!",
+    "word_count": 15
+  },
+  {
+    "block_id": "bcs_d09_daiduc",
+    "anchor_id": "d09_daiduc",
+    "volume": 1,
+    "pages": "Vi:17|Zh:5-6",
+    "sentence_idx": 8,
+    "text": "2. -Ông hỏi Đại Dục: -Mã đại sư có bầy tỏ với ông sự thành thực giúp đỡ kẻ khác của mình không?",
+    "word_count": 23
+  },
+  {
+    "block_id": "bcs_d09_daiduc",
+    "anchor_id": "d09_daiduc",
+    "volume": 1,
+    "pages": "Vi:17|Zh:5-6",
+    "sentence_idx": 9,
+    "text": "-Tôi còn chưa gập Mã Tổ, làm sao biết đại sư có thành thật hay không?",
+    "word_count": 16
+  },
+  {
+    "block_id": "bcs_d09_daiduc",
+    "anchor_id": "d09_daiduc",
+    "volume": 1,
+    "pages": "Vi:17|Zh:5-6",
+    "sentence_idx": 10,
+    "text": "-Quan điểm này thật không đâu có!",
+    "word_count": 7
+  },
+  {
+    "block_id": "bcs_d09_daiduc",
+    "anchor_id": "d09_daiduc",
+    "volume": 1,
+    "pages": "Vi:17|Zh:5-6",
+    "sentence_idx": 11,
+    "text": "-Ông không nên chỉ nói một chiều.",
+    "word_count": 7
+  },
+  {
+    "block_id": "bcs_d09_daiduc",
+    "anchor_id": "d09_daiduc",
+    "volume": 1,
+    "pages": "Vi:17|Zh:5-6",
+    "sentence_idx": 12,
+    "text": "-Chỉ nói một chiều ông sẽ mất tông chỉ, nếu nói 2 chiều, 3 chiều ông còn mở miệng được không?",
+    "word_count": 21
+  },
+  {
+    "block_id": "bcs_d09_daiduc",
+    "anchor_id": "d09_daiduc",
+    "volume": 1,
+    "pages": "Vi:17|Zh:5-6",
+    "sentence_idx": 13,
+    "text": "-Thật không mở miệng được.",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d09_daiduc",
+    "anchor_id": "d09_daiduc",
+    "volume": 1,
+    "pages": "Vi:17|Zh:5-6",
+    "sentence_idx": 14,
+    "text": "Ông vỗ tay rồi đi.",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d10_tacxuyen",
+    "anchor_id": "d10_tacxuyen",
+    "volume": 1,
+    "pages": "Vi:17-18|Zh:6",
+    "sentence_idx": 1,
+    "text": "1. -Ông đến thăm Tắc Xuyên ở Thứ Châu.",
+    "word_count": 9
+  },
+  {
+    "block_id": "bcs_d10_tacxuyen",
+    "anchor_id": "d10_tacxuyen",
+    "volume": 1,
+    "pages": "Vi:17-18|Zh:6",
+    "sentence_idx": 2,
+    "text": "Tắc Xuyên hỏi: -Ông còn nhớ đạo lý khi đến tham Thạch Đầu không?",
+    "word_count": 14
+  },
+  {
+    "block_id": "bcs_d10_tacxuyen",
+    "anchor_id": "d10_tacxuyen",
+    "volume": 1,
+    "pages": "Vi:17-18|Zh:6",
+    "sentence_idx": 3,
+    "text": "-Ông còn nêu chuyện này ra làm gì?",
+    "word_count": 8
+  },
+  {
+    "block_id": "bcs_d10_tacxuyen",
+    "anchor_id": "d10_tacxuyen",
+    "volume": 1,
+    "pages": "Vi:17-18|Zh:6",
+    "sentence_idx": 4,
+    "text": "-Tôi biết tham lâu sẽ trở thành chậm chạp.",
+    "word_count": 9
+  },
+  {
+    "block_id": "bcs_d10_tacxuyen",
+    "anchor_id": "d10_tacxuyen",
+    "volume": 1,
+    "pages": "Vi:17-18|Zh:6",
+    "sentence_idx": 5,
+    "text": "-Ông còn lụ khụ hơn tôi.",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d10_tacxuyen",
+    "anchor_id": "d10_tacxuyen",
+    "volume": 1,
+    "pages": "Vi:17-18|Zh:6",
+    "sentence_idx": 6,
+    "text": "-Chúng ta đồng thời nên khắc biệt chẳng bao nhiêu.",
+    "word_count": 10
+  },
+  {
+    "block_id": "bcs_d10_tacxuyen",
+    "anchor_id": "d10_tacxuyen",
+    "volume": 1,
+    "pages": "Vi:17-18|Zh:6",
+    "sentence_idx": 7,
+    "text": "-Tôi mạnh hơn ông.",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d10_tacxuyen",
+    "anchor_id": "d10_tacxuyen",
+    "volume": 1,
+    "pages": "Vi:17-18|Zh:6",
+    "sentence_idx": 8,
+    "text": "-Chẳng phải ông mạnh hơn, chỉ là tôi thiếu mũ của ông.",
+    "word_count": 12
+  },
+  {
+    "block_id": "bcs_d10_tacxuyen",
+    "anchor_id": "d10_tacxuyen",
+    "volume": 1,
+    "pages": "Vi:17-18|Zh:6",
+    "sentence_idx": 9,
+    "text": "Ông bỏ mũ ra nói: -Giờ tôi như ông.",
+    "word_count": 9
+  },
+  {
+    "block_id": "bcs_d10_tacxuyen",
+    "anchor_id": "d10_tacxuyen",
+    "volume": 1,
+    "pages": "Vi:17-18|Zh:6",
+    "sentence_idx": 10,
+    "text": "Tắc Xuyên cười vui vẻ.",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d10_tacxuyen",
+    "anchor_id": "d10_tacxuyen",
+    "volume": 1,
+    "pages": "Vi:17-18|Zh:6",
+    "sentence_idx": 11,
+    "text": "2. -Một hôm, Tắc Xuyên đang hái trà, ông nói: -Pháp giới chẳng chứa thân người, ông còn thấy tôi không?",
+    "word_count": 21
+  },
+  {
+    "block_id": "bcs_d10_tacxuyen",
+    "anchor_id": "d10_tacxuyen",
+    "volume": 1,
+    "pages": "Vi:17-18|Zh:6",
+    "sentence_idx": 12,
+    "text": "-Không ai ngoài tôi trả lời ông.",
+    "word_count": 7
+  },
+  {
+    "block_id": "bcs_d10_tacxuyen",
+    "anchor_id": "d10_tacxuyen",
+    "volume": 1,
+    "pages": "Vi:17-18|Zh:6",
+    "sentence_idx": 13,
+    "text": "-Có hỏi có đáp là chuyện thường.",
+    "word_count": 7
+  },
+  {
+    "block_id": "bcs_d10_tacxuyen",
+    "anchor_id": "d10_tacxuyen",
+    "volume": 1,
+    "pages": "Vi:17-18|Zh:6",
+    "sentence_idx": 14,
+    "text": "Tắc Xuyên tiếp tục hái trà không thèm để ý.",
+    "word_count": 10
+  },
+  {
+    "block_id": "bcs_d10_tacxuyen",
+    "anchor_id": "d10_tacxuyen",
+    "volume": 1,
+    "pages": "Vi:17-18|Zh:6",
+    "sentence_idx": 15,
+    "text": "-Đừng phiền câu tôi vừa hỏi.",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d10_tacxuyen",
+    "anchor_id": "d10_tacxuyen",
+    "volume": 1,
+    "pages": "Vi:17-18|Zh:6",
+    "sentence_idx": 16,
+    "text": "Tắc Xuyên tiếp tục hái trà.",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d10_tacxuyen",
+    "anchor_id": "d10_tacxuyen",
+    "volume": 1,
+    "pages": "Vi:17-18|Zh:6",
+    "sentence_idx": 17,
+    "text": "Ông hét lớn: -Lão già vô lễ này, đợi tôi đem chuyện này kể cho những người sáng mắt nghe.",
+    "word_count": 20
+  },
+  {
+    "block_id": "bcs_d10_tacxuyen",
+    "anchor_id": "d10_tacxuyen",
+    "volume": 1,
+    "pages": "Vi:17-18|Zh:6",
+    "sentence_idx": 18,
+    "text": "Tắc Xuyên bỏ rổ hái trà xuống, trở về phòng phương trượng.",
+    "word_count": 12
+  },
+  {
+    "block_id": "bcs_d10_tacxuyen",
+    "anchor_id": "d10_tacxuyen",
+    "volume": 1,
+    "pages": "Vi:17-18|Zh:6",
+    "sentence_idx": 19,
+    "text": "3. -Một hôm Tắc Xuyên đang ngồi ở phòng phương trượng, ông trông thấy và nói: -Ông chỉ biết ngồi thẳng, không biết có tăng đến tham.",
+    "word_count": 27
+  },
+  {
+    "block_id": "bcs_d10_tacxuyen",
+    "anchor_id": "d10_tacxuyen",
+    "volume": 1,
+    "pages": "Vi:17-18|Zh:6",
+    "sentence_idx": 20,
+    "text": "Tắc Xuyên thòng một chân xuống.",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d10_tacxuyen",
+    "anchor_id": "d10_tacxuyen",
+    "volume": 1,
+    "pages": "Vi:17-18|Zh:6",
+    "sentence_idx": 21,
+    "text": "Ông đi ra, đi được hai, ba bước quay lại nhìn.",
+    "word_count": 11
+  },
+  {
+    "block_id": "bcs_d10_tacxuyen",
+    "anchor_id": "d10_tacxuyen",
+    "volume": 1,
+    "pages": "Vi:17-18|Zh:6",
+    "sentence_idx": 22,
+    "text": "Tắc Xuyên lại kéo chân về.",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d10_tacxuyen",
+    "anchor_id": "d10_tacxuyen",
+    "volume": 1,
+    "pages": "Vi:17-18|Zh:6",
+    "sentence_idx": 23,
+    "text": "-Ông thật tự do, tự tại.",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d10_tacxuyen",
+    "anchor_id": "d10_tacxuyen",
+    "volume": 1,
+    "pages": "Vi:17-18|Zh:6",
+    "sentence_idx": 24,
+    "text": "-Tôi là chủ.",
+    "word_count": 3
+  },
+  {
+    "block_id": "bcs_d10_tacxuyen",
+    "anchor_id": "d10_tacxuyen",
+    "volume": 1,
+    "pages": "Vi:17-18|Zh:6",
+    "sentence_idx": 25,
+    "text": "-Ông chỉ biết có chủ, không biết có khách.",
+    "word_count": 9
+  },
+  {
+    "block_id": "bcs_d10_tacxuyen",
+    "anchor_id": "d10_tacxuyen",
+    "volume": 1,
+    "pages": "Vi:17-18|Zh:6",
+    "sentence_idx": 26,
+    "text": "Tắc Xuyên gọi thị giả pha trà.",
+    "word_count": 7
+  },
+  {
+    "block_id": "bcs_d10_tacxuyen",
+    "anchor_id": "d10_tacxuyen",
+    "volume": 1,
+    "pages": "Vi:17-18|Zh:6",
+    "sentence_idx": 27,
+    "text": "Ông múa mà ra.",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d10b_lacpho",
+    "anchor_id": "d10b_lacpho",
+    "volume": 1,
+    "pages": "Vi:18|Zh:6",
+    "sentence_idx": 1,
+    "text": "Ông đến thăm Lạc Phổ, vái chào rồi nói: -Mùa hạ thì nóng chết người, mùa đông thì lạnh cóng.",
+    "word_count": 20
+  },
+  {
+    "block_id": "bcs_d10b_lacpho",
+    "anchor_id": "d10b_lacpho",
+    "volume": 1,
+    "pages": "Vi:18|Zh:6",
+    "sentence_idx": 2,
+    "text": "-Không sai!",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d10b_lacpho",
+    "anchor_id": "d10b_lacpho",
+    "volume": 1,
+    "pages": "Vi:18|Zh:6",
+    "sentence_idx": 3,
+    "text": "-Tôi già rồi.",
+    "word_count": 3
+  },
+  {
+    "block_id": "bcs_d10b_lacpho",
+    "anchor_id": "d10b_lacpho",
+    "volume": 1,
+    "pages": "Vi:18|Zh:6",
+    "sentence_idx": 4,
+    "text": "-Sao không nói lạnh khi lạnh, nóng khi nóng?",
+    "word_count": 9
+  },
+  {
+    "block_id": "bcs_d10b_lacpho",
+    "anchor_id": "d10b_lacpho",
+    "volume": 1,
+    "pages": "Vi:18|Zh:6",
+    "sentence_idx": 5,
+    "text": "-Phát hiện bị điếc có lợi gì?",
+    "word_count": 7
+  },
+  {
+    "block_id": "bcs_d10b_lacpho",
+    "anchor_id": "d10b_lacpho",
+    "volume": 1,
+    "pages": "Vi:18|Zh:6",
+    "sentence_idx": 6,
+    "text": "-Tha ông 20 gậy.",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d10b_lacpho",
+    "anchor_id": "d10b_lacpho",
+    "volume": 1,
+    "pages": "Vi:18|Zh:6",
+    "sentence_idx": 7,
+    "text": "-Ông làm tôi câm mồm, tôi làm ông mù mắt.",
+    "word_count": 10
+  },
+  {
+    "block_id": "bcs_d11_thachlam",
+    "anchor_id": "d11_thachlam",
+    "volume": 1,
+    "pages": "Vi:18-19|Zh:6",
+    "sentence_idx": 1,
+    "text": "1. -Thạch Lâm thấy ông đến bèn giơ phất tử lên: -Không rơi vào Đơn Hà cơ, hãy nói 1 câu xem?",
+    "word_count": 22
+  },
+  {
+    "block_id": "bcs_d11_thachlam",
+    "anchor_id": "d11_thachlam",
+    "volume": 1,
+    "pages": "Vi:18-19|Zh:6",
+    "sentence_idx": 2,
+    "text": "Ông cướp lấy phất tử, giơ tay lên.",
+    "word_count": 8
+  },
+  {
+    "block_id": "bcs_d11_thachlam",
+    "anchor_id": "d11_thachlam",
+    "volume": 1,
+    "pages": "Vi:18-19|Zh:6",
+    "sentence_idx": 3,
+    "text": "Thạch Lâm nói: -Đó là Đơn Hà cơ.",
+    "word_count": 8
+  },
+  {
+    "block_id": "bcs_d11_thachlam",
+    "anchor_id": "d11_thachlam",
+    "volume": 1,
+    "pages": "Vi:18-19|Zh:6",
+    "sentence_idx": 4,
+    "text": "-Đừng rơi vào tôi.",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d11_thachlam",
+    "anchor_id": "d11_thachlam",
+    "volume": 1,
+    "pages": "Vi:18-19|Zh:6",
+    "sentence_idx": 5,
+    "text": "-Đơn Hà bị câm, Bàng công bị điếc.",
+    "word_count": 8
+  },
+  {
+    "block_id": "bcs_d11_thachlam",
+    "anchor_id": "d11_thachlam",
+    "volume": 1,
+    "pages": "Vi:18-19|Zh:6",
+    "sentence_idx": 6,
+    "text": "-Đúng vậy!",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d11_thachlam",
+    "anchor_id": "d11_thachlam",
+    "volume": 1,
+    "pages": "Vi:18-19|Zh:6",
+    "sentence_idx": 7,
+    "text": "Thạch Lâm không nói gì.",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d11_thachlam",
+    "anchor_id": "d11_thachlam",
+    "volume": 1,
+    "pages": "Vi:18-19|Zh:6",
+    "sentence_idx": 8,
+    "text": "-Những gì tôi nói chỉ là ngẫu nhĩ.",
+    "word_count": 8
+  },
+  {
+    "block_id": "bcs_d11_thachlam",
+    "anchor_id": "d11_thachlam",
+    "volume": 1,
+    "pages": "Vi:18-19|Zh:6",
+    "sentence_idx": 9,
+    "text": "2. -Một hôm Thạch Lâm bảo ông: -Tôi có một câu hỏi, xin ông đừng tiếc lời.",
+    "word_count": 17
+  },
+  {
+    "block_id": "bcs_d11_thachlam",
+    "anchor_id": "d11_thachlam",
+    "volume": 1,
+    "pages": "Vi:18-19|Zh:6",
+    "sentence_idx": 10,
+    "text": "-Xin cứ hỏi.",
+    "word_count": 3
+  },
+  {
+    "block_id": "bcs_d11_thachlam",
+    "anchor_id": "d11_thachlam",
+    "volume": 1,
+    "pages": "Vi:18-19|Zh:6",
+    "sentence_idx": 11,
+    "text": "-Sao ông tiếc lời?",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d11_thachlam",
+    "anchor_id": "d11_thachlam",
+    "volume": 1,
+    "pages": "Vi:18-19|Zh:6",
+    "sentence_idx": 12,
+    "text": "-Câu hỏi này khiến rơi vào bẫy.",
+    "word_count": 7
+  },
+  {
+    "block_id": "bcs_d11_thachlam",
+    "anchor_id": "d11_thachlam",
+    "volume": 1,
+    "pages": "Vi:18-19|Zh:6",
+    "sentence_idx": 13,
+    "text": "Thạch Lâm bịt tai: -Tác gia!",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d11_thachlam",
+    "anchor_id": "d11_thachlam",
+    "volume": 1,
+    "pages": "Vi:18-19|Zh:6",
+    "sentence_idx": 14,
+    "text": "Tác gia!",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d11_thachlam",
+    "anchor_id": "d11_thachlam",
+    "volume": 1,
+    "pages": "Vi:18-19|Zh:6",
+    "sentence_idx": 15,
+    "text": "3. -Một hôm Thạch Lâm đưa trà cho ông.",
+    "word_count": 9
+  },
+  {
+    "block_id": "bcs_d11_thachlam",
+    "anchor_id": "d11_thachlam",
+    "volume": 1,
+    "pages": "Vi:18-19|Zh:6",
+    "sentence_idx": 16,
+    "text": "Ông giơ tay nhận thì Thạch Lâm rụt tay lại, hỏi: -Giờ thì sao?",
+    "word_count": 14
+  },
+  {
+    "block_id": "bcs_d11_thachlam",
+    "anchor_id": "d11_thachlam",
+    "volume": 1,
+    "pages": "Vi:18-19|Zh:6",
+    "sentence_idx": 17,
+    "text": "-Có mồm chẳng nói được.",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d11_thachlam",
+    "anchor_id": "d11_thachlam",
+    "volume": 1,
+    "pages": "Vi:18-19|Zh:6",
+    "sentence_idx": 18,
+    "text": "-Ông nên thế đó!",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d11_thachlam",
+    "anchor_id": "d11_thachlam",
+    "volume": 1,
+    "pages": "Vi:18-19|Zh:6",
+    "sentence_idx": 19,
+    "text": "-Vô lý!",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d11_thachlam",
+    "anchor_id": "d11_thachlam",
+    "volume": 1,
+    "pages": "Vi:18-19|Zh:6",
+    "sentence_idx": 20,
+    "text": "Ông phất tay áo đi ra.",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d11_thachlam",
+    "anchor_id": "d11_thachlam",
+    "volume": 1,
+    "pages": "Vi:18-19|Zh:6",
+    "sentence_idx": 21,
+    "text": "-Tôi rõ ông mà!",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d11_thachlam",
+    "anchor_id": "d11_thachlam",
+    "volume": 1,
+    "pages": "Vi:18-19|Zh:6",
+    "sentence_idx": 22,
+    "text": "Ông quay lại.",
+    "word_count": 3
+  },
+  {
+    "block_id": "bcs_d11_thachlam",
+    "anchor_id": "d11_thachlam",
+    "volume": 1,
+    "pages": "Vi:18-19|Zh:6",
+    "sentence_idx": 23,
+    "text": "-Thật vô lý.",
+    "word_count": 3
+  },
+  {
+    "block_id": "bcs_d11_thachlam",
+    "anchor_id": "d11_thachlam",
+    "volume": 1,
+    "pages": "Vi:18-19|Zh:6",
+    "sentence_idx": 24,
+    "text": "Ông không nói gì, Thạch Lâm bảo: -Ông có thể không lời.",
+    "word_count": 12
+  },
+  {
+    "block_id": "bcs_d11b_nguongson",
+    "anchor_id": "d11b_nguongson",
+    "volume": 1,
+    "pages": "Vi:19|Zh:6",
+    "sentence_idx": 1,
+    "text": "Ông tới thăm Ngưỡng Sơn bảo: -Đã lâu tôi muốn đến thăm ông, tới nơi sao ông lại cúi đầu?",
+    "word_count": 20
+  },
+  {
+    "block_id": "bcs_d11b_nguongson",
+    "anchor_id": "d11b_nguongson",
+    "volume": 1,
+    "pages": "Vi:19|Zh:6",
+    "sentence_idx": 2,
+    "text": "Ngưỡng Sơn đưa phất tử lên.",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d11b_nguongson",
+    "anchor_id": "d11b_nguongson",
+    "volume": 1,
+    "pages": "Vi:19|Zh:6",
+    "sentence_idx": 3,
+    "text": "-Đúng vậy!",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d11b_nguongson",
+    "anchor_id": "d11b_nguongson",
+    "volume": 1,
+    "pages": "Vi:19|Zh:6",
+    "sentence_idx": 4,
+    "text": "-Chỉ lên hay chỉ xuống?",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d11b_nguongson",
+    "anchor_id": "d11b_nguongson",
+    "volume": 1,
+    "pages": "Vi:19|Zh:6",
+    "sentence_idx": 5,
+    "text": "Ông đánh vào lộ trụ bảo: -Tuy không ai tôi vẫn muốn lộ trụ chứng minh.",
+    "word_count": 16
+  },
+  {
+    "block_id": "bcs_d11b_nguongson",
+    "anchor_id": "d11b_nguongson",
+    "volume": 1,
+    "pages": "Vi:19|Zh:6",
+    "sentence_idx": 6,
+    "text": "Ngưỡng Sơn ném phất tử xuống: -Ông có thể đi khắp nơi kể chuyện này!",
+    "word_count": 15
+  },
+  {
+    "block_id": "bcs_d12_cocan",
+    "anchor_id": "d12_cocan",
+    "volume": 1,
+    "pages": "Vi:19-20|Zh:7",
+    "sentence_idx": 1,
+    "text": "Ông đến thăm Cốc Ẩn đạo giả.",
+    "word_count": 7
+  },
+  {
+    "block_id": "bcs_d12_cocan",
+    "anchor_id": "d12_cocan",
+    "volume": 1,
+    "pages": "Vi:19-20|Zh:7",
+    "sentence_idx": 2,
+    "text": "Cốc Ẩn hỏi: -Ai?",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d12_cocan",
+    "anchor_id": "d12_cocan",
+    "volume": 1,
+    "pages": "Vi:19-20|Zh:7",
+    "sentence_idx": 3,
+    "text": "Ông giơ phất tử lên.",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d12_cocan",
+    "anchor_id": "d12_cocan",
+    "volume": 1,
+    "pages": "Vi:19-20|Zh:7",
+    "sentence_idx": 4,
+    "text": "Cốc Ẩn không nói gì.",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d12_cocan",
+    "anchor_id": "d12_cocan",
+    "volume": 1,
+    "pages": "Vi:19-20|Zh:7",
+    "sentence_idx": 5,
+    "text": "Ông nói: -Ông chỉ biết thượng thượng cơ, không biết thượng thượng sự.",
+    "word_count": 13
+  },
+  {
+    "block_id": "bcs_d12_cocan",
+    "anchor_id": "d12_cocan",
+    "volume": 1,
+    "pages": "Vi:19-20|Zh:7",
+    "sentence_idx": 6,
+    "text": "-Thế nào là thượng thượng sự?",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d12_cocan",
+    "anchor_id": "d12_cocan",
+    "volume": 1,
+    "pages": "Vi:19-20|Zh:7",
+    "sentence_idx": 7,
+    "text": "Ông giơ phất tử lên.",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d12_cocan",
+    "anchor_id": "d12_cocan",
+    "volume": 1,
+    "pages": "Vi:19-20|Zh:7",
+    "sentence_idx": 8,
+    "text": "-Đừng thô bạo.",
+    "word_count": 3
+  },
+  {
+    "block_id": "bcs_d12_cocan",
+    "anchor_id": "d12_cocan",
+    "volume": 1,
+    "pages": "Vi:19-20|Zh:7",
+    "sentence_idx": 9,
+    "text": "-Khá thương ráng làm chủ.",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d12_cocan",
+    "anchor_id": "d12_cocan",
+    "volume": 1,
+    "pages": "Vi:19-20|Zh:7",
+    "sentence_idx": 10,
+    "text": "-Người có cơ không giơ trùy, phất tử hay ngôn từ đối đáp, nếu gập người đó thì ông phải làm sao?",
+    "word_count": 22
+  },
+  {
+    "block_id": "bcs_d12_cocan",
+    "anchor_id": "d12_cocan",
+    "volume": 1,
+    "pages": "Vi:19-20|Zh:7",
+    "sentence_idx": 11,
+    "text": "-Tôi sẽ gập hắn ở đâu?",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d12_cocan",
+    "anchor_id": "d12_cocan",
+    "volume": 1,
+    "pages": "Vi:19-20|Zh:7",
+    "sentence_idx": 12,
+    "text": "Cốc Ẩn nắm lấy ông.",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d12_cocan",
+    "anchor_id": "d12_cocan",
+    "volume": 1,
+    "pages": "Vi:19-20|Zh:7",
+    "sentence_idx": 13,
+    "text": "-Đó là cách ông làm đó sao?",
+    "word_count": 7
+  },
+  {
+    "block_id": "bcs_d12_cocan",
+    "anchor_id": "d12_cocan",
+    "volume": 1,
+    "pages": "Vi:19-20|Zh:7",
+    "sentence_idx": 14,
+    "text": "Ông nhổ vào mặt Cốc Ẩn.",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d12_cocan",
+    "anchor_id": "d12_cocan",
+    "volume": 1,
+    "pages": "Vi:19-20|Zh:7",
+    "sentence_idx": 15,
+    "text": "Cốc Ẩn không nói gì.",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d12_cocan",
+    "anchor_id": "d12_cocan",
+    "volume": 1,
+    "pages": "Vi:19-20|Zh:7",
+    "sentence_idx": 16,
+    "text": "Ông làm bài kệ: Nước lửa không có cá Buông câu có cá đâu Cười ông bị chọc giận Dạy thiền cho ông râu Bị nhổ vào ngay mặt Có dám nhìn tôi đâu!",
+    "word_count": 34
+  },
+  {
+    "block_id": "bcs_d13_daidongphote",
+    "anchor_id": "d13_daidongphote",
+    "volume": 1,
+    "pages": "Vi:20-21|Zh:3-4",
+    "sentence_idx": 1,
+    "text": "1. -Một hôm ông đến thăm Phổ Tế, giơ giỏ tre đang cầm trong tay lên gọi: -Đại Đồng sư!",
+    "word_count": 20
+  },
+  {
+    "block_id": "bcs_d13_daidongphote",
+    "anchor_id": "d13_daidongphote",
+    "volume": 1,
+    "pages": "Vi:20-21|Zh:3-4",
+    "sentence_idx": 2,
+    "text": "Đại Đồng sư!",
+    "word_count": 3
+  },
+  {
+    "block_id": "bcs_d13_daidongphote",
+    "anchor_id": "d13_daidongphote",
+    "volume": 1,
+    "pages": "Vi:20-21|Zh:3-4",
+    "sentence_idx": 3,
+    "text": "Phổ Tế không trả lời.",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d13_daidongphote",
+    "anchor_id": "d13_daidongphote",
+    "volume": 1,
+    "pages": "Vi:20-21|Zh:3-4",
+    "sentence_idx": 4,
+    "text": "Ông bảo: -Khi Thạch Đầu tới băng tan, ngói vỡ.",
+    "word_count": 10
+  },
+  {
+    "block_id": "bcs_d13_daidongphote",
+    "anchor_id": "d13_daidongphote",
+    "volume": 1,
+    "pages": "Vi:20-21|Zh:3-4",
+    "sentence_idx": 5,
+    "text": "-Hiển nhiên là vậy chẳng cần ông nói.",
+    "word_count": 8
+  },
+  {
+    "block_id": "bcs_d13_daidongphote",
+    "anchor_id": "d13_daidongphote",
+    "volume": 1,
+    "pages": "Vi:20-21|Zh:3-4",
+    "sentence_idx": 6,
+    "text": "Ông ném giỏ tre xuống hỏi: -Ai nói không đáng một xu?",
+    "word_count": 12
+  },
+  {
+    "block_id": "bcs_d13_daidongphote",
+    "anchor_id": "d13_daidongphote",
+    "volume": 1,
+    "pages": "Vi:20-21|Zh:3-4",
+    "sentence_idx": 7,
+    "text": "-Dù không đáng một xu, nhưng thiếu nó sao được?",
+    "word_count": 10
+  },
+  {
+    "block_id": "bcs_d13_daidongphote",
+    "anchor_id": "d13_daidongphote",
+    "volume": 1,
+    "pages": "Vi:20-21|Zh:3-4",
+    "sentence_idx": 8,
+    "text": "Ông múa mà đi.",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d13_daidongphote",
+    "anchor_id": "d13_daidongphote",
+    "volume": 1,
+    "pages": "Vi:20-21|Zh:3-4",
+    "sentence_idx": 9,
+    "text": "Phổ Tế giơ giỏ tre lên gọi: -Cư sĩ?",
+    "word_count": 9
+  },
+  {
+    "block_id": "bcs_d13_daidongphote",
+    "anchor_id": "d13_daidongphote",
+    "volume": 1,
+    "pages": "Vi:20-21|Zh:3-4",
+    "sentence_idx": 10,
+    "text": "Ông ngoảnh đầu lại.",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d13_daidongphote",
+    "anchor_id": "d13_daidongphote",
+    "volume": 1,
+    "pages": "Vi:20-21|Zh:3-4",
+    "sentence_idx": 11,
+    "text": "Phổ Tế múa mà đi.",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d13_daidongphote",
+    "anchor_id": "d13_daidongphote",
+    "volume": 1,
+    "pages": "Vi:20-21|Zh:3-4",
+    "sentence_idx": 12,
+    "text": "Ông vỗ tay: -Về đi!",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d13_daidongphote",
+    "anchor_id": "d13_daidongphote",
+    "volume": 1,
+    "pages": "Vi:20-21|Zh:3-4",
+    "sentence_idx": 13,
+    "text": "Về đi thôi!",
+    "word_count": 3
+  },
+  {
+    "block_id": "bcs_d13_daidongphote",
+    "anchor_id": "d13_daidongphote",
+    "volume": 1,
+    "pages": "Vi:20-21|Zh:3-4",
+    "sentence_idx": 14,
+    "text": "2. -Một hôm Phổ Tế bảo ông: -Chỉ có một lời vài người trong quá khứ và hiện tại có thể thoát được, ông có thoát được không?",
+    "word_count": 28
+  },
+  {
+    "block_id": "bcs_d13_daidongphote",
+    "anchor_id": "d13_daidongphote",
+    "volume": 1,
+    "pages": "Vi:20-21|Zh:3-4",
+    "sentence_idx": 15,
+    "text": "-Dạ có!",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d13_daidongphote",
+    "anchor_id": "d13_daidongphote",
+    "volume": 1,
+    "pages": "Vi:20-21|Zh:3-4",
+    "sentence_idx": 16,
+    "text": "Phổ Tế lập lại câu hỏi, ông hỏi lại: -Ông từ đâu đến?",
+    "word_count": 13
+  },
+  {
+    "block_id": "bcs_d13_daidongphote",
+    "anchor_id": "d13_daidongphote",
+    "volume": 1,
+    "pages": "Vi:20-21|Zh:3-4",
+    "sentence_idx": 17,
+    "text": "Phổ Tế lập lại câu hỏi nữa, ông cũng hỏi lại: -Ông từ đâu đến?",
+    "word_count": 15
+  },
+  {
+    "block_id": "bcs_d13_daidongphote",
+    "anchor_id": "d13_daidongphote",
+    "volume": 1,
+    "pages": "Vi:20-21|Zh:3-4",
+    "sentence_idx": 18,
+    "text": "Phổ Tế nói: -Câu này không chỉ người nay hỏi mà người xưa cũng đã hỏi.",
+    "word_count": 16
+  },
+  {
+    "block_id": "bcs_d13_daidongphote",
+    "anchor_id": "d13_daidongphote",
+    "volume": 1,
+    "pages": "Vi:20-21|Zh:3-4",
+    "sentence_idx": 19,
+    "text": "Ông nhẩy múa mà ra.",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d13_daidongphote",
+    "anchor_id": "d13_daidongphote",
+    "volume": 1,
+    "pages": "Vi:20-21|Zh:3-4",
+    "sentence_idx": 20,
+    "text": "Phổ Tế nói: -Tên điên này sai rối.",
+    "word_count": 8
+  },
+  {
+    "block_id": "bcs_d13_daidongphote",
+    "anchor_id": "d13_daidongphote",
+    "volume": 1,
+    "pages": "Vi:20-21|Zh:3-4",
+    "sentence_idx": 21,
+    "text": "Ai sẽ khám phá hắn?",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d13_daidongphote",
+    "anchor_id": "d13_daidongphote",
+    "volume": 1,
+    "pages": "Vi:20-21|Zh:3-4",
+    "sentence_idx": 22,
+    "text": "3. -Một hôm Phổ Tế đến thăm ông.",
+    "word_count": 8
+  },
+  {
+    "block_id": "bcs_d13_daidongphote",
+    "anchor_id": "d13_daidongphote",
+    "volume": 1,
+    "pages": "Vi:20-21|Zh:3-4",
+    "sentence_idx": 23,
+    "text": "Ông nói: -Tôi nhớ khi còn trong bụng mẹ tôi có một lời, tôi sẽ chỉ cho ông, nhưng ông đừng coi đó là nguyên lý.",
+    "word_count": 26
+  },
+  {
+    "block_id": "bcs_d13_daidongphote",
+    "anchor_id": "d13_daidongphote",
+    "volume": 1,
+    "pages": "Vi:20-21|Zh:3-4",
+    "sentence_idx": 24,
+    "text": "-Ông hãy còn cách đời.",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d13_daidongphote",
+    "anchor_id": "d13_daidongphote",
+    "volume": 1,
+    "pages": "Vi:20-21|Zh:3-4",
+    "sentence_idx": 25,
+    "text": "-Tôi vừa nói ông đừng coi đó là nguyên lý.",
+    "word_count": 10
+  },
+  {
+    "block_id": "bcs_d13_daidongphote",
+    "anchor_id": "d13_daidongphote",
+    "volume": 1,
+    "pages": "Vi:20-21|Zh:3-4",
+    "sentence_idx": 26,
+    "text": "-Sao tôi không kinh ngạc vì một câu làm kinh ngạc mọi người?",
+    "word_count": 13
+  },
+  {
+    "block_id": "bcs_d13_daidongphote",
+    "anchor_id": "d13_daidongphote",
+    "volume": 1,
+    "pages": "Vi:20-21|Zh:3-4",
+    "sentence_idx": 27,
+    "text": "-Sự hiểu biết của ông đủ để làm cho người ta kinh ngạc.",
+    "word_count": 13
+  },
+  {
+    "block_id": "bcs_d13_daidongphote",
+    "anchor_id": "d13_daidongphote",
+    "volume": 1,
+    "pages": "Vi:20-21|Zh:3-4",
+    "sentence_idx": 28,
+    "text": "-Câu không coi đó là nguyên lý đã trở thành nguyên lý.",
+    "word_count": 12
+  },
+  {
+    "block_id": "bcs_d13_daidongphote",
+    "anchor_id": "d13_daidongphote",
+    "volume": 1,
+    "pages": "Vi:20-21|Zh:3-4",
+    "sentence_idx": 29,
+    "text": "-Ông chẳng những cách một đời, hai đời.",
+    "word_count": 8
+  },
+  {
+    "block_id": "bcs_d13_daidongphote",
+    "anchor_id": "d13_daidongphote",
+    "volume": 1,
+    "pages": "Vi:20-21|Zh:3-4",
+    "sentence_idx": 30,
+    "text": "Ông phẩy tay ba lần.",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d13_daidongphote",
+    "anchor_id": "d13_daidongphote",
+    "volume": 1,
+    "pages": "Vi:20-21|Zh:3-4",
+    "sentence_idx": 31,
+    "text": "4. -Một hôm ông đến thăm Phổ Tế.",
+    "word_count": 8
+  },
+  {
+    "block_id": "bcs_d13_daidongphote",
+    "anchor_id": "d13_daidongphote",
+    "volume": 1,
+    "pages": "Vi:20-21|Zh:3-4",
+    "sentence_idx": 32,
+    "text": "Thấy ông đến Phổ Tế đóng cửa lại nói: -Ông lão biết nhiều đừng đến thăm tôi.",
+    "word_count": 17
+  },
+  {
+    "block_id": "bcs_d13_daidongphote",
+    "anchor_id": "d13_daidongphote",
+    "volume": 1,
+    "pages": "Vi:20-21|Zh:3-4",
+    "sentence_idx": 33,
+    "text": "-Là lỗi ai khiến ông ngồi một mình, mình nói mình nghe?",
+    "word_count": 12
+  },
+  {
+    "block_id": "bcs_d13_daidongphote",
+    "anchor_id": "d13_daidongphote",
+    "volume": 1,
+    "pages": "Vi:20-21|Zh:3-4",
+    "sentence_idx": 34,
+    "text": "Phổ Tế mở cửa, ngay khi ông bước ra liền bị Bàng Uẩn nắm lấy hỏi: -Là ông biết nhiều hay tôi biết nhiều?",
+    "word_count": 24
+  },
+  {
+    "block_id": "bcs_d13_daidongphote",
+    "anchor_id": "d13_daidongphote",
+    "volume": 1,
+    "pages": "Vi:20-21|Zh:3-4",
+    "sentence_idx": 35,
+    "text": "-Hãy bỏ biết nhiều qua một bên, sự khác biệt giữa mở cửa, đóng cửa và bầy và dấu thế nào?",
+    "word_count": 21
+  },
+  {
+    "block_id": "bcs_d13_daidongphote",
+    "anchor_id": "d13_daidongphote",
+    "volume": 1,
+    "pages": "Vi:20-21|Zh:3-4",
+    "sentence_idx": 36,
+    "text": "-Câu hỏi này làm người ta tức chết!",
+    "word_count": 8
+  },
+  {
+    "block_id": "bcs_d13_daidongphote",
+    "anchor_id": "d13_daidongphote",
+    "volume": 1,
+    "pages": "Vi:20-21|Zh:3-4",
+    "sentence_idx": 37,
+    "text": "Phổ Tế im lặng.",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d13_daidongphote",
+    "anchor_id": "d13_daidongphote",
+    "volume": 1,
+    "pages": "Vi:20-21|Zh:3-4",
+    "sentence_idx": 38,
+    "text": "Ông nói: -Khéo quá hóa vụng.",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d14_truongtu",
+    "anchor_id": "d14_truongtu",
+    "volume": 1,
+    "pages": "Vi:21-22|Zh:4",
+    "sentence_idx": 1,
+    "text": "Ông đến thăm Trương Tư nhằm lúc Tư sắp thượng đường.",
+    "word_count": 11
+  },
+  {
+    "block_id": "bcs_d14_truongtu",
+    "anchor_id": "d14_truongtu",
+    "volume": 1,
+    "pages": "Vi:21-22|Zh:4",
+    "sentence_idx": 2,
+    "text": "Đại chúng đã tụ họp đầy đủ.",
+    "word_count": 7
+  },
+  {
+    "block_id": "bcs_d14_truongtu",
+    "anchor_id": "d14_truongtu",
+    "volume": 1,
+    "pages": "Vi:21-22|Zh:4",
+    "sentence_idx": 3,
+    "text": "Ông bước ra trước nói: -Các ông hãy tự kiểm điểm cho tốt.",
+    "word_count": 13
+  },
+  {
+    "block_id": "bcs_d14_truongtu",
+    "anchor_id": "d14_truongtu",
+    "volume": 1,
+    "pages": "Vi:21-22|Zh:4",
+    "sentence_idx": 4,
+    "text": "Lúc Trương Tư dạy chúng, ông đứng ở phía bên phải.",
+    "word_count": 11
+  },
+  {
+    "block_id": "bcs_d14_truongtu",
+    "anchor_id": "d14_truongtu",
+    "volume": 1,
+    "pages": "Vi:21-22|Zh:4",
+    "sentence_idx": 5,
+    "text": "Một ông tăng hỏi: -Không xúc phạm chủ nhân ông, xin thầy cho một lời.",
+    "word_count": 15
+  },
+  {
+    "block_id": "bcs_d14_truongtu",
+    "anchor_id": "d14_truongtu",
+    "volume": 1,
+    "pages": "Vi:21-22|Zh:4",
+    "sentence_idx": 6,
+    "text": "Trương Tư hỏi: -Ông có biết ông Bàng không?",
+    "word_count": 9
+  },
+  {
+    "block_id": "bcs_d14_truongtu",
+    "anchor_id": "d14_truongtu",
+    "volume": 1,
+    "pages": "Vi:21-22|Zh:4",
+    "sentence_idx": 7,
+    "text": "-Không biết.",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d14_truongtu",
+    "anchor_id": "d14_truongtu",
+    "volume": 1,
+    "pages": "Vi:21-22|Zh:4",
+    "sentence_idx": 8,
+    "text": "Ông nắm lấy tay ông tăng than: -Khổ thay!",
+    "word_count": 9
+  },
+  {
+    "block_id": "bcs_d14_truongtu",
+    "anchor_id": "d14_truongtu",
+    "volume": 1,
+    "pages": "Vi:21-22|Zh:4",
+    "sentence_idx": 9,
+    "text": "Khổ thay!",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d14_truongtu",
+    "anchor_id": "d14_truongtu",
+    "volume": 1,
+    "pages": "Vi:21-22|Zh:4",
+    "sentence_idx": 10,
+    "text": "Ông tăng không trả lời, ông đẩy ông tăng ra.",
+    "word_count": 10
+  },
+  {
+    "block_id": "bcs_d14_truongtu",
+    "anchor_id": "d14_truongtu",
+    "volume": 1,
+    "pages": "Vi:21-22|Zh:4",
+    "sentence_idx": 11,
+    "text": "Lát sau Trương Tư hỏi ông: -Ông tăng vừa rồi có ăn gậy không?",
+    "word_count": 14
+  },
+  {
+    "block_id": "bcs_d14_truongtu",
+    "anchor_id": "d14_truongtu",
+    "volume": 1,
+    "pages": "Vi:21-22|Zh:4",
+    "sentence_idx": 12,
+    "text": "-Đợi ông ta cam tâm nhận.",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d14_truongtu",
+    "anchor_id": "d14_truongtu",
+    "volume": 1,
+    "pages": "Vi:21-22|Zh:4",
+    "sentence_idx": 13,
+    "text": "-Ông chỉ thấy đầu nhọn của cái trùy, không thấy bề vuông của cái đục.",
+    "word_count": 15
+  },
+  {
+    "block_id": "bcs_d14_truongtu",
+    "anchor_id": "d14_truongtu",
+    "volume": 1,
+    "pages": "Vi:21-22|Zh:4",
+    "sentence_idx": 14,
+    "text": "-Câu nói này chỉ áp dụng cho tôi, còn người ngoài nghe thì chẳng lợi.",
+    "word_count": 15
+  },
+  {
+    "block_id": "bcs_d14_truongtu",
+    "anchor_id": "d14_truongtu",
+    "volume": 1,
+    "pages": "Vi:21-22|Zh:4",
+    "sentence_idx": 15,
+    "text": "-Không lợi cái gì?",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d14_truongtu",
+    "anchor_id": "d14_truongtu",
+    "volume": 1,
+    "pages": "Vi:21-22|Zh:4",
+    "sentence_idx": 16,
+    "text": "-Ông chỉ thấy bề vuông của cái đục, không thấy mũi nhọn của cái trùy.",
+    "word_count": 15
+  },
+  {
+    "block_id": "bcs_d14b_dockinh",
+    "anchor_id": "d14b_dockinh",
+    "volume": 1,
+    "pages": "Vi:22|Zh:7",
+    "sentence_idx": 1,
+    "text": "Ông đang nằm trên giường đọc kinh, một ông tăng trông thấy bảo: -Cư sĩ, ông phải nghiêm trang khi đọc kinh.",
+    "word_count": 22
+  },
+  {
+    "block_id": "bcs_d14b_dockinh",
+    "anchor_id": "d14b_dockinh",
+    "volume": 1,
+    "pages": "Vi:22|Zh:7",
+    "sentence_idx": 2,
+    "text": "Ông giơ một chân lên.",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d14b_dockinh",
+    "anchor_id": "d14b_dockinh",
+    "volume": 1,
+    "pages": "Vi:22|Zh:7",
+    "sentence_idx": 3,
+    "text": "Ông tăng không nói gì được.",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d14c_tanghoaduyen",
+    "anchor_id": "d14c_tanghoaduyen",
+    "volume": 1,
+    "pages": "Vi:22|Zh:7",
+    "sentence_idx": 1,
+    "text": "Một hôm, ông đi bán giỏ tre ở chợ Hồng Châu gập một ông tăng hóa duyên, ông lấy ra một xu và hỏi: -Làm sao không hạnh phụ tín thí, nếu nói được thì tôi cho ông xu này!",
+    "word_count": 40
+  },
+  {
+    "block_id": "bcs_d14c_tanghoaduyen",
+    "anchor_id": "d14c_tanghoaduyen",
+    "volume": 1,
+    "pages": "Vi:22|Zh:7",
+    "sentence_idx": 2,
+    "text": "Ông tăng không nói được.",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d14c_tanghoaduyen",
+    "anchor_id": "d14c_tanghoaduyen",
+    "volume": 1,
+    "pages": "Vi:22|Zh:7",
+    "sentence_idx": 3,
+    "text": "-Ông hỏi tôi, tôi sẽ nói cho nghe.",
+    "word_count": 8
+  },
+  {
+    "block_id": "bcs_d14c_tanghoaduyen",
+    "anchor_id": "d14c_tanghoaduyen",
+    "volume": 1,
+    "pages": "Vi:22|Zh:7",
+    "sentence_idx": 4,
+    "text": "-Làm sao không hạnh phụ tín thí?",
+    "word_count": 7
+  },
+  {
+    "block_id": "bcs_d14c_tanghoaduyen",
+    "anchor_id": "d14c_tanghoaduyen",
+    "volume": 1,
+    "pages": "Vi:22|Zh:7",
+    "sentence_idx": 5,
+    "text": "-Ít người nghe, ông có hiểu không?",
+    "word_count": 7
+  },
+  {
+    "block_id": "bcs_d14c_tanghoaduyen",
+    "anchor_id": "d14c_tanghoaduyen",
+    "volume": 1,
+    "pages": "Vi:22|Zh:7",
+    "sentence_idx": 6,
+    "text": "-Không hiểu.",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d14c_tanghoaduyen",
+    "anchor_id": "d14c_tanghoaduyen",
+    "volume": 1,
+    "pages": "Vi:22|Zh:7",
+    "sentence_idx": 7,
+    "text": "-Người không hiểu là ai?",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d14d_mucdong",
+    "anchor_id": "d14d_mucdong",
+    "volume": 1,
+    "pages": "Vi:22-23|Zh:7",
+    "sentence_idx": 1,
+    "text": "Một hôm ông thấy một mục đồng, bèn hỏi: -Đường này đi đậu?",
+    "word_count": 13
+  },
+  {
+    "block_id": "bcs_d14d_mucdong",
+    "anchor_id": "d14d_mucdong",
+    "volume": 1,
+    "pages": "Vi:22-23|Zh:7",
+    "sentence_idx": 2,
+    "text": "-Ngay cả đường tôi cũng không biết.",
+    "word_count": 7
+  },
+  {
+    "block_id": "bcs_d14d_mucdong",
+    "anchor_id": "d14d_mucdong",
+    "volume": 1,
+    "pages": "Vi:22-23|Zh:7",
+    "sentence_idx": 3,
+    "text": "-Thằng nhỏ chăn trâu!",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d14d_mucdong",
+    "anchor_id": "d14d_mucdong",
+    "volume": 1,
+    "pages": "Vi:22-23|Zh:7",
+    "sentence_idx": 4,
+    "text": "-Súc sinh!",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d14d_mucdong",
+    "anchor_id": "d14d_mucdong",
+    "volume": 1,
+    "pages": "Vi:22-23|Zh:7",
+    "sentence_idx": 5,
+    "text": "-Hôm nay ngày mấy?",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d14d_mucdong",
+    "anchor_id": "d14d_mucdong",
+    "volume": 1,
+    "pages": "Vi:22-23|Zh:7",
+    "sentence_idx": 6,
+    "text": "-Ngày gieo mạ.",
+    "word_count": 3
+  },
+  {
+    "block_id": "bcs_d14d_mucdong",
+    "anchor_id": "d14d_mucdong",
+    "volume": 1,
+    "pages": "Vi:22-23|Zh:7",
+    "sentence_idx": 7,
+    "text": "Ông bèn cười.",
+    "word_count": 3
+  },
+  {
+    "block_id": "bcs_d15a_giangsu",
+    "anchor_id": "d15a_giangsu",
+    "volume": 1,
+    "pages": "Vi:23|Zh:7",
+    "sentence_idx": 1,
+    "text": "Ông gập vị giảng sư đang giảng kinh Kim Cương tới đoạn vô ngã, vô nhân ông liền hỏi: -Giảng sư nếu đã vô ngã, vô nhân thì ai đang giảng và ai đang nghe?",
+    "word_count": 35
+  },
+  {
+    "block_id": "bcs_d15a_giangsu",
+    "anchor_id": "d15a_giangsu",
+    "volume": 1,
+    "pages": "Vi:23|Zh:7",
+    "sentence_idx": 2,
+    "text": "Giảng sư không trả lời được.",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d15a_giangsu",
+    "anchor_id": "d15a_giangsu",
+    "volume": 1,
+    "pages": "Vi:23|Zh:7",
+    "sentence_idx": 3,
+    "text": "-Tuy tôi chỉ là người thường nhưng biết chút ít.",
+    "word_count": 10
+  },
+  {
+    "block_id": "bcs_d15a_giangsu",
+    "anchor_id": "d15a_giangsu",
+    "volume": 1,
+    "pages": "Vi:23|Zh:7",
+    "sentence_idx": 4,
+    "text": "-Ý ông là sao?",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d15a_giangsu",
+    "anchor_id": "d15a_giangsu",
+    "volume": 1,
+    "pages": "Vi:23|Zh:7",
+    "sentence_idx": 5,
+    "text": "Ông bèn đọc bài kệ.",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d15b_ke3bai",
+    "anchor_id": "d15b_ke3bai",
+    "volume": 1,
+    "pages": "Vi:23|Zh:7",
+    "sentence_idx": 1,
+    "text": "1. Tâm như cảnh cũng như Không thực cũng không hư Không quản vô vì hữu Cũng không chấp không là Không phàm phu thì thánh.",
+    "word_count": 26
+  },
+  {
+    "block_id": "bcs_d15b_ke3bai",
+    "anchor_id": "d15b_ke3bai",
+    "volume": 1,
+    "pages": "Vi:23|Zh:7",
+    "sentence_idx": 2,
+    "text": "2. Dễ lại dễ Chân lý ngũ uẩn đây Mười phương thế giới một thừa đó Vô tướng pháp thậm há có hai Vào Bồ đề nếu bỏ được phiền não Chẳng biết đường nào hướng về Tây.",
+    "word_count": 38
+  },
+  {
+    "block_id": "bcs_d15b_ke3bai",
+    "anchor_id": "d15b_ke3bai",
+    "volume": 1,
+    "pages": "Vi:23|Zh:7",
+    "sentence_idx": 3,
+    "text": "3. Hộ sinh cần phải giết Như thế mới an cư Nếu hiểu được ý đó Trên nước thuyền sắt ư.",
+    "word_count": 21
+  },
+  {
+    "block_id": "bcs_d16b_cusi_congai",
+    "anchor_id": "d16b_cusi_congai",
+    "volume": 1,
+    "pages": "Vi:24|Zh:7-8",
+    "sentence_idx": 1,
+    "text": "Cư sĩ một hôm ngồi trong lều cỏ bỗng nói: -Khó!",
+    "word_count": 11
+  },
+  {
+    "block_id": "bcs_d16b_cusi_congai",
+    "anchor_id": "d16b_cusi_congai",
+    "volume": 1,
+    "pages": "Vi:24|Zh:7-8",
+    "sentence_idx": 2,
+    "text": "Khó!",
+    "word_count": 1
+  },
+  {
+    "block_id": "bcs_d16b_cusi_congai",
+    "anchor_id": "d16b_cusi_congai",
+    "volume": 1,
+    "pages": "Vi:24|Zh:7-8",
+    "sentence_idx": 3,
+    "text": "Khó.",
+    "word_count": 1
+  },
+  {
+    "block_id": "bcs_d16b_cusi_congai",
+    "anchor_id": "d16b_cusi_congai",
+    "volume": 1,
+    "pages": "Vi:24|Zh:7-8",
+    "sentence_idx": 4,
+    "text": "Mười tạ dầu mè trên đầu nước.",
+    "word_count": 7
+  },
+  {
+    "block_id": "bcs_d16b_cusi_congai",
+    "anchor_id": "d16b_cusi_congai",
+    "volume": 1,
+    "pages": "Vi:24|Zh:7-8",
+    "sentence_idx": 5,
+    "text": "Bà Bàng đáp lời: -Dễ!",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d16b_cusi_congai",
+    "anchor_id": "d16b_cusi_congai",
+    "volume": 1,
+    "pages": "Vi:24|Zh:7-8",
+    "sentence_idx": 6,
+    "text": "Dễ!",
+    "word_count": 1
+  },
+  {
+    "block_id": "bcs_d16b_cusi_congai",
+    "anchor_id": "d16b_cusi_congai",
+    "volume": 1,
+    "pages": "Vi:24|Zh:7-8",
+    "sentence_idx": 7,
+    "text": "Dễ! như chân rời giường chạm mặt đất.",
+    "word_count": 8
+  },
+  {
+    "block_id": "bcs_d16b_cusi_congai",
+    "anchor_id": "d16b_cusi_congai",
+    "volume": 1,
+    "pages": "Vi:24|Zh:7-8",
+    "sentence_idx": 8,
+    "text": "Linh Chiếu đáp: -Cũng chẳng khó, cũng chẳng dễ, trăm đầu ngọn cỏ ý tổ sư.",
+    "word_count": 16
+  },
+  {
+    "block_id": "bcs_d16b_cusi_congai",
+    "anchor_id": "d16b_cusi_congai",
+    "volume": 1,
+    "pages": "Vi:24|Zh:7-8",
+    "sentence_idx": 9,
+    "text": "Năm Nguyên Hòa (806-820) Cư sĩ Bắc du tới Nhương Hán.",
+    "word_count": 11
+  },
+  {
+    "block_id": "bcs_d16b_cusi_congai",
+    "anchor_id": "d16b_cusi_congai",
+    "volume": 1,
+    "pages": "Vi:24|Zh:7-8",
+    "sentence_idx": 10,
+    "text": "Linh Chiếu bán giỏ tre để mưu sinh bữa sáng chiều.",
+    "word_count": 11
+  },
+  {
+    "block_id": "bcs_d16b_cusi_congai",
+    "anchor_id": "d16b_cusi_congai",
+    "volume": 1,
+    "pages": "Vi:24|Zh:7-8",
+    "sentence_idx": 11,
+    "text": "Một ngày kia, cư sĩ hỏi Linh Chiếu: -Cổ nhân nói: “Sáng sáng trăm đầu cỏ Sáng sáng ý tổ sư” Con hiểu thế nào?",
+    "word_count": 25
+  },
+  {
+    "block_id": "bcs_d16b_cusi_congai",
+    "anchor_id": "d16b_cusi_congai",
+    "volume": 1,
+    "pages": "Vi:24|Zh:7-8",
+    "sentence_idx": 12,
+    "text": "-Lão lão già đầu còn nói thế?",
+    "word_count": 7
+  },
+  {
+    "block_id": "bcs_d16b_cusi_congai",
+    "anchor_id": "d16b_cusi_congai",
+    "volume": 1,
+    "pages": "Vi:24|Zh:7-8",
+    "sentence_idx": 13,
+    "text": "-Vậy con hiểu cách nào?",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d16b_cusi_congai",
+    "anchor_id": "d16b_cusi_congai",
+    "volume": 1,
+    "pages": "Vi:24|Zh:7-8",
+    "sentence_idx": 14,
+    "text": "-Sáng sáng trăm đầu cỏ Sáng sáng ý tổ sư.",
+    "word_count": 10
+  },
+  {
+    "block_id": "bcs_d16b_cusi_congai",
+    "anchor_id": "d16b_cusi_congai",
+    "volume": 1,
+    "pages": "Vi:24|Zh:7-8",
+    "sentence_idx": 15,
+    "text": "Cư sĩ cười lớn.",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d16b_cusi_congai",
+    "anchor_id": "d16b_cusi_congai",
+    "volume": 1,
+    "pages": "Vi:24|Zh:7-8",
+    "sentence_idx": 16,
+    "text": "Bàng cư sĩ bán giỏ tre, xuống cầu và bị ngã.",
+    "word_count": 11
+  },
+  {
+    "block_id": "bcs_d16b_cusi_congai",
+    "anchor_id": "d16b_cusi_congai",
+    "volume": 1,
+    "pages": "Vi:24|Zh:7-8",
+    "sentence_idx": 17,
+    "text": "Linh Chiếu nhìn thấy chạy lại, nằm xuống một bên cư sĩ.",
+    "word_count": 12
+  },
+  {
+    "block_id": "bcs_d16b_cusi_congai",
+    "anchor_id": "d16b_cusi_congai",
+    "volume": 1,
+    "pages": "Vi:24|Zh:7-8",
+    "sentence_idx": 18,
+    "text": "-Con định làm gì?",
+    "word_count": 4
+  },
+  {
+    "block_id": "bcs_d16b_cusi_congai",
+    "anchor_id": "d16b_cusi_congai",
+    "volume": 1,
+    "pages": "Vi:24|Zh:7-8",
+    "sentence_idx": 19,
+    "text": "-Thấy tía ngã, con đến giúp.",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d16b_cusi_congai",
+    "anchor_id": "d16b_cusi_congai",
+    "volume": 1,
+    "pages": "Vi:24|Zh:7-8",
+    "sentence_idx": 20,
+    "text": "-May là chẳng có ai nhìn.",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d16c_cusimat",
+    "anchor_id": "d16c_cusimat",
+    "volume": 1,
+    "pages": "Vi:24|Zh:8",
+    "sentence_idx": 1,
+    "text": "Cư sĩ sắp mất bảo Linh Chiếu: -Con ra xem mặt trời lên tới đâu.",
+    "word_count": 15
+  },
+  {
+    "block_id": "bcs_d16c_cusimat",
+    "anchor_id": "d16c_cusimat",
+    "volume": 1,
+    "pages": "Vi:24|Zh:8",
+    "sentence_idx": 2,
+    "text": "Nếu là chính ngọ thì báo cho ta biết.",
+    "word_count": 9
+  },
+  {
+    "block_id": "bcs_d16c_cusimat",
+    "anchor_id": "d16c_cusimat",
+    "volume": 1,
+    "pages": "Vi:24|Zh:8",
+    "sentence_idx": 3,
+    "text": "Linh Chiếu ra xem rồi vào thưa: -Mặt trời đã chính ngọ, nhưng có nguyệt thực.",
+    "word_count": 16
+  },
+  {
+    "block_id": "bcs_d16c_cusimat",
+    "anchor_id": "d16c_cusimat",
+    "volume": 1,
+    "pages": "Vi:24|Zh:8",
+    "sentence_idx": 4,
+    "text": "Ông tự ra xem thì chả có gì cả, nhưng Linh Chiếu ngồi vào chỗ ông và đã mất rồi. ông bảo: -Con ta lanh lợi thật!",
+    "word_count": 27
+  },
+  {
+    "block_id": "bcs_d16c_cusimat",
+    "anchor_id": "d16c_cusimat",
+    "volume": 1,
+    "pages": "Vi:24|Zh:8",
+    "sentence_idx": 5,
+    "text": "Ông lùi lại 7 ngày.",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d16c_cusimat",
+    "anchor_id": "d16c_cusimat",
+    "volume": 1,
+    "pages": "Vi:24|Zh:8",
+    "sentence_idx": 6,
+    "text": "Vu công đến thăm bệnh, ông nói: -Tất cả đều là không.",
+    "word_count": 12
+  },
+  {
+    "block_id": "bcs_d16c_cusimat",
+    "anchor_id": "d16c_cusimat",
+    "volume": 1,
+    "pages": "Vi:24|Zh:8",
+    "sentence_idx": 7,
+    "text": "Tất cả các vật đều như bóng theo hình.",
+    "word_count": 9
+  },
+  {
+    "block_id": "bcs_d16c_cusimat",
+    "anchor_id": "d16c_cusimat",
+    "volume": 1,
+    "pages": "Vi:24|Zh:8",
+    "sentence_idx": 8,
+    "text": "Ông gối đầu lên gối Vu công mà mất.",
+    "word_count": 9
+  },
+  {
+    "block_id": "bcs_d16c_cusimat",
+    "anchor_id": "d16c_cusimat",
+    "volume": 1,
+    "pages": "Vi:24|Zh:8",
+    "sentence_idx": 9,
+    "text": "Theo lời dặn tro cốt ông sẽ được rải trên sông hồ.",
+    "word_count": 12
+  },
+  {
+    "block_id": "bcs_d16c_cusimat",
+    "anchor_id": "d16c_cusimat",
+    "volume": 1,
+    "pages": "Vi:24|Zh:8",
+    "sentence_idx": 10,
+    "text": "Sư vãi và cư sĩ đều khóc ông, và nhà Thiền coi ông là Duy Ma Cật của Phật giáo Trung Hoa.",
+    "word_count": 22
+  },
+  {
+    "block_id": "bcs_d16c_cusimat",
+    "anchor_id": "d16c_cusimat",
+    "volume": 1,
+    "pages": "Vi:24|Zh:8",
+    "sentence_idx": 11,
+    "text": "Ông để lại cho người đời 300 bài kệ.",
+    "word_count": 9
+  },
+  {
+    "block_id": "bcs_d17_cu1_mato",
+    "anchor_id": "d17_cu1_mato",
+    "volume": 1,
+    "pages": "Vi:25-26|Zh:29",
+    "sentence_idx": 1,
+    "text": "Cư sĩ hỏi Mã Đại sư: -Người không cùng vạn pháp làm bạn là ai?",
+    "word_count": 15
+  },
+  {
+    "block_id": "bcs_d17_cu1_mato",
+    "anchor_id": "d17_cu1_mato",
+    "volume": 1,
+    "pages": "Vi:25-26|Zh:29",
+    "sentence_idx": 2,
+    "text": "-Đợi ông hớp một ngụm cạn hết nước sông Tây Giang tôi sẽ bảo.",
+    "word_count": 14
+  },
+  {
+    "block_id": "bcs_d17_cu2_nguongson",
+    "anchor_id": "d17_cu2_nguongson",
+    "volume": 1,
+    "pages": "Vi:27|Zh:29",
+    "sentence_idx": 1,
+    "text": "Cư sĩ hỏi Ngưỡng Sơn: -Nghe tiếng đã lâu, tới nơi chỉ thấy phủ phục.",
+    "word_count": 15
+  },
+  {
+    "block_id": "bcs_d17_cu2_nguongson",
+    "anchor_id": "d17_cu2_nguongson",
+    "volume": 1,
+    "pages": "Vi:27|Zh:29",
+    "sentence_idx": 2,
+    "text": "Ngưỡng Sơn giơ phất tử lên",
+    "word_count": 6
+  },
+  {
+    "block_id": "bcs_d17_cu2_nguongson",
+    "anchor_id": "d17_cu2_nguongson",
+    "volume": 1,
+    "pages": "Vi:27|Zh:29",
+    "sentence_idx": 3,
+    "text": "-Đúng đó.",
+    "word_count": 2
+  },
+  {
+    "block_id": "bcs_d17_cu2_nguongson",
+    "anchor_id": "d17_cu2_nguongson",
+    "volume": 1,
+    "pages": "Vi:27|Zh:29",
+    "sentence_idx": 4,
+    "text": "-Là ngưỡng hay là phủ?",
+    "word_count": 5
+  },
+  {
+    "block_id": "bcs_d17_cu2_nguongson",
+    "anchor_id": "d17_cu2_nguongson",
+    "volume": 1,
+    "pages": "Vi:27|Zh:29",
+    "sentence_idx": 5,
+    "text": "Cư sĩ đánh lộ trụ một cái nói: Tuy không người tham viếng nhưng cùng lộ trụ chứng minh.",
+    "word_count": 19
+  },
+  {
+    "block_id": "bcs_d17_cu2_nguongson",
+    "anchor_id": "d17_cu2_nguongson",
+    "volume": 1,
+    "pages": "Vi:27|Zh:29",
+    "sentence_idx": 6,
+    "text": "Ngưỡng Sơn vất phất tử đi nói: -Muốn kể ai nghe cũng được.",
+    "word_count": 13
+  },
+  {
     "block_id": "bcs_s17_01",
     "anchor_id": "s17_01",
     "volume": 3,
