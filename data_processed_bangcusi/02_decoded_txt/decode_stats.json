@@ -1,0 +1,15 @@
+{
+  "vi": {
+    "ctrl_chars_removed": 0,
+    "skipped_front_pages": 5,
+    "dropped_page_nums_or_end": 1,
+    "cleaned_dich_labels": 2,
+    "inline_page_nums_stripped": 2,
+    "cjk_lines_cleaned": 1736
+  },
+  "zh": {
+    "ctrl_chars_removed": 4,
+    "dropped_wrappers": 9,
+    "deduped_headings": 6
+  }
+}

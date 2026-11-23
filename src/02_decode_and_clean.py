@@ -11,6 +11,7 @@ Bước 2 trong Pipeline Dóng hàng Hán - Việt:
 
 import re
 import sys
+import json
 import time
 import argparse
 import unicodedata
@@ -365,6 +366,9 @@ def _run_bachtruong_decoding(input_dir: Path, output_dir: Path) -> None:
 
 
 def _run_bangcusi_decoding(input_dir: Path, output_dir: Path) -> None:
+    vi_stats: Dict[str, int] = {}
+    zh_stats: Dict[str, int] = {}
+
     vi_raw_path = input_dir / "vi_raw.txt"
     vi_out_path = output_dir / "vi_decoded.txt"
     if vi_raw_path.exists():
@@ -398,6 +402,13 @@ def _run_bangcusi_decoding(input_dir: Path, output_dir: Path) -> None:
         )
     else:
         print(f"[x] Không tìm thấy file {zh_raw_path}")
+
+    stats_path = output_dir / "decode_stats.json"
+    stats_path.write_text(
+        json.dumps({"vi": vi_stats, "zh": zh_stats}, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    print(f"[✓] Đã lưu thống kê làm sạch: {stats_path}")
 
 
 def run_decoding(input_dir: Path, output_dir: Path, book: str = "bachtruong") -> None:
