@@ -31,3 +31,22 @@ Copy 2 file `benchmark/preds/bertalign.json` và `data_processed/05_aligned/bert
 ```bash
 python benchmark/evaluate.py
 ```
+
+---
+
+## 4. Chạy cho *Bàng Cư Sĩ Ngữ Lục* (Luồng B — `27` dialogue blocks)
+> Giữ nguyên `1,728` cặp thơ kệ Luồng A trong `data_processed_bangcusi/05_aligned/stream_a_aligned.json`, chỉ chạy BertAlign cho `27` block đối thoại và **không** truyền `--merge-empty` để cô lập các đoạn lệch nguồn (cụt dòng trên bản Zh) vào `unmatched_audit.json`.
+
+Trên Google Colab (GPU T4), đứng tại thư mục gốc repo `han-viet-sentence-alignment`:
+```bash
+# Bước A: Nếu chưa clone bertalign_repo & cài thư viện
+git clone https://github.com/bfsujason/bertalign.git bertalign_repo
+pip install torch sentence-transformers faiss-cpu numba sentence-splitter googletrans
+
+# Bước B: Chạy BertAlign cho Luồng B (27 dialogue blocks)
+PYTHONPATH=bertalign_repo python src/aligners/bertalign_runner.py --book bangcusi --block-type dialogue --max_align 8
+```
+
+Sau khi chạy xong, chép 2 file sau từ Colab về đúng thư mục `data_processed_bangcusi/05_aligned/` trên máy cá nhân:
+- `data_processed_bangcusi/05_aligned/stream_b_bertalign.json`
+- `data_processed_bangcusi/05_aligned/unmatched_audit.json`

@@ -1,0 +1,85 @@
+{
+  "source_output": "data_processed_bangcusi/05_aligned/stream_b_bertalign.json",
+  "block_type_filter": "dialogue",
+  "total_pairs": 400,
+  "matched_pairs": 396,
+  "total_unmatched": 4,
+  "unmatched_0_1": 1,
+  "unmatched_1_0": 3,
+  "by_block": {
+    "bcs_d05_bachlinh": {
+      "0-1": 0,
+      "1-0": 1,
+      "total": 1
+    },
+    "bcs_d13_daidongphote": {
+      "0-1": 0,
+      "1-0": 1,
+      "total": 1
+    },
+    "bcs_d14d_mucdong": {
+      "0-1": 0,
+      "1-0": 1,
+      "total": 1
+    },
+    "bcs_d16c_cusimat": {
+      "0-1": 1,
+      "1-0": 0,
+      "total": 1
+    }
+  },
+  "pairs": [
+    {
+      "block_id": "bcs_d05_bachlinh",
+      "anchor_id": "d05_bachlinh",
+      "volume": 1,
+      "pages": "Vi:12-13|Zh:3",
+      "han_indices": [
+        11
+      ],
+      "viet_indices": [],
+      "type": "1-0",
+      "han": "靈曰：「誰不恁麼？",
+      "viet": ""
+    },
+    {
+      "block_id": "bcs_d13_daidongphote",
+      "anchor_id": "d13_daidongphote",
+      "volume": 1,
+      "pages": "Vi:20-21|Zh:3-4",
+      "han_indices": [
+        24
+      ],
+      "viet_indices": [],
+      "type": "1-0",
+      "han": "濟曰：「粥飯底僧，一任點檢。」",
+      "viet": ""
+    },
+    {
+      "block_id": "bcs_d14d_mucdong",
+      "anchor_id": "d14d_mucdong",
+      "volume": 1,
+      "pages": "Vi:22-23|Zh:7",
+      "han_indices": [
+        5
+      ],
+      "viet_indices": [],
+      "type": "1-0",
+      "han": "童曰：「插田時也。」",
+      "viet": ""
+    },
+    {
+      "block_id": "bcs_d16c_cusimat",
+      "anchor_id": "d16c_cusimat",
+      "volume": 1,
+      "pages": "Vi:24|Zh:8",
+      "han_indices": [],
+      "viet_indices": [
+        1
+      ],
+      "type": "0-1",
+      "han": "",
+      "viet": "Nếu là chính ngọ thì báo cho ta biết."
+    }
+  ]
+}

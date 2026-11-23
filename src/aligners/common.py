@@ -35,6 +35,7 @@ def load_alignment_blocks(
     sentences_dir: Path,
     only_anchors: Optional[Sequence[str]] = None,
     book: str = "bachtruong",
+    only_block_types: Optional[Sequence[str]] = None,
 ) -> List[Dict[str, Any]]:
     """
     Nạp danh sách Section Block kèm mảng câu Hán và Việt đã tách sẵn từ Bước 4.
@@ -63,9 +64,13 @@ def load_alignment_blocks(
         viet_by_block[item["block_id"]].append(item["text"])
 
     anchor_filter = set(only_anchors) if only_anchors else None
+    type_filter = set(only_block_types) if only_block_types else None
     blocks: List[Dict[str, Any]] = []
     for sec in sections:
         if anchor_filter and sec["main_anchor"] not in anchor_filter:
+            continue
+        btype = sec.get("block_type", "prose")
+        if type_filter and btype not in type_filter:
             continue
         bid = sec["block_id"]
         blocks.append({
@@ -73,7 +78,7 @@ def load_alignment_blocks(
             "anchor_id": sec["main_anchor"],
             "volume": sec["volume"],
             "pages": sec["pages"],
-            "block_type": sec.get("block_type", "prose"),
+            "block_type": btype,
             "line_matched": sec.get("line_matched"),
             "han_text": sec.get("han_text", ""),
             "phienam_text": sec.get("phienam_text", ""),
@@ -217,12 +222,19 @@ def run_aligner_pipeline(
     benchmark_blocks_path: Optional[Path] = None,
     benchmark_only: bool = False,
     book: str = "bachtruong",
+    only_block_types: Optional[Sequence[str]] = None,
 ) -> Dict[str, Any]:
     """
     Hàm điều phối chung để chạy bất kỳ aligner nào trên tập Benchmark hoặc toàn văn.
     """
     only_anchors = load_benchmark_anchors(benchmark_blocks_path) if benchmark_only and benchmark_blocks_path else None
-    blocks = load_alignment_blocks(sections_dir, sentences_dir, only_anchors=only_anchors, book=book)
+    blocks = load_alignment_blocks(
+        sections_dir,
+        sentences_dir,
+        only_anchors=only_anchors,
+        book=book,
+        only_block_types=only_block_types,
+    )
 
     t0 = time.time()
     all_pairs: List[Dict[str, Any]] = []
@@ -230,12 +242,19 @@ def run_aligner_pipeline(
         all_pairs.extend(align_block_fn(block))
     elapsed = time.time() - t0
 
+    extra: Dict[str, Any] = {
+        "scope": "benchmark" if benchmark_only else "full",
+        "num_blocks": len(blocks),
+    }
+    if only_block_types is not None:
+        extra["block_types"] = list(only_block_types)
+
     save_predictions(
         output_path,
         method_name=method_name,
         elapsed_seconds=elapsed,
         pairs=all_pairs,
-        extra={"scope": "benchmark" if benchmark_only else "full", "num_blocks": len(blocks)},
+        extra=extra,
     )
     print(f"[✓] {method_name}: {len(all_pairs)} cặp từ {len(blocks)} block trong {elapsed:.3f}s -> {output_path}")
     return {"method": method_name, "total_pairs": len(all_pairs), "elapsed": elapsed}

@@ -171,6 +171,13 @@ def main():
         action="store_true",
         help="Gộp cặp 1-0/0-1 vào cặp kề cạnh (khuyên bật khi xuất bản cuối; nên tắt khi chấm benchmark trung thực)",
     )
+    parser.add_argument(
+        "--block-type",
+        type=str,
+        choices=["all", "dialogue", "poem", "prose"],
+        default="all",
+        help="Lọc theo block_type trước khi chạy BertAlign (vd: dialogue cho Luồng B Bàng Cư Sĩ)",
+    )
     parser.add_argument("--bertalign_dir", default=None, help="Đường dẫn tới thư mục repo bertalign đã clone (tùy chọn)")
     parser.add_argument("--output", default=None)
     args = parser.parse_args()
@@ -183,7 +190,12 @@ def main():
     elif args.benchmark_only:
         out = "benchmark/preds/bertalign.json"
     elif args.book == "bangcusi":
-        out = f"{profile['aligned_dir']}/bertalign_full.json"
+        if args.block_type == "dialogue":
+            out = f"{profile['aligned_dir']}/stream_b_bertalign.json"
+        elif args.block_type == "poem":
+            out = f"{profile['aligned_dir']}/stream_a_bertalign.json"
+        else:
+            out = f"{profile['aligned_dir']}/bertalign_full.json"
     else:
         out = "data_processed/05_aligned/bertalign_full.json"
 
@@ -195,6 +207,7 @@ def main():
         merge_empty=args.merge_empty,
         bertalign_dir=args.bertalign_dir,
     )
+    only_block_types = None if args.block_type == "all" else [args.block_type]
     run_aligner_pipeline(
         method_name="BertAlign (LaBSE)",
         align_block_fn=align_fn,
@@ -204,20 +217,55 @@ def main():
         benchmark_blocks_path=Path(args.benchmark_blocks),
         benchmark_only=args.benchmark_only,
         book=args.book,
+        only_block_types=only_block_types,
     )
 
     if args.book == "bangcusi" and not args.merge_empty:
         payload = json.loads(Path(out).read_text(encoding="utf-8"))
-        unmatched = [
-            p for p in payload.get("pairs", [])
-            if len(p.get("han_indices", [])) == 0 or len(p.get("viet_indices", [])) == 0
-        ]
+        all_pairs = payload.get("pairs", [])
+        unmatched_0_1: List[Dict[str, Any]] = []
+        unmatched_1_0: List[Dict[str, Any]] = []
+        unmatched: List[Dict[str, Any]] = []
+        by_block: Dict[str, Dict[str, int]] = {}
+        for p in all_pairs:
+            h_len = len(p.get("han_indices", []))
+            v_len = len(p.get("viet_indices", []))
+            if h_len == 0 or v_len == 0:
+                unmatched.append(p)
+                bid = p.get("block_id", "unknown")
+                if bid not in by_block:
+                    by_block[bid] = {"0-1": 0, "1-0": 0, "total": 0}
+                if h_len == 0:
+                    unmatched_0_1.append(p)
+                    by_block[bid]["0-1"] += 1
+                else:
+                    unmatched_1_0.append(p)
+                    by_block[bid]["1-0"] += 1
+                by_block[bid]["total"] += 1
+
+        matched_pairs = len(all_pairs) - len(unmatched)
+        audit_payload = {
+            "source_output": str(out),
+            "block_type_filter": args.block_type,
+            "total_pairs": len(all_pairs),
+            "matched_pairs": matched_pairs,
+            "total_unmatched": len(unmatched),
+            "unmatched_0_1": len(unmatched_0_1),
+            "unmatched_1_0": len(unmatched_1_0),
+            "by_block": by_block,
+            "pairs": unmatched,
+        }
         audit_path = Path(out).parent / "unmatched_audit.json"
         audit_path.write_text(
-            json.dumps({"total_unmatched": len(unmatched), "pairs": unmatched}, ensure_ascii=False, indent=2),
+            json.dumps(audit_payload, ensure_ascii=False, indent=2),
             encoding="utf-8",
         )
-        print(f"[*] Audit 0-1/1-0 ({len(unmatched)} cặp) -> {audit_path}")
+        print(
+            f"[*] Audit unmatched: {matched_pairs}/{len(all_pairs)} matched | "
+            f"{len(unmatched)} unmatched (0-1={len(unmatched_0_1)}, 1-0={len(unmatched_1_0)}) -> {audit_path}"
+        )
+        for bid, counts in by_block.items():
+            print(f"    - {bid}: 0-1={counts['0-1']}, 1-0={counts['1-0']} (tổng={counts['total']})")
 
 
 if __name__ == "__main__":

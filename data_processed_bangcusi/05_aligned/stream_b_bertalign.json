@@ -1,0 +1,6159 @@
+{
+  "method": "BertAlign (LaBSE)",
+  "elapsed_seconds": 5.5606,
+  "total_pairs": 400,
+  "pairs": [
+    {
+      "block_id": "bcs_d00_tieutruyen",
+      "anchor_id": "d00_tieutruyen",
+      "volume": 1,
+      "pages": "Vi:6|Zh:1-7",
+      "han_indices": [
+        0
+      ],
+      "viet_indices": [
+        0
+      ],
+      "type": "1-1",
+      "han": "襄州居士龐蘊，字道玄，衡州衡陽縣人也。",
+      "viet": "Nhượng Châu cư sĩ Bàng Uẩn tên tự Đạo Huyền là người huyện Hành Dương, Hành Châu."
+    },
+    {
+      "block_id": "bcs_d00_tieutruyen",
+      "anchor_id": "d00_tieutruyen",
+      "volume": 1,
+      "pages": "Vi:6|Zh:1-7",
+      "han_indices": [
+        1
+      ],
+      "viet_indices": [
+        1
+      ],
+      "type": "1-1",
+      "han": "世本儒業，少悟塵勞，志求真諦。",
+      "viet": "Gia đình vốn theo Đạo Nho, ông sớm ngộ trần lao, chí cầu chân đế."
+    },
+    {
+      "block_id": "bcs_d00_tieutruyen",
+      "anchor_id": "d00_tieutruyen",
+      "volume": 1,
+      "pages": "Vi:6|Zh:1-7",
+      "han_indices": [
+        2
+      ],
+      "viet_indices": [
+        2,
+        3
+      ],
+      "type": "1-2",
+      "han": "居士所至之處，老宿多往復酧問，皆隨機應響，非格量軌轍之可拘也。",
+      "viet": "Dù cư sĩ ở đâu, hoặc đi và tới nơi nào cũng có người đặt câu hỏi, và cư sĩ đều trả lời thỏa đáng, như vang theo trống. Ông không phải là loại người có thể đánh giá hay xếp hạng vào loại người nào được."
+    },
+    {
+      "block_id": "bcs_d01_thachdau",
+      "anchor_id": "d01_thachdau",
+      "volume": 1,
+      "pages": "Vi:6|Zh:1",
+      "han_indices": [
+        0
+      ],
+      "viet_indices": [
+        0,
+        1
+      ],
+      "type": "1-2",
+      "han": "唐貞元初，謁石頭禪師，乃問：「不與萬法為侶者是甚麼人？」",
+      "viet": "1. -Khoảng đầu năm Đường Trinh Nguyên ông đến thăm Thạch Đầu hỏi -Người không làm bạn với vạn pháp là ai?"
+    },
+    {
+      "block_id": "bcs_d01_thachdau",
+      "anchor_id": "d01_thachdau",
+      "volume": 1,
+      "pages": "Vi:6|Zh:1",
+      "han_indices": [
+        1
+      ],
+      "viet_indices": [
+        2,
+        3
+      ],
+      "type": "1-2",
+      "han": "頭以手掩其口，豁然有省。",
+      "viet": "Thạch Đầu lấy tay bịt miệng ông. Ông hoát nhiên có tỉnh."
+    },
+    {
+      "block_id": "bcs_d01_thachdau",
+      "anchor_id": "d01_thachdau",
+      "volume": 1,
+      "pages": "Vi:6|Zh:1",
+      "han_indices": [
+        2
+      ],
+      "viet_indices": [
+        4
+      ],
+      "type": "1-1",
+      "han": "一日，石頭問曰：「子見老僧以來，日用事作麼生？」",
+      "viet": "2. -Một hôm Thạch Đầu hỏi ông: -Từ khi ông gặp lão tăng, việc hàng ngày thế nào?"
+    },
+    {
+      "block_id": "bcs_d01_thachdau",
+      "anchor_id": "d01_thachdau",
+      "volume": 1,
+      "pages": "Vi:6|Zh:1",
+      "han_indices": [
+        3
+      ],
+      "viet_indices": [
+        5
+      ],
+      "type": "1-1",
+      "han": "士曰：「若問日用事，即無開口處。」",
+      "viet": "-Nếu hỏi việc hàng ngày thì con không có chỗ mở miệng."
+    },
+    {
+      "block_id": "bcs_d01_thachdau",
+      "anchor_id": "d01_thachdau",
+      "volume": 1,
+      "pages": "Vi:6|Zh:1",
+      "han_indices": [
+        4
+      ],
+      "viet_indices": [
+        6
+      ],
+      "type": "1-1",
+      "han": "頭曰：「知子恁麼，方始問子。」",
+      "viet": "-Vì tôi biết ông như thế nên nay tôi mới hỏi."
+    },
+    {
+      "block_id": "bcs_d01_thachdau",
+      "anchor_id": "d01_thachdau",
+      "volume": 1,
+      "pages": "Vi:6|Zh:1",
+      "han_indices": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "viet_indices": [
+        7
+      ],
+      "type": "5-1",
+      "han": "士乃呈偈曰：「日用事無別，唯吾自偶諧。頭頭非取捨，處處沒張乖。朱紫誰為號？丘山絕點埃。神通并妙用，運水與搬柴。」",
+      "viet": "Ông bèn trình lên bài kệ: Việc hàng ngày không khác Riêng tôi tự thấy vui Mọi việc chẳng nắm bỏ Mọi chốn chẳng nghịch suôi Gò núi hết bụi đời Thần thông và diệu dụng Xách nước, bổ củi thôi."
+    },
+    {
+      "block_id": "bcs_d01_thachdau",
+      "anchor_id": "d01_thachdau",
+      "volume": 1,
+      "pages": "Vi:6|Zh:1",
+      "han_indices": [
+        10,
+        11
+      ],
+      "viet_indices": [
+        8
+      ],
+      "type": "2-1",
+      "han": "頭然之，曰：「子以緇耶？素耶？」",
+      "viet": "Thạch Đầu chấp nhận và hỏi: -Ông sẽ mặc áo đen hay áo trắng?"
+    },
+    {
+      "block_id": "bcs_d01_thachdau",
+      "anchor_id": "d01_thachdau",
+      "volume": 1,
+      "pages": "Vi:6|Zh:1",
+      "han_indices": [
+        12
+      ],
+      "viet_indices": [
+        9
+      ],
+      "type": "1-1",
+      "han": "士曰：「願從所慕。」",
+      "viet": "-Xin cho con theo sở nguyện."
+    },
+    {
+      "block_id": "bcs_d01_thachdau",
+      "anchor_id": "d01_thachdau",
+      "volume": 1,
+      "pages": "Vi:6|Zh:1",
+      "han_indices": [
+        13
+      ],
+      "viet_indices": [
+        10
+      ],
+      "type": "1-1",
+      "han": "遂不剃染。",
+      "viet": "Do đó ông không cạo đầu, không nhuộm áo."
+    },
+    {
+      "block_id": "bcs_d02_mato",
+      "anchor_id": "d02_mato",
+      "volume": 1,
+      "pages": "Vi:7|Zh:1",
+      "han_indices": [
+        0
+      ],
+      "viet_indices": [
+        0,
+        1
+      ],
+      "type": "1-2",
+      "han": "居士後之江西，參馬祖大師，問曰：「不與萬法為侶者是什麼人？」",
+      "viet": "1. -Sau ông tới Giang Tây tham Mã Tổ. Ông hỏi: -Người không cùng vạn pháp làm bạn là ai?"
+    },
+    {
+      "block_id": "bcs_d02_mato",
+      "anchor_id": "d02_mato",
+      "volume": 1,
+      "pages": "Vi:7|Zh:1",
+      "han_indices": [
+        1
+      ],
+      "viet_indices": [
+        2
+      ],
+      "type": "1-1",
+      "han": "祖曰：「待汝一口吸盡西江水，即向汝道。」",
+      "viet": "-Đợi tới khi ông hớp một ngụm cạn hết nước Tây Giang tôi sẽ bảo ông."
+    },
+    {
+      "block_id": "bcs_d02_mato",
+      "anchor_id": "d02_mato",
+      "volume": 1,
+      "pages": "Vi:7|Zh:1",
+      "han_indices": [
+        2
+      ],
+      "viet_indices": [
+        3,
+        4,
+        5
+      ],
+      "type": "1-3",
+      "han": "士於言下頓領玄旨，遂呈偈，有心空及第之句，乃留駐參承二載。",
+      "viet": "Ngay câu nói ấy ông lãnh ngộ huyền chỉ. Bèn trình bài kệ: Mười phương đều tụ lại Người người học vô vi Đây là trường chọn Phật Tâm Không trúng kỳ thi. Ông ở lại tham học với Mã Tổ hai năm."
+    },
+    {
+      "block_id": "bcs_d02_mato",
+      "anchor_id": "d02_mato",
+      "volume": 1,
+      "pages": "Vi:7|Zh:1",
+      "han_indices": [
+        3
+      ],
+      "viet_indices": [
+        6
+      ],
+      "type": "1-1",
+      "han": "有偈曰：「有男不婚，有女不嫁，大家團圞頭，共說無生話。」",
+      "viet": "Ông có viết bài kệ: Có trai chẳng cưới vợ Có gái chẳng gả chồng Cả nhà vui hội họp Cùng bàn lý vô sanh."
+    },
+    {
+      "block_id": "bcs_d02_mato",
+      "anchor_id": "d02_mato",
+      "volume": 1,
+      "pages": "Vi:7|Zh:1",
+      "han_indices": [
+        4
+      ],
+      "viet_indices": [
+        7,
+        8
+      ],
+      "type": "1-2",
+      "han": "士一日又問祖曰：「不昧本來人，請師高著眼。」",
+      "viet": "2. -Một hôm ông hỏi Mã Tổ: -Một người chẳng rõ bản lai, thỉnh hòa thượng ngưởng mặt. Mã Tổ cúi mặt xuống."
+    },
+    {
+      "block_id": "bcs_d02_mato",
+      "anchor_id": "d02_mato",
+      "volume": 1,
+      "pages": "Vi:7|Zh:1",
+      "han_indices": [
+        5
+      ],
+      "viet_indices": [
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "type": "1-5",
+      "han": "祖直下上一日又問祖曰：「如水無筋骨，能勝萬斛舟，此理如何？」",
+      "viet": "-Chỉ có hòa thượng là người chơi được đàn không dây. Cư sĩ bèn lạy. Mã Tổ trở về phòng phương trượng. Bàng Uẩn nói với theo: -Hòa thượng khéo quá hóa vụng! 3. -Một hôm ông hỏi Mã Tổ: -Nước không gân cốt sao mang nổi thuyền nặng vạn hộc?"
+    },
+    {
+      "block_id": "bcs_d02_mato",
+      "anchor_id": "d02_mato",
+      "volume": 1,
+      "pages": "Vi:7|Zh:1",
+      "han_indices": [
+        6
+      ],
+      "viet_indices": [
+        14
+      ],
+      "type": "1-1",
+      "han": "祖曰：「這裏無水亦無舟，說什麼筋骨？」",
+      "viet": "-Nơi đây chẳng có nước, cũng chẳng có thuyền, nói gân cốt cái gì?"
+    },
+    {
+      "block_id": "bcs_d02b_duocson",
+      "anchor_id": "d02b_duocson",
+      "volume": 1,
+      "pages": "Vi:7-8|Zh:1",
+      "han_indices": [
+        0
+      ],
+      "viet_indices": [
+        0,
+        1
+      ],
+      "type": "1-2",
+      "han": "居士到藥山禪師，山問曰：「一乘中還著得這箇事麼？」",
+      "viet": "1. -Ông tới tham Dược Sơn. Dược Sơn hỏi: -Chuyện ấy có thể chứa trong nhất thừa không?"
+    },
+    {
+      "block_id": "bcs_d02b_duocson",
+      "anchor_id": "d02b_duocson",
+      "volume": 1,
+      "pages": "Vi:7-8|Zh:1",
+      "han_indices": [
+        1
+      ],
+      "viet_indices": [
+        2
+      ],
+      "type": "1-1",
+      "han": "士曰：「某甲祇管日求升合，不知還著得麼？」",
+      "viet": "-Con hàng ngày lo kiếm bữa, không biết chuyện ấy có trong nhất thừa không?"
+    },
+    {
+      "block_id": "bcs_d02b_duocson",
+      "anchor_id": "d02b_duocson",
+      "volume": 1,
+      "pages": "Vi:7-8|Zh:1",
+      "han_indices": [
+        2
+      ],
+      "viet_indices": [
+        3
+      ],
+      "type": "1-1",
+      "han": "山曰：「道居士不見石頭得麼？」",
+      "viet": "-Ông chẳng gặp Thạch Đầu có đúng không?"
+    },
+    {
+      "block_id": "bcs_d02b_duocson",
+      "anchor_id": "d02b_duocson",
+      "volume": 1,
+      "pages": "Vi:7-8|Zh:1",
+      "han_indices": [
+        3
+      ],
+      "viet_indices": [
+        4
+      ],
+      "type": "1-1",
+      "han": "士曰：「拈一放一，未為好手。」",
+      "viet": "-Giơ tay lên, hạ tay xuống chưa phải là hảo thủ."
+    },
+    {
+      "block_id": "bcs_d02b_duocson",
+      "anchor_id": "d02b_duocson",
+      "volume": 1,
+      "pages": "Vi:7-8|Zh:1",
+      "han_indices": [
+        4
+      ],
+      "viet_indices": [
+        5
+      ],
+      "type": "1-1",
+      "han": "山曰：「老僧住持事繁。」",
+      "viet": "-Làm phương trượng lão tăng bận lắm!"
+    },
+    {
+      "block_id": "bcs_d02b_duocson",
+      "anchor_id": "d02b_duocson",
+      "volume": 1,
+      "pages": "Vi:7-8|Zh:1",
+      "han_indices": [
+        5
+      ],
+      "viet_indices": [
+        6
+      ],
+      "type": "1-1",
+      "han": "士珍重便出。",
+      "viet": "-Trân trọng!"
+    },
+    {
+      "block_id": "bcs_d02b_duocson",
+      "anchor_id": "d02b_duocson",
+      "volume": 1,
+      "pages": "Vi:7-8|Zh:1",
+      "han_indices": [
+        6
+      ],
+      "viet_indices": [
+        7
+      ],
+      "type": "1-1",
+      "han": "山曰：「拈一放一，的是好手。」",
+      "viet": "-Giơ tay lên, hạ tay xuống là hảo thủ."
+    },
+    {
+      "block_id": "bcs_d02b_duocson",
+      "anchor_id": "d02b_duocson",
+      "volume": 1,
+      "pages": "Vi:7-8|Zh:1",
+      "han_indices": [
+        7,
+        8
+      ],
+      "viet_indices": [
+        8
+      ],
+      "type": "2-1",
+      "han": "士曰：「好箇一乘問宗，今日失却也。」山曰：「是！",
+      "viet": "-Câu hỏi về nhất thừa đã mất rồi!"
+    },
+    {
+      "block_id": "bcs_d02b_duocson",
+      "anchor_id": "d02b_duocson",
+      "volume": 1,
+      "pages": "Vi:7-8|Zh:1",
+      "han_indices": [
+        9
+      ],
+      "viet_indices": [
+        9
+      ],
+      "type": "1-1",
+      "han": "是！」",
+      "viet": "-Phải, phải."
+    },
+    {
+      "block_id": "bcs_d02b_duocson",
+      "anchor_id": "d02b_duocson",
+      "volume": 1,
+      "pages": "Vi:7-8|Zh:1",
+      "han_indices": [
+        10
+      ],
+      "viet_indices": [
+        10,
+        11
+      ],
+      "type": "1-2",
+      "han": "居士因辭藥山，山命十禪客相送至門首，士乃指空中雪曰：「好雪片片，不落別處。」",
+      "viet": "2. -Khi ông từ biệt, Dược Sơn sai 10 thiền khách tiễn đến cửa, ông chỉ tuyết đang rơi nói: -Tuyết đẹp thay! Từng phiến, từng phiến không rơi chỗ khác."
+    },
+    {
+      "block_id": "bcs_d02b_duocson",
+      "anchor_id": "d02b_duocson",
+      "volume": 1,
+      "pages": "Vi:7-8|Zh:1",
+      "han_indices": [
+        11
+      ],
+      "viet_indices": [
+        12
+      ],
+      "type": "1-1",
+      "han": "有全禪客曰：「落在甚處？」",
+      "viet": "Có Toàn thiền khách hỏi: -Rơi xuống đâu vậy?"
+    },
+    {
+      "block_id": "bcs_d02b_duocson",
+      "anchor_id": "d02b_duocson",
+      "volume": 1,
+      "pages": "Vi:7-8|Zh:1",
+      "han_indices": [
+        12
+      ],
+      "viet_indices": [
+        13
+      ],
+      "type": "1-1",
+      "han": "士遂與一掌，全曰：「也不得草草。」",
+      "viet": "Ông cho một tát tai, Toàn thiền khách kêu lên: -Sao thô bạo vậy?"
+    },
+    {
+      "block_id": "bcs_d02b_duocson",
+      "anchor_id": "d02b_duocson",
+      "volume": 1,
+      "pages": "Vi:7-8|Zh:1",
+      "han_indices": [
+        13
+      ],
+      "viet_indices": [
+        14
+      ],
+      "type": "1-1",
+      "han": "士曰：「恁麼稱禪客，閻羅老子未放你在。」",
+      "viet": "-Vậy cũng xưng là thiền khách, ngay lão Diêm Vương cũng chẳng thể tha ông."
+    },
+    {
+      "block_id": "bcs_d02b_duocson",
+      "anchor_id": "d02b_duocson",
+      "volume": 1,
+      "pages": "Vi:7-8|Zh:1",
+      "han_indices": [
+        14
+      ],
+      "viet_indices": [
+        15
+      ],
+      "type": "1-1",
+      "han": "全曰：「居士作麼生？」",
+      "viet": "-Còn cư sĩ thì sao?"
+    },
+    {
+      "block_id": "bcs_d02b_duocson",
+      "anchor_id": "d02b_duocson",
+      "volume": 1,
+      "pages": "Vi:7-8|Zh:1",
+      "han_indices": [
+        15
+      ],
+      "viet_indices": [
+        16
+      ],
+      "type": "1-1",
+      "han": "士又掌曰：「眼見如盲，口說如瘂。」",
+      "viet": "Ông lại tát thêm một cái nữa: -Có mắt như mù, có miệng như câm."
+    },
+    {
+      "block_id": "bcs_d03_tephong",
+      "anchor_id": "d03_tephong",
+      "volume": 1,
+      "pages": "Vi:8-9|Zh:1-2",
+      "han_indices": [
+        0
+      ],
+      "viet_indices": [
+        0
+      ],
+      "type": "1-1",
+      "han": "居士到齊峰，纔入院，峰曰：「箇俗人頻頻入院，討箇什麼？」",
+      "viet": "1. -Ông tới thăm Tế Phong, vừa mới bước vào viện Tế Phong đã hỏi: -Kẻ tục nhân này không ngớt tới viện để được gì?"
+    },
+    {
+      "block_id": "bcs_d03_tephong",
+      "anchor_id": "d03_tephong",
+      "volume": 1,
+      "pages": "Vi:8-9|Zh:1-2",
+      "han_indices": [
+        1
+      ],
+      "viet_indices": [
+        1
+      ],
+      "type": "1-1",
+      "han": "士乃回顧兩邊，曰：「誰恁麼道？",
+      "viet": "Ông ngoảnh nhìn hai bên rồi hỏi: -Ai nói thế?"
+    },
+    {
+      "block_id": "bcs_d03_tephong",
+      "anchor_id": "d03_tephong",
+      "volume": 1,
+      "pages": "Vi:8-9|Zh:1-2",
+      "han_indices": [
+        2
+      ],
+      "viet_indices": [
+        2
+      ],
+      "type": "1-1",
+      "han": "誰恁麼道？」",
+      "viet": "Ai nói thế?"
+    },
+    {
+      "block_id": "bcs_d03_tephong",
+      "anchor_id": "d03_tephong",
+      "volume": 1,
+      "pages": "Vi:8-9|Zh:1-2",
+      "han_indices": [
+        3
+      ],
+      "viet_indices": [
+        3
+      ],
+      "type": "1-1",
+      "han": "峰便喝。",
+      "viet": "Tế Phong hét lớn."
+    },
+    {
+      "block_id": "bcs_d03_tephong",
+      "anchor_id": "d03_tephong",
+      "volume": 1,
+      "pages": "Vi:8-9|Zh:1-2",
+      "han_indices": [
+        4
+      ],
+      "viet_indices": [
+        4
+      ],
+      "type": "1-1",
+      "han": "士曰：「在這裏。」",
+      "viet": "Ông nói: -Là tôi đây!"
+    },
+    {
+      "block_id": "bcs_d03_tephong",
+      "anchor_id": "d03_tephong",
+      "volume": 1,
+      "pages": "Vi:8-9|Zh:1-2",
+      "han_indices": [
+        5
+      ],
+      "viet_indices": [
+        5
+      ],
+      "type": "1-1",
+      "han": "峰曰：「莫是當陽道麼？」",
+      "viet": "-Nói thẳng có phải không?"
+    },
+    {
+      "block_id": "bcs_d03_tephong",
+      "anchor_id": "d03_tephong",
+      "volume": 1,
+      "pages": "Vi:8-9|Zh:1-2",
+      "han_indices": [
+        6
+      ],
+      "viet_indices": [
+        6
+      ],
+      "type": "1-1",
+      "han": "士曰：「背後底聻？」",
+      "viet": "-Còn có gì đàng sau sao?"
+    },
+    {
+      "block_id": "bcs_d03_tephong",
+      "anchor_id": "d03_tephong",
+      "volume": 1,
+      "pages": "Vi:8-9|Zh:1-2",
+      "han_indices": [
+        7
+      ],
+      "viet_indices": [
+        7
+      ],
+      "type": "1-1",
+      "han": "峰回首，曰：「看！",
+      "viet": "Ngoảnh đầu lại Tế Phong kêu: -Nhìn kìa!"
+    },
+    {
+      "block_id": "bcs_d03_tephong",
+      "anchor_id": "d03_tephong",
+      "volume": 1,
+      "pages": "Vi:8-9|Zh:1-2",
+      "han_indices": [
+        8
+      ],
+      "viet_indices": [
+        8
+      ],
+      "type": "1-1",
+      "han": "看！」",
+      "viet": "Nhìn kìa!"
+    },
+    {
+      "block_id": "bcs_d03_tephong",
+      "anchor_id": "d03_tephong",
+      "volume": 1,
+      "pages": "Vi:8-9|Zh:1-2",
+      "han_indices": [
+        9,
+        10
+      ],
+      "viet_indices": [
+        9,
+        10
+      ],
+      "type": "2-2",
+      "han": "士曰：「草賊大敗！草賊大敗！」",
+      "viet": "-Giặc cỏ đại bại! Tế Phong không nói gì."
+    },
+    {
+      "block_id": "bcs_d03_tephong",
+      "anchor_id": "d03_tephong",
+      "volume": 1,
+      "pages": "Vi:8-9|Zh:1-2",
+      "han_indices": [
+        11
+      ],
+      "viet_indices": [
+        11
+      ],
+      "type": "1-1",
+      "han": "峰一日與居士並行次，士乃前行一步，曰：「我強如師一步。」",
+      "viet": "2. -Một hôm ông cùng Tế Phong dạo bước, ông bước lên trước một bước và nói: -Tôi hơn ông một bước."
+    },
+    {
+      "block_id": "bcs_d03_tephong",
+      "anchor_id": "d03_tephong",
+      "volume": 1,
+      "pages": "Vi:8-9|Zh:1-2",
+      "han_indices": [
+        12
+      ],
+      "viet_indices": [
+        12
+      ],
+      "type": "1-1",
+      "han": "峰曰：「無背向，老翁要爭先在。」",
+      "viet": "-Chẳng trước chẳng sau, ông già còn muốn trước."
+    },
+    {
+      "block_id": "bcs_d03_tephong",
+      "anchor_id": "d03_tephong",
+      "volume": 1,
+      "pages": "Vi:8-9|Zh:1-2",
+      "han_indices": [
+        13
+      ],
+      "viet_indices": [
+        13
+      ],
+      "type": "1-1",
+      "han": "士曰：「苦中苦，未是此一句。」",
+      "viet": "-Khổ trong khổ không nói thế."
+    },
+    {
+      "block_id": "bcs_d03_tephong",
+      "anchor_id": "d03_tephong",
+      "volume": 1,
+      "pages": "Vi:8-9|Zh:1-2",
+      "han_indices": [
+        14
+      ],
+      "viet_indices": [
+        14
+      ],
+      "type": "1-1",
+      "han": "峰曰：「怕翁不甘。」",
+      "viet": "-Sợ tôn ông không cam tâm."
+    },
+    {
+      "block_id": "bcs_d03_tephong",
+      "anchor_id": "d03_tephong",
+      "volume": 1,
+      "pages": "Vi:8-9|Zh:1-2",
+      "han_indices": [
+        15
+      ],
+      "viet_indices": [
+        15
+      ],
+      "type": "1-1",
+      "han": "士曰：「老翁若不堪，齊峰堪作箇什麼？」",
+      "viet": "-Nếu tôi không đồng ý thì ông làm gì?"
+    },
+    {
+      "block_id": "bcs_d03_tephong",
+      "anchor_id": "d03_tephong",
+      "volume": 1,
+      "pages": "Vi:8-9|Zh:1-2",
+      "han_indices": [
+        16
+      ],
+      "viet_indices": [
+        16
+      ],
+      "type": "1-1",
+      "han": "峰曰：「若有棒在手，打不解倦。」",
+      "viet": "-Nếu tôi có gậy trong tay thì nện ông một trận không thương sót."
+    },
+    {
+      "block_id": "bcs_d03_tephong",
+      "anchor_id": "d03_tephong",
+      "volume": 1,
+      "pages": "Vi:8-9|Zh:1-2",
+      "han_indices": [
+        17
+      ],
+      "viet_indices": [
+        17
+      ],
+      "type": "1-1",
+      "han": "士便行一摑，曰：「不多好。」",
+      "viet": "Ông liền thoi cho Tế Phong một đấm: -Không tốt lắm."
+    },
+    {
+      "block_id": "bcs_d03_tephong",
+      "anchor_id": "d03_tephong",
+      "volume": 1,
+      "pages": "Vi:8-9|Zh:1-2",
+      "han_indices": [
+        18
+      ],
+      "viet_indices": [
+        18,
+        19
+      ],
+      "type": "1-2",
+      "han": "峰始拈棒，被居士把住，曰：「這賊今日一場敗闕。」",
+      "viet": "Tế Phong kiếm gậy ông ngăn lại; -Hôm nay giặc cỏ đại bại rồi."
+    },
+    {
+      "block_id": "bcs_d03_tephong",
+      "anchor_id": "d03_tephong",
+      "volume": 1,
+      "pages": "Vi:8-9|Zh:1-2",
+      "han_indices": [
+        19,
+        20
+      ],
+      "viet_indices": [
+        20
+      ],
+      "type": "2-1",
+      "han": "峰笑曰：「是我拙？是公巧？」",
+      "viet": "Tế Phong cười lớn: -Là tôi vụng về hay ông khéo léo."
+    },
+    {
+      "block_id": "bcs_d03_tephong",
+      "anchor_id": "d03_tephong",
+      "volume": 1,
+      "pages": "Vi:8-9|Zh:1-2",
+      "han_indices": [
+        21
+      ],
+      "viet_indices": [
+        21
+      ],
+      "type": "1-1",
+      "han": "士乃撫掌，曰：「平交！",
+      "viet": "Ông vỗ tay: -Thế là hòa!"
+    },
+    {
+      "block_id": "bcs_d03_tephong",
+      "anchor_id": "d03_tephong",
+      "volume": 1,
+      "pages": "Vi:8-9|Zh:1-2",
+      "han_indices": [
+        22,
+        23
+      ],
+      "viet_indices": [
+        22
+      ],
+      "type": "2-1",
+      "han": "平交！」居士一日又問峰曰：「此去峰頂有幾里？」",
+      "viet": "3. -Một hôm ông hỏi Tế Phong: -Từ đây đến đỉnh núi xa bao nhiêu dậm?"
+    },
+    {
+      "block_id": "bcs_d03_tephong",
+      "anchor_id": "d03_tephong",
+      "volume": 1,
+      "pages": "Vi:8-9|Zh:1-2",
+      "han_indices": [
+        24
+      ],
+      "viet_indices": [
+        23
+      ],
+      "type": "1-1",
+      "han": "峰曰：「是什麼處去來？」",
+      "viet": "-Ông từ đâu tới?"
+    },
+    {
+      "block_id": "bcs_d03_tephong",
+      "anchor_id": "d03_tephong",
+      "volume": 1,
+      "pages": "Vi:8-9|Zh:1-2",
+      "han_indices": [
+        25
+      ],
+      "viet_indices": [
+        24
+      ],
+      "type": "1-1",
+      "han": "士曰：「可畏峻硬，不得問著。」",
+      "viet": "-Dốc không thể nói."
+    },
+    {
+      "block_id": "bcs_d03_tephong",
+      "anchor_id": "d03_tephong",
+      "volume": 1,
+      "pages": "Vi:8-9|Zh:1-2",
+      "han_indices": [
+        26
+      ],
+      "viet_indices": [
+        25
+      ],
+      "type": "1-1",
+      "han": "峰曰：「是多少？」",
+      "viet": "-Dốc nhiều ít?"
+    },
+    {
+      "block_id": "bcs_d03_tephong",
+      "anchor_id": "d03_tephong",
+      "volume": 1,
+      "pages": "Vi:8-9|Zh:1-2",
+      "han_indices": [
+        27
+      ],
+      "viet_indices": [
+        26
+      ],
+      "type": "1-1",
+      "han": "士曰：「一、二、三。」",
+      "viet": "-Một, hai, ba."
+    },
+    {
+      "block_id": "bcs_d03_tephong",
+      "anchor_id": "d03_tephong",
+      "volume": 1,
+      "pages": "Vi:8-9|Zh:1-2",
+      "han_indices": [
+        28
+      ],
+      "viet_indices": [
+        27
+      ],
+      "type": "1-1",
+      "han": "峰曰：「四、五、六。」",
+      "viet": "-Bốn, năm, sáu."
+    },
+    {
+      "block_id": "bcs_d03_tephong",
+      "anchor_id": "d03_tephong",
+      "volume": 1,
+      "pages": "Vi:8-9|Zh:1-2",
+      "han_indices": [
+        29
+      ],
+      "viet_indices": [
+        28
+      ],
+      "type": "1-1",
+      "han": "士曰：「何不道七？」",
+      "viet": "-Sao không nói bẩy?"
+    },
+    {
+      "block_id": "bcs_d03_tephong",
+      "anchor_id": "d03_tephong",
+      "volume": 1,
+      "pages": "Vi:8-9|Zh:1-2",
+      "han_indices": [
+        30,
+        31,
+        32
+      ],
+      "viet_indices": [
+        29,
+        30,
+        31
+      ],
+      "type": "3-3",
+      "han": "峰曰：「纔道七，便有八。」士曰：「住得也。」峰曰：「一任添取。」",
+      "viet": "-Nếu tôi nói bẩy sẽ có tám. Cư sĩ nói: -Ông có thể ngưng ở đó. -Ông cứ tiếp tục."
+    },
+    {
+      "block_id": "bcs_d03_tephong",
+      "anchor_id": "d03_tephong",
+      "volume": 1,
+      "pages": "Vi:8-9|Zh:1-2",
+      "han_indices": [
+        33
+      ],
+      "viet_indices": [
+        32,
+        33
+      ],
+      "type": "1-2",
+      "han": "士喝便出，峰隨後亦喝。",
+      "viet": "Cư sĩ hét lớn đi ra. Tế Phong cũng hét lớn."
+    },
+    {
+      "block_id": "bcs_d03_tephong",
+      "anchor_id": "d03_tephong",
+      "volume": 1,
+      "pages": "Vi:8-9|Zh:1-2",
+      "han_indices": [
+        34
+      ],
+      "viet_indices": [
+        34
+      ],
+      "type": "1-1",
+      "han": "居士一日又問：「不得堂堂道。」",
+      "viet": "4. -Một hôm ông bảo Tế Phong: -Không nên nói trực tiếp."
+    },
+    {
+      "block_id": "bcs_d03_tephong",
+      "anchor_id": "d03_tephong",
+      "volume": 1,
+      "pages": "Vi:8-9|Zh:1-2",
+      "han_indices": [
+        35
+      ],
+      "viet_indices": [
+        35
+      ],
+      "type": "1-1",
+      "han": "峰曰：「還我恁麼時，龐公主人翁來。」",
+      "viet": "-Xin Bàng công chỉ cho tôi."
+    },
+    {
+      "block_id": "bcs_d03_tephong",
+      "anchor_id": "d03_tephong",
+      "volume": 1,
+      "pages": "Vi:8-9|Zh:1-2",
+      "han_indices": [
+        36
+      ],
+      "viet_indices": [
+        36
+      ],
+      "type": "1-1",
+      "han": "士曰：「少神作麼？」",
+      "viet": "-Sao ông thất thần vậy?"
+    },
+    {
+      "block_id": "bcs_d03_tephong",
+      "anchor_id": "d03_tephong",
+      "volume": 1,
+      "pages": "Vi:8-9|Zh:1-2",
+      "han_indices": [
+        37
+      ],
+      "viet_indices": [
+        37
+      ],
+      "type": "1-1",
+      "han": "峰曰：「好箇問訊，問不著人。」",
+      "viet": "-Tôi có câu hỏi nhưng ông trả lời không được."
+    },
+    {
+      "block_id": "bcs_d03_tephong",
+      "anchor_id": "d03_tephong",
+      "volume": 1,
+      "pages": "Vi:8-9|Zh:1-2",
+      "han_indices": [
+        38,
+        39
+      ],
+      "viet_indices": [
+        38
+      ],
+      "type": "2-1",
+      "han": "士曰：「好來！好來！」",
+      "viet": "-Đúng vậy, đúng như tôi nghĩ."
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        0
+      ],
+      "viet_indices": [
+        0,
+        1,
+        2
+      ],
+      "type": "1-3",
+      "han": "丹霞天然禪師一日來訪居士，纔到門首，見女子靈照携一菜籃，霞問曰：「居士在否？」",
+      "viet": "1. -Một hôm Đơn Hà Thiên Nhiên đến thăm ông. Vừa tới cửa thì thấy con gái ông là Linh Chiếu đang mang một giỏ rau. Đơn Hà hỏi: -Cư sĩ có nhà không?"
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        1
+      ],
+      "viet_indices": [
+        3
+      ],
+      "type": "1-1",
+      "han": "照放下菜籃，手而立。",
+      "viet": "Linh Chiếu đặt rỏ rau xuống, lễ phép khoanh tay đứng im."
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        2
+      ],
+      "viet_indices": [
+        4
+      ],
+      "type": "1-1",
+      "han": "霞又問：「居士在否？」",
+      "viet": "Đơn Hà hỏi lại: -Cư sĩ có nhà không?"
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        3
+      ],
+      "viet_indices": [
+        5
+      ],
+      "type": "1-1",
+      "han": "照提籃便行，霞遂去。",
+      "viet": "Linh Chiếu nhấc giỏ rau lên, bước đi."
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        4
+      ],
+      "viet_indices": [
+        6,
+        7
+      ],
+      "type": "1-2",
+      "han": "須臾居士歸，照乃舉前話，士曰：「丹霞在麼？」",
+      "viet": "Khi cư sĩ về, Linh Chiếu thuật lại cho ông nghe. Cư sĩ hỏi: -Đơn Hà có đây không?"
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        5
+      ],
+      "viet_indices": [
+        8
+      ],
+      "type": "1-1",
+      "han": "照曰：「去也。」",
+      "viet": "-Ổng đi rồi!"
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        6
+      ],
+      "viet_indices": [
+        9
+      ],
+      "type": "1-1",
+      "han": "士曰：「赤土塗牛嬭。」",
+      "viet": "-Sữa vẽ trên đất đỏ (chỉ một việc vô dụng)."
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        7
+      ],
+      "viet_indices": [
+        10,
+        11
+      ],
+      "type": "1-2",
+      "han": "霞隨後入見居士，士見來不起亦不言，霞乃竪起拂子，士竪起槌子，霞曰：「只恁麼？",
+      "viet": "2. -Sau, khi Đơn Hà đến thăm ông, mặc dầu ông thấy Đơn Hà đến, ông không đứng dậy nghênh đón hay nói một câu gì. Đơn Hà giơ phất tử lên, ông cũng giơ trùy lên."
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        8
+      ],
+      "viet_indices": [
+        12
+      ],
+      "type": "1-1",
+      "han": "更別有？」",
+      "viet": "Đơn Hà hỏi: -Chỉ là cái này hay còn gì nữa không?"
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        9
+      ],
+      "viet_indices": [
+        13
+      ],
+      "type": "1-1",
+      "han": "士曰：「這回見師不似於前。」",
+      "viet": "-Lần này gập ông không giống các lần trước."
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        10
+      ],
+      "viet_indices": [
+        14
+      ],
+      "type": "1-1",
+      "han": "霞曰：「不妨減人聲價。」",
+      "viet": "-Chẳng tổn hại thanh danh."
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        11
+      ],
+      "viet_indices": [
+        15
+      ],
+      "type": "1-1",
+      "han": "士曰：「比來拆你一下。」",
+      "viet": "-Ông vừa bị một vố."
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        12,
+        13
+      ],
+      "viet_indices": [
+        16,
+        17
+      ],
+      "type": "2-2",
+      "han": "霞曰：「恁麼則瘂却天然口也。」士曰：「你瘂繇本分，累我亦瘂。」",
+      "viet": "-Nếu là vậy tôi đã bị á khẩu. -Ông bị á khẩu là do bản phận sự của ông, và bây giờ ông làm tôi bị lây."
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        14
+      ],
+      "viet_indices": [
+        18
+      ],
+      "type": "1-1",
+      "han": "霞便擲下拂子而去。",
+      "viet": "Đơn Hà ném phất tử xuống và bỏ đi."
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        15
+      ],
+      "viet_indices": [
+        19
+      ],
+      "type": "1-1",
+      "han": "士召曰：「然闍黎！",
+      "viet": "Ông gọi: -Nhiên xà lê!"
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        16
+      ],
+      "viet_indices": [
+        20
+      ],
+      "type": "1-1",
+      "han": "然闍黎！」",
+      "viet": "Nhiên xà lê!"
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        17
+      ],
+      "viet_indices": [
+        21
+      ],
+      "type": "1-1",
+      "han": "霞不顧。",
+      "viet": "Đơn Hà đi không ngoảnh cổ lại."
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        18
+      ],
+      "viet_indices": [
+        22
+      ],
+      "type": "1-1",
+      "han": "士曰：「不惟患瘂，更兼患聾。」",
+      "viet": "-Ông ta không những câm mà còn điếc nữa!"
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        19
+      ],
+      "viet_indices": [
+        23,
+        24
+      ],
+      "type": "1-2",
+      "han": "丹霞一日又訪居士，至門首相見，霞乃問：「居士在否？」",
+      "viet": "3. -Một hôm, Đơn Hà lại đến thăm ông, khi đi tới cửa thì họ gập nhau. Đơn Hà hỏi: -Cư sĩ có nhà không?"
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        20
+      ],
+      "viet_indices": [
+        25
+      ],
+      "type": "1-1",
+      "han": "士曰：「饑不擇食。」",
+      "viet": "-Người đói không chọn thức ăn."
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        21
+      ],
+      "viet_indices": [
+        26
+      ],
+      "type": "1-1",
+      "han": "霞曰：「龐老在否？」",
+      "viet": "-Lão Bàng có nhà không?"
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        22
+      ],
+      "viet_indices": [
+        27
+      ],
+      "type": "1-1",
+      "han": "士曰：「蒼天！",
+      "viet": "-Trời xanh!"
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        23
+      ],
+      "viet_indices": [
+        28
+      ],
+      "type": "1-1",
+      "han": "蒼天！」",
+      "viet": "Trời xanh!"
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        24
+      ],
+      "viet_indices": [
+        29
+      ],
+      "type": "1-1",
+      "han": "便入宅去。",
+      "viet": "Bàng cư sĩ nói rồi đi vào nhà."
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        25
+      ],
+      "viet_indices": [
+        30
+      ],
+      "type": "1-1",
+      "han": "霞曰：「蒼天！",
+      "viet": "Đơn Hà cũng than: -Trời xanh!"
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        26
+      ],
+      "viet_indices": [
+        31
+      ],
+      "type": "1-1",
+      "han": "蒼天！」",
+      "viet": "Trời xanh!"
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        27
+      ],
+      "viet_indices": [
+        32
+      ],
+      "type": "1-1",
+      "han": "便回。",
+      "viet": "Than rồi trở về nhà."
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        28
+      ],
+      "viet_indices": [
+        33
+      ],
+      "type": "1-1",
+      "han": "霞一日問居士：「昨日相見何似今日？」",
+      "viet": "4. -Một hôm Đơn Hà hỏi ông: -Gập mặt hôm nay so với hôm qua thế nào?"
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        29,
+        30
+      ],
+      "viet_indices": [
+        34,
+        35
+      ],
+      "type": "2-2",
+      "han": "士曰：「如法舉昨日事來作箇宗眼。」霞曰：「祇如宗眼還著得龐公麼？」",
+      "viet": "-Trỏ cho tôi việc hôm qua thế nào dưới con mắt Thiền. -Thiền nhãn có thể chứa ông."
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        31
+      ],
+      "viet_indices": [
+        36
+      ],
+      "type": "1-1",
+      "han": "士曰：「我在你眼裏。」",
+      "viet": "-Tôi trong mắt ông."
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        32
+      ],
+      "viet_indices": [
+        37
+      ],
+      "type": "1-1",
+      "han": "霞曰：「某甲眼窄，何處安身？」",
+      "viet": "-Mắt tôi rất hẹp, ông kiếm đâu ra chỗ để chứa thân ông?"
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        33
+      ],
+      "viet_indices": [
+        38
+      ],
+      "type": "1-1",
+      "han": "士曰：「是眼何窄？",
+      "viet": "-Tại sao mắt lại hẹp?"
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        34,
+        35
+      ],
+      "viet_indices": [
+        39
+      ],
+      "type": "2-1",
+      "han": "是身何安？」霞休去。",
+      "viet": "Tại sao lại phải để thân trong đó?"
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        36
+      ],
+      "viet_indices": [
+        40
+      ],
+      "type": "1-1",
+      "han": "士曰：「更道取一句，便得此語圓。」",
+      "viet": "-Nếu ông nói thêm một lời nữa thì đối thoại đã tròn rồi."
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        37
+      ],
+      "viet_indices": [
+        41
+      ],
+      "type": "1-1",
+      "han": "霞亦不對。",
+      "viet": "Đơn Hà không trả lời."
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        38
+      ],
+      "viet_indices": [
+        42
+      ],
+      "type": "1-1",
+      "han": "士曰：「就中這一句無人道得。」",
+      "viet": "-Và lời nói đó thì không ai có thể nói được."
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        39
+      ],
+      "viet_indices": [
+        43
+      ],
+      "type": "1-1",
+      "han": "居士一日向丹霞前叉手立，少時却出去。",
+      "viet": "5. -Một hôm ông tới đứng trước mặt Đơn Hà, hai tay khoanh lại trước ngực."
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        40
+      ],
+      "viet_indices": [
+        44
+      ],
+      "type": "1-1",
+      "han": "霞不顧，士却來坐。",
+      "viet": "Đơn Hà không thèm để ý đến ông, ông đứng một lúc rồi đi ra."
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        41
+      ],
+      "viet_indices": [
+        45
+      ],
+      "type": "1-1",
+      "han": "霞却向士前叉手立，少時便入方丈。",
+      "viet": "Khi ông trở lại Đơn Hà tới đứng trước mặt ông, hai tay khoanh trước ngực, sau một lúc trở về phòng phương trượng."
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        42
+      ],
+      "viet_indices": [
+        46
+      ],
+      "type": "1-1",
+      "han": "士曰：「汝入我出，未有事在。」",
+      "viet": "Đơn Hà nói: -Tôi tới ông đi, chúng ta không đi đâu cả."
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        43
+      ],
+      "viet_indices": [
+        47
+      ],
+      "type": "1-1",
+      "han": "霞曰：「這老翁出出入入，有甚了期？」",
+      "viet": "-Cái ông già này tới lui không ngừng bao giờ mới xong?"
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        44
+      ],
+      "viet_indices": [
+        48
+      ],
+      "type": "1-1",
+      "han": "士曰：「却無些子慈悲心。」",
+      "viet": "-Ông chả có chút từ bi nào."
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        45
+      ],
+      "viet_indices": [
+        49
+      ],
+      "type": "1-1",
+      "han": "霞曰：「引得這漢到這田地。」",
+      "viet": "-Tôi đã dẫn gã tới mộng."
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        46
+      ],
+      "viet_indices": [
+        50
+      ],
+      "type": "1-1",
+      "han": "士曰：「把什麼引？」",
+      "viet": "-Lấy gì dẫn?"
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        47,
+        48
+      ],
+      "viet_indices": [
+        51,
+        52
+      ],
+      "type": "2-2",
+      "han": "霞乃拈起士幞頭曰：「却似一箇老師僧。」士却將幞頭安霞頭上曰：「一似少年俗人。」",
+      "viet": "Lúc đó Đơn Hà nhấc mũ trên đầu cư sĩ nói: -Ông giống một vị sư già. Ông giằng lấy mũ đội lên đầu Đơn Hà: -Ông giống một người tục."
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        49
+      ],
+      "viet_indices": [
+        53,
+        54
+      ],
+      "type": "1-2",
+      "han": "霞應喏三聲。",
+      "viet": "-Phải đó! Phải đó!"
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        50
+      ],
+      "viet_indices": [
+        55
+      ],
+      "type": "1-1",
+      "han": "士曰：「猶有昔時氣息在。」",
+      "viet": "-Còn tính khí xưa."
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        51
+      ],
+      "viet_indices": [
+        56,
+        57
+      ],
+      "type": "1-2",
+      "han": "霞乃拋下幞頭曰：「大似一箇烏紗巾。」",
+      "viet": "Đơn Hà ném mũ xuống đất: -Giống như mũ quan. -Phải đó!"
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        52
+      ],
+      "viet_indices": [
+        58
+      ],
+      "type": "1-1",
+      "han": "士乃應喏三聲。",
+      "viet": "Phải đó!"
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        53
+      ],
+      "viet_indices": [
+        59
+      ],
+      "type": "1-1",
+      "han": "霞曰：「昔時氣息爭忘得？」",
+      "viet": "-Làm sao tôi quên được tính khí xưa?"
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        54
+      ],
+      "viet_indices": [
+        60
+      ],
+      "type": "1-1",
+      "han": "士彈指三下曰：「動天動地。」",
+      "viet": "Ông phẩy tay ba lần: -Động trời, động đất."
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        55,
+        56
+      ],
+      "viet_indices": [
+        61
+      ],
+      "type": "2-1",
+      "han": "丹霞一日見居士來，便作走勢。士曰：「猶是拋身勢，怎生是嚬呻勢？」",
+      "viet": "6. -Một hôm Đơn Hà thấy ông đang tới bèn làm vẻ đang chạy, ông nói: -Đó là thế ném, còn thế gầm thì sao?"
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        57
+      ],
+      "viet_indices": [
+        62
+      ],
+      "type": "1-1",
+      "han": "霞便坐。",
+      "viet": "Đơn Hà ngồi xuống."
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        58
+      ],
+      "viet_indices": [
+        63
+      ],
+      "type": "1-1",
+      "han": "士乃回前，以拄杖劃地作七字，霞於下面書箇一字。",
+      "viet": "Ông đứng trước mặt Đơn Hà dùng gậy viết số 7, Đơn Hà viết số 1 ở dưới."
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        59
+      ],
+      "viet_indices": [
+        64
+      ],
+      "type": "1-1",
+      "han": "士曰：「因七見一，見一忘七。」",
+      "viet": "-Vì có số 7 mới thấy số 1. Nhìn thấy số 1 thì quên số 7. Đơn Hà đứng dậy."
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        60
+      ],
+      "viet_indices": [
+        65,
+        66
+      ],
+      "type": "1-2",
+      "han": "霞曰：「這裏著語。」",
+      "viet": "Ông bảo: -Hãy ngồi lâu thêm chút nữa, hãy còn câu nữa. -Tôi có thể trước ngữ không?"
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        61
+      ],
+      "viet_indices": [
+        67
+      ],
+      "type": "1-1",
+      "han": "士乃哭三聲而去。",
+      "viet": "Ông khóc 3 tiếng rồi đi!"
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        62
+      ],
+      "viet_indices": [
+        68
+      ],
+      "type": "1-1",
+      "han": "居士一日與丹霞行次，見一泓水。",
+      "viet": "7. -Một hôm ông cùng Đơn Hà đi dạo, trông thấy một ao nước sâu, trong;"
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        63,
+        64
+      ],
+      "viet_indices": [
+        69,
+        70
+      ],
+      "type": "2-2",
+      "han": "士以手指曰：「便與麼也還辦不出。」霞曰：「灼然是辦不出。」",
+      "viet": "ông chỉ ao cho Đơn Hà và nói: -Như thế đó không thể phân biệt được. -Dĩ nhiên là không."
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        65
+      ],
+      "viet_indices": [
+        71
+      ],
+      "type": "1-1",
+      "han": "士乃戽水潑霞二掬。",
+      "viet": "Ông vốc nước vẩy vào Đơn Hà."
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        66
+      ],
+      "viet_indices": [
+        72,
+        73
+      ],
+      "type": "1-2",
+      "han": "霞曰：「莫與麼，莫與麼。」",
+      "viet": "-Đừng làm vậy! Đừng làm vậy!"
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        67
+      ],
+      "viet_indices": [
+        74
+      ],
+      "type": "1-1",
+      "han": "士曰：「須與麼，須與麼。」",
+      "viet": "-Tôi phải làm."
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        68
+      ],
+      "viet_indices": [
+        75,
+        76
+      ],
+      "type": "1-2",
+      "han": "霞却戽水潑士三掬曰：「正與麼時堪作什麼？」",
+      "viet": "Đơn Hà cũng vốc nước vẩy vào ông. -Ông phải làm gì bây giờ?"
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        69
+      ],
+      "viet_indices": [
+        77
+      ],
+      "type": "1-1",
+      "han": "士曰：「無外物。」",
+      "viet": "-Không làm gì khác."
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        70
+      ],
+      "viet_indices": [
+        78
+      ],
+      "type": "1-1",
+      "han": "霞曰：「得便宜者少。」",
+      "viet": "-Hiếm người được tiện nghi."
+    },
+    {
+      "block_id": "bcs_d04_donha",
+      "anchor_id": "d04_donha",
+      "volume": 1,
+      "pages": "Vi:9-12|Zh:2-3",
+      "han_indices": [
+        71
+      ],
+      "viet_indices": [
+        79
+      ],
+      "type": "1-1",
+      "han": "士曰：「誰是落便宜者？」",
+      "viet": "-Ai thiếu tiện nghi?"
+    },
+    {
+      "block_id": "bcs_d05_bachlinh",
+      "anchor_id": "d05_bachlinh",
+      "volume": 1,
+      "pages": "Vi:12-13|Zh:3",
+      "han_indices": [
+        0
+      ],
+      "viet_indices": [
+        0,
+        1
+      ],
+      "type": "1-2",
+      "han": "百靈和尚一日與居士路次相逢，靈問曰：「昔日居士南嶽得力句，還曾舉向人也無？」",
+      "viet": "1. -Một hôm ông và Bách Linh gập nhau trên đường. Bách Linh hỏi ông: -Nam Nhạc đắc lực cú, ông có chỉ cho ai không?"
+    },
+    {
+      "block_id": "bcs_d05_bachlinh",
+      "anchor_id": "d05_bachlinh",
+      "volume": 1,
+      "pages": "Vi:12-13|Zh:3",
+      "han_indices": [
+        1
+      ],
+      "viet_indices": [
+        2
+      ],
+      "type": "1-1",
+      "han": "士曰：「曾舉來。」",
+      "viet": "-Tôi có chỉ."
+    },
+    {
+      "block_id": "bcs_d05_bachlinh",
+      "anchor_id": "d05_bachlinh",
+      "volume": 1,
+      "pages": "Vi:12-13|Zh:3",
+      "han_indices": [
+        2
+      ],
+      "viet_indices": [
+        3,
+        4
+      ],
+      "type": "1-2",
+      "han": "靈曰：「舉向什麼人？」",
+      "viet": "-Cho ai? Ông tự chỉ vào mình."
+    },
+    {
+      "block_id": "bcs_d05_bachlinh",
+      "anchor_id": "d05_bachlinh",
+      "volume": 1,
+      "pages": "Vi:12-13|Zh:3",
+      "han_indices": [
+        3
+      ],
+      "viet_indices": [
+        5
+      ],
+      "type": "1-1",
+      "han": "士以手自指曰：「龐公。」",
+      "viet": "-Bàng công."
+    },
+    {
+      "block_id": "bcs_d05_bachlinh",
+      "anchor_id": "d05_bachlinh",
+      "volume": 1,
+      "pages": "Vi:12-13|Zh:3",
+      "han_indices": [
+        4
+      ],
+      "viet_indices": [
+        6
+      ],
+      "type": "1-1",
+      "han": "靈曰：「直是妙德空生也讚嘆不及。」",
+      "viet": "-Ông thật hơn cả Văn Thù và Tu Bồ Đề."
+    },
+    {
+      "block_id": "bcs_d05_bachlinh",
+      "anchor_id": "d05_bachlinh",
+      "volume": 1,
+      "pages": "Vi:12-13|Zh:3",
+      "han_indices": [
+        5
+      ],
+      "viet_indices": [
+        7
+      ],
+      "type": "1-1",
+      "han": "士却問：「阿師得力句是誰得知？」",
+      "viet": "-Ai được đắc lực cú của ông?"
+    },
+    {
+      "block_id": "bcs_d05_bachlinh",
+      "anchor_id": "d05_bachlinh",
+      "volume": 1,
+      "pages": "Vi:12-13|Zh:3",
+      "han_indices": [
+        6
+      ],
+      "viet_indices": [
+        8,
+        9
+      ],
+      "type": "1-2",
+      "han": "師戴笠子便行，士曰：「善為道路。」",
+      "viet": "Bách Linh đội nón lên đầu, bước đi. -Đi mạnh giỏi."
+    },
+    {
+      "block_id": "bcs_d05_bachlinh",
+      "anchor_id": "d05_bachlinh",
+      "volume": 1,
+      "pages": "Vi:12-13|Zh:3",
+      "han_indices": [
+        7
+      ],
+      "viet_indices": [
+        10
+      ],
+      "type": "1-1",
+      "han": "靈更不回首。",
+      "viet": "Bách Linh chẳng quay đầu, đi thẳng."
+    },
+    {
+      "block_id": "bcs_d05_bachlinh",
+      "anchor_id": "d05_bachlinh",
+      "volume": 1,
+      "pages": "Vi:12-13|Zh:3",
+      "han_indices": [
+        8,
+        9
+      ],
+      "viet_indices": [
+        11,
+        12,
+        13
+      ],
+      "type": "2-3",
+      "han": "靈一日問居士：「道得道不得俱未免，汝且道未免箇什麼？」士以目瞬之，靈曰：「奇特，更無此也。」",
+      "viet": "2. - Một hôm Bách Linh bảo ông: -Dù ông nói hay không nói thì cũng không thoát, hãy nói cho tôi biết ông không thoát cái gì? Ông nhăn mũi. -Tuyệt diệu!"
+    },
+    {
+      "block_id": "bcs_d05_bachlinh",
+      "anchor_id": "d05_bachlinh",
+      "volume": 1,
+      "pages": "Vi:12-13|Zh:3",
+      "han_indices": [
+        10
+      ],
+      "viet_indices": [
+        14
+      ],
+      "type": "1-1",
+      "han": "士曰：「師錯許人。」",
+      "viet": "-Ông khen lầm rồi!"
+    },
+    {
+      "block_id": "bcs_d05_bachlinh",
+      "anchor_id": "d05_bachlinh",
+      "volume": 1,
+      "pages": "Vi:12-13|Zh:3",
+      "han_indices": [
+        11
+      ],
+      "viet_indices": [],
+      "type": "1-0",
+      "han": "靈曰：「誰不恁麼？",
+      "viet": ""
+    },
+    {
+      "block_id": "bcs_d05_bachlinh",
+      "anchor_id": "d05_bachlinh",
+      "volume": 1,
+      "pages": "Vi:12-13|Zh:3",
+      "han_indices": [
+        12
+      ],
+      "viet_indices": [
+        15,
+        16
+      ],
+      "type": "1-2",
+      "han": "誰不恁麼？」",
+      "viet": "-Ai không? Ai không?"
+    },
+    {
+      "block_id": "bcs_d05_bachlinh",
+      "anchor_id": "d05_bachlinh",
+      "volume": 1,
+      "pages": "Vi:12-13|Zh:3",
+      "han_indices": [
+        13
+      ],
+      "viet_indices": [
+        17
+      ],
+      "type": "1-1",
+      "han": "士珍重而去。",
+      "viet": "-Bảo trọng."
+    },
+    {
+      "block_id": "bcs_d05_bachlinh",
+      "anchor_id": "d05_bachlinh",
+      "volume": 1,
+      "pages": "Vi:12-13|Zh:3",
+      "han_indices": [
+        14
+      ],
+      "viet_indices": [
+        18,
+        19
+      ],
+      "type": "1-2",
+      "han": "靈一日在方丈內坐，士入來，靈把住曰：「今人道，古人道，居士作麼生道？」",
+      "viet": "Ông nói rồi đi ra. 3. -Một hôm Bách Linh đang ngồi, ông vừa bước vào Bách Linh nắm lấy ông: -Người nay nói, người xưa nói, còn ông nói gì?"
+    },
+    {
+      "block_id": "bcs_d05_bachlinh",
+      "anchor_id": "d05_bachlinh",
+      "volume": 1,
+      "pages": "Vi:12-13|Zh:3",
+      "han_indices": [
+        15
+      ],
+      "viet_indices": [
+        20
+      ],
+      "type": "1-1",
+      "han": "士打靈一掌，靈曰：「不得不道。」",
+      "viet": "Ông cho Bách Linh một cái tát, Bách Linh kêu: -Ông không thể nói!"
+    },
+    {
+      "block_id": "bcs_d05_bachlinh",
+      "anchor_id": "d05_bachlinh",
+      "volume": 1,
+      "pages": "Vi:12-13|Zh:3",
+      "han_indices": [
+        16
+      ],
+      "viet_indices": [
+        21
+      ],
+      "type": "1-1",
+      "han": "士曰：「道即有過。」",
+      "viet": "-Nếu nói sẽ sai!"
+    },
+    {
+      "block_id": "bcs_d05_bachlinh",
+      "anchor_id": "d05_bachlinh",
+      "volume": 1,
+      "pages": "Vi:12-13|Zh:3",
+      "han_indices": [
+        17,
+        18
+      ],
+      "viet_indices": [
+        22,
+        23
+      ],
+      "type": "2-2",
+      "han": "靈曰：「還我一掌來。」士近前曰：「試下手看。」",
+      "viet": "-Hãy trả tôi cái tát. -Hãy tát tôi."
+    },
+    {
+      "block_id": "bcs_d05_bachlinh",
+      "anchor_id": "d05_bachlinh",
+      "volume": 1,
+      "pages": "Vi:12-13|Zh:3",
+      "han_indices": [
+        19
+      ],
+      "viet_indices": [
+        24
+      ],
+      "type": "1-1",
+      "han": "靈便珍重。",
+      "viet": "-Bảo trọng!"
+    },
+    {
+      "block_id": "bcs_d05_bachlinh",
+      "anchor_id": "d05_bachlinh",
+      "volume": 1,
+      "pages": "Vi:12-13|Zh:3",
+      "han_indices": [
+        20
+      ],
+      "viet_indices": [
+        25
+      ],
+      "type": "1-1",
+      "han": "居士一日問百靈曰：「是這箇眼目免得人口麼？」",
+      "viet": "4. -Một hôm ông hỏi Bách Linh: -Làm sao khỏi bị người vu cáo?"
+    },
+    {
+      "block_id": "bcs_d05_bachlinh",
+      "anchor_id": "d05_bachlinh",
+      "volume": 1,
+      "pages": "Vi:12-13|Zh:3",
+      "han_indices": [
+        21
+      ],
+      "viet_indices": [
+        26
+      ],
+      "type": "1-1",
+      "han": "靈曰：「作麼免得？」",
+      "viet": "-Sao tránh được?"
+    },
+    {
+      "block_id": "bcs_d05_bachlinh",
+      "anchor_id": "d05_bachlinh",
+      "volume": 1,
+      "pages": "Vi:12-13|Zh:3",
+      "han_indices": [
+        22
+      ],
+      "viet_indices": [
+        27
+      ],
+      "type": "1-1",
+      "han": "士曰：「情知，情知。」",
+      "viet": "-Tôi biết rõ!"
+    },
+    {
+      "block_id": "bcs_d05_bachlinh",
+      "anchor_id": "d05_bachlinh",
+      "volume": 1,
+      "pages": "Vi:12-13|Zh:3",
+      "han_indices": [
+        23
+      ],
+      "viet_indices": [
+        28
+      ],
+      "type": "1-1",
+      "han": "靈曰：「棒不打無事人。」",
+      "viet": "-Gậy không đánh người chẳng làm gì!"
+    },
+    {
+      "block_id": "bcs_d05_bachlinh",
+      "anchor_id": "d05_bachlinh",
+      "volume": 1,
+      "pages": "Vi:12-13|Zh:3",
+      "han_indices": [
+        24
+      ],
+      "viet_indices": [
+        29
+      ],
+      "type": "1-1",
+      "han": "士轉身曰：「打，打。」",
+      "viet": "Ông xoay người bảo Bách Linh: -Hãy đánh tôi!"
+    },
+    {
+      "block_id": "bcs_d05_bachlinh",
+      "anchor_id": "d05_bachlinh",
+      "volume": 1,
+      "pages": "Vi:12-13|Zh:3",
+      "han_indices": [
+        25
+      ],
+      "viet_indices": [
+        30
+      ],
+      "type": "1-1",
+      "han": "靈方拈棒起，士把住曰：「與我免看。」",
+      "viet": "Khi Bách Linh nhặt gậy giơ lên, ông nắm lấy Bách Linh: -Xem ông làm sao thoát?"
+    },
+    {
+      "block_id": "bcs_d05_bachlinh",
+      "anchor_id": "d05_bachlinh",
+      "volume": 1,
+      "pages": "Vi:12-13|Zh:3",
+      "han_indices": [
+        26
+      ],
+      "viet_indices": [
+        31
+      ],
+      "type": "1-1",
+      "han": "靈無對。",
+      "viet": "Bách Linh không trả lời."
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        0
+      ],
+      "viet_indices": [
+        0
+      ],
+      "type": "1-1",
+      "han": "居士同松山和尚喫茶次，士舉槖子曰：「人人盡有分，為什麼道不得？」",
+      "viet": "1. -Khi ông cùng Tùng Sơn uống trà, ông giơ chén trà lên hỏi: -Ai cũng có vì sao nói không được?"
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        1
+      ],
+      "viet_indices": [
+        1
+      ],
+      "type": "1-1",
+      "han": "山曰：「祇為人人盡有，所以道不得。」",
+      "viet": "-Vì ai cũng có nên không nói được."
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        2
+      ],
+      "viet_indices": [
+        2
+      ],
+      "type": "1-1",
+      "han": "士曰：「阿兄為什麼却道得？」",
+      "viet": "-Vậy vì sao ông nói?"
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        3
+      ],
+      "viet_indices": [
+        3
+      ],
+      "type": "1-1",
+      "han": "山曰：「不可無言也。」",
+      "viet": "-Không thể không nói."
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        4
+      ],
+      "viet_indices": [
+        4
+      ],
+      "type": "1-1",
+      "han": "士曰：「灼然，灼然。」",
+      "viet": "-Hiển nhiên!"
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        5,
+        6,
+        7
+      ],
+      "viet_indices": [
+        5,
+        6,
+        7
+      ],
+      "type": "3-3",
+      "han": "山便喫茶。士曰：「阿兄喫茶，為什麼不揖客？」山曰：「誰？」",
+      "viet": "Hiển nhiên! Tùng Sơn uống trà, ông hỏi: -Ông uống trà sao không vái khách? -Ai?"
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        8
+      ],
+      "viet_indices": [
+        8
+      ],
+      "type": "1-1",
+      "han": "士曰：「龐公。」",
+      "viet": "-Tôi!"
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        9
+      ],
+      "viet_indices": [
+        9
+      ],
+      "type": "1-1",
+      "han": "山曰：「何須更揖？」",
+      "viet": "-Sao tôi lại phải vái?"
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        10
+      ],
+      "viet_indices": [
+        10
+      ],
+      "type": "1-1",
+      "han": "後丹霞聞，乃曰：「若不是松山，幾被箇老翁惑亂一生。」",
+      "viet": "Về sau Đơn Hà nghe chuyện này bảo: -Nếu không phải là Tùng Sơn thì đã thua lão già này rồi."
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        11
+      ],
+      "viet_indices": [
+        11
+      ],
+      "type": "1-1",
+      "han": "士聞之，乃令人傳語霞曰：「何不會取未舉槖子？」",
+      "viet": "Ông nghe được câu ấy bèn sai người nhắn với Đơn Hà: -Sao không bắt bẻ trước khi tôi giơ tách trà lên?"
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        12
+      ],
+      "viet_indices": [
+        12
+      ],
+      "type": "1-1",
+      "han": "時居士一日與松山看耕牛次，士指牛曰：「是伊時中更安樂，只是未知有。」",
+      "viet": "2. -Một hôm ông và Tùng Sơn cùng nhìn xem một con trâu cầy, ông chỉ trâu nói: -Nó an lạc nhưng chưa biết mình an lạc."
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        13
+      ],
+      "viet_indices": [
+        13
+      ],
+      "type": "1-1",
+      "han": "山曰：「若非龐公，又爭識伊？」",
+      "viet": "-Trừ ông ra thì ai biết tâm trạng nó!"
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        14
+      ],
+      "viet_indices": [
+        14
+      ],
+      "type": "1-1",
+      "han": "士曰：「阿師道渠未知有箇什麼？」",
+      "viet": "-Cho tôi biết nó chưa biết gì?"
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        15
+      ],
+      "viet_indices": [
+        15
+      ],
+      "type": "1-1",
+      "han": "山曰：「未見石頭，不妨道不得。」",
+      "viet": "-Tôi chưa tham Thạch Đầu nên không thể nói!"
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        16
+      ],
+      "viet_indices": [
+        16
+      ],
+      "type": "1-1",
+      "han": "士曰：「見後作麼生？」",
+      "viet": "-Nếu tham rồi thì sao?"
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        17
+      ],
+      "viet_indices": [
+        17
+      ],
+      "type": "1-1",
+      "han": "山撫掌三下。",
+      "viet": "Tùng Sơn vỗ tay ba lần."
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        18
+      ],
+      "viet_indices": [
+        18
+      ],
+      "type": "1-1",
+      "han": "居士一日到松山，見山携杖子，便曰：「手中是箇什麼？」",
+      "viet": "3. -Một hôm ông tới thăm Tùng Sơn, thấy Tùng Sơn cầm gậy bèn hỏi: -Tay ông cầm gì đó?"
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        19
+      ],
+      "viet_indices": [
+        19
+      ],
+      "type": "1-1",
+      "han": "山曰：「老僧年邁，闕伊一步不得。」",
+      "viet": "-Tôi già rồi, không có cái này không bước được một bước."
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        20
+      ],
+      "viet_indices": [
+        20
+      ],
+      "type": "1-1",
+      "han": "士曰：「雖然如是，壯力猶存。」",
+      "viet": "-Dù vậy ông vẫn còn mạnh."
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        21
+      ],
+      "viet_indices": [
+        21
+      ],
+      "type": "1-1",
+      "han": "山便打。",
+      "viet": "Tùng Sơn đánh ông."
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        22
+      ],
+      "viet_indices": [
+        22
+      ],
+      "type": "1-1",
+      "han": "士曰：「放却手中杖子，致將一問來。」",
+      "viet": "-Bỏ gậy xuống, tôi hỏi ông một câu."
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        23
+      ],
+      "viet_indices": [
+        23
+      ],
+      "type": "1-1",
+      "han": "山拋下杖子。",
+      "viet": "Tùng Sơn ném gậy xuống đất."
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        24
+      ],
+      "viet_indices": [
+        24
+      ],
+      "type": "1-1",
+      "han": "士曰：「這老漢前言不付後語。」",
+      "viet": "-Ông bạn già lời trước chẳng hợp với lời sau."
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        25
+      ],
+      "viet_indices": [
+        25
+      ],
+      "type": "1-1",
+      "han": "山便喝。",
+      "viet": "Tùng Sơn hét lớn."
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        26
+      ],
+      "viet_indices": [
+        26,
+        27
+      ],
+      "type": "1-2",
+      "han": "士曰：「蒼天中更有怨苦。」",
+      "viet": "-Trời xanh! Hãy còn oán khổ!"
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        27
+      ],
+      "viet_indices": [
+        28
+      ],
+      "type": "1-1",
+      "han": "居士一日與松山行次，見僧擇菜，山曰：「黃葉即去，青葉即留。」",
+      "viet": "4. -Một hôm ông và Tùng Sơn cùng đi, thấy một đám tăng đang nhặt rau, lá vàng bỏ đi."
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        28
+      ],
+      "viet_indices": [
+        29
+      ],
+      "type": "1-1",
+      "han": "士曰：「不落黃葉又作麼生？」",
+      "viet": "-Nếu không xanh, không vàng thì sao?"
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        29
+      ],
+      "viet_indices": [
+        30
+      ],
+      "type": "1-1",
+      "han": "山曰：「道取。」",
+      "viet": "-Ông nói đi!"
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        30,
+        31
+      ],
+      "viet_indices": [
+        31,
+        32
+      ],
+      "type": "2-2",
+      "han": "士曰：「不為賓主大難。」山曰：「只為強作主宰。」",
+      "viet": "-Đối với hai chúng ta làm chủ, khách là khó nhất. -Đến đây ông định làm chủ sao?"
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        32
+      ],
+      "viet_indices": [
+        33
+      ],
+      "type": "1-1",
+      "han": "士曰：「誰不恁麼？」",
+      "viet": "-Ai không thế chứ!"
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        33
+      ],
+      "viet_indices": [
+        34
+      ],
+      "type": "1-1",
+      "han": "山曰：「不是！",
+      "viet": "-Chẳng phải!"
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        34
+      ],
+      "viet_indices": [
+        35
+      ],
+      "type": "1-1",
+      "han": "不是！」",
+      "viet": "Chẳng phải!"
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        35
+      ],
+      "viet_indices": [
+        36
+      ],
+      "type": "1-1",
+      "han": "士曰：「青黃不留處，就中難道。」",
+      "viet": "-Nói chẳng rơi vào xanh hay vàng rất khó."
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        36
+      ],
+      "viet_indices": [
+        37
+      ],
+      "type": "1-1",
+      "han": "山曰：「也解恁麼去。」",
+      "viet": "-Nhưng ông vừa nói đó!"
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        37,
+        38
+      ],
+      "viet_indices": [
+        38,
+        39
+      ],
+      "type": "2-2",
+      "han": "士珍重大眾。山曰：「大眾放你落機處。」",
+      "viet": "Ông bảo đám tăng: -Trân trọng! -Đại chúng tha ông lạc cơ xứ!"
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        39
+      ],
+      "viet_indices": [
+        40
+      ],
+      "type": "1-1",
+      "han": "士便行。",
+      "viet": "Ông bèn bỏ đi."
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        40
+      ],
+      "viet_indices": [
+        41
+      ],
+      "type": "1-1",
+      "han": "一日，松山與居士話次，山驀拈起案上尺子云：「還見這箇麼？」",
+      "viet": "5. -Một hôm ông và Tùng Sơn đang nói chuyện, Tùng Sơn nhấc một cái thước trên bàn lên hỏi: -Ông có thấy cái này không?"
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        41
+      ],
+      "viet_indices": [
+        42
+      ],
+      "type": "1-1",
+      "han": "士曰：「見。」",
+      "viet": "-Có thấy."
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        42
+      ],
+      "viet_indices": [
+        43
+      ],
+      "type": "1-1",
+      "han": "山曰：「見箇什麼？」",
+      "viet": "-Thấy gì?"
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        43,
+        44
+      ],
+      "viet_indices": [
+        44,
+        45
+      ],
+      "type": "2-2",
+      "han": "士曰：「松山！松山！」",
+      "viet": "-Tùng Sơn! Tùng Sơn!"
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        45
+      ],
+      "viet_indices": [
+        46
+      ],
+      "type": "1-1",
+      "han": "山曰：「不得不道。」",
+      "viet": "-Ông không được nói ra."
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        46
+      ],
+      "viet_indices": [
+        47
+      ],
+      "type": "1-1",
+      "han": "士曰：「爭得？」",
+      "viet": "-Tại sao không?"
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        47,
+        48
+      ],
+      "viet_indices": [
+        48
+      ],
+      "type": "2-1",
+      "han": "山乃拋下尺子。士曰：「有頭無尾得人憎。」",
+      "viet": "Tùng Sơn ném cái thước xuống, ông nói: -Có đầu không có đuôi làm tôi phát điên."
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        49,
+        50
+      ],
+      "viet_indices": [
+        49
+      ],
+      "type": "2-1",
+      "han": "山曰：「不是翁今日還道不及。」士曰：「不及箇什麼？」",
+      "viet": "-Chẳng phải vậy, hôm nay chẳng phải là ông không nói được sao?"
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        51
+      ],
+      "viet_indices": [
+        50
+      ],
+      "type": "1-1",
+      "han": "山曰：「有頭無尾。」",
+      "viet": "-Không đầu, không đuôi."
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        52
+      ],
+      "viet_indices": [
+        51
+      ],
+      "type": "1-1",
+      "han": "士曰：「強中得弱即有，弱中得強即無。」",
+      "viet": "-Trong mạnh có yếu, trong yếu có mạnh."
+    },
+    {
+      "block_id": "bcs_d06_tungson",
+      "anchor_id": "d06_tungson",
+      "volume": 1,
+      "pages": "Vi:13-15|Zh:4-5",
+      "han_indices": [
+        53
+      ],
+      "viet_indices": [
+        52
+      ],
+      "type": "1-1",
+      "han": "山抱住居士曰：「這個老子就中無話處。」",
+      "viet": "Tùng Sơn ôm ông bảo: -Bạn già chưa chạm tới nó chút nào!"
+    },
+    {
+      "block_id": "bcs_d07_bankhe",
+      "anchor_id": "d07_bankhe",
+      "volume": 1,
+      "pages": "Vi:15-16|Zh:5",
+      "han_indices": [
+        0
+      ],
+      "viet_indices": [
+        0
+      ],
+      "type": "1-1",
+      "han": "居士問本谿和尚：「丹霞打侍者，意在何所？」",
+      "viet": "1. -Ông hỏi Bản Khê: -Đơn Hà đánh thị giả là có ý gì?"
+    },
+    {
+      "block_id": "bcs_d07_bankhe",
+      "anchor_id": "d07_bankhe",
+      "volume": 1,
+      "pages": "Vi:15-16|Zh:5",
+      "han_indices": [
+        1
+      ],
+      "viet_indices": [
+        1
+      ],
+      "type": "1-1",
+      "han": "谿曰：「大老翁見人長短在。」",
+      "viet": "Đó là đại lão ông xem người dài ngắn thế nào."
+    },
+    {
+      "block_id": "bcs_d07_bankhe",
+      "anchor_id": "d07_bankhe",
+      "volume": 1,
+      "pages": "Vi:15-16|Zh:5",
+      "han_indices": [
+        2
+      ],
+      "viet_indices": [
+        2
+      ],
+      "type": "1-1",
+      "han": "士曰：「為我與師同參，方敢借問。」",
+      "viet": "-Vì tôi với ông là bạn đồng môn nên mới hỏi."
+    },
+    {
+      "block_id": "bcs_d07_bankhe",
+      "anchor_id": "d07_bankhe",
+      "volume": 1,
+      "pages": "Vi:15-16|Zh:5",
+      "han_indices": [
+        3
+      ],
+      "viet_indices": [
+        3
+      ],
+      "type": "1-1",
+      "han": "谿曰：「若恁麼，從頭舉來，共你商量。」",
+      "viet": "-Nếu vậy hãy thuật lại từ đầu rồi tôi và ông sẽ thương lượng."
+    },
+    {
+      "block_id": "bcs_d07_bankhe",
+      "anchor_id": "d07_bankhe",
+      "volume": 1,
+      "pages": "Vi:15-16|Zh:5",
+      "han_indices": [
+        4
+      ],
+      "viet_indices": [
+        4
+      ],
+      "type": "1-1",
+      "han": "士曰：「大老翁不可共你說人是非。」",
+      "viet": "-Đại lão ông không thể nói với ông về thị phi của người."
+    },
+    {
+      "block_id": "bcs_d07_bankhe",
+      "anchor_id": "d07_bankhe",
+      "volume": 1,
+      "pages": "Vi:15-16|Zh:5",
+      "han_indices": [
+        5
+      ],
+      "viet_indices": [
+        5
+      ],
+      "type": "1-1",
+      "han": "谿曰：「念翁年老。」",
+      "viet": "-Niệm tình ông già cả."
+    },
+    {
+      "block_id": "bcs_d07_bankhe",
+      "anchor_id": "d07_bankhe",
+      "volume": 1,
+      "pages": "Vi:15-16|Zh:5",
+      "han_indices": [
+        6
+      ],
+      "viet_indices": [
+        6
+      ],
+      "type": "1-1",
+      "han": "士曰：「罪過！",
+      "viet": "-Tội quá!"
+    },
+    {
+      "block_id": "bcs_d07_bankhe",
+      "anchor_id": "d07_bankhe",
+      "volume": 1,
+      "pages": "Vi:15-16|Zh:5",
+      "han_indices": [
+        7
+      ],
+      "viet_indices": [
+        7
+      ],
+      "type": "1-1",
+      "han": "罪過！」",
+      "viet": "Tội quá!"
+    },
+    {
+      "block_id": "bcs_d07_bankhe",
+      "anchor_id": "d07_bankhe",
+      "volume": 1,
+      "pages": "Vi:15-16|Zh:5",
+      "han_indices": [
+        8
+      ],
+      "viet_indices": [
+        8,
+        9
+      ],
+      "type": "1-2",
+      "han": "本谿一日見居士來，乃目視多時，士乃將杖子畫一圓相，谿便近前以脚踏，士曰：「是什麼？",
+      "viet": "2. -Một hôm Bản Khê thấy ông tới, Bản Khê nhìn ông một lát. Ông dùng gậy vẽ một vòng tròn trên đất."
+    },
+    {
+      "block_id": "bcs_d07_bankhe",
+      "anchor_id": "d07_bankhe",
+      "volume": 1,
+      "pages": "Vi:15-16|Zh:5",
+      "han_indices": [
+        9,
+        10
+      ],
+      "viet_indices": [
+        10,
+        11,
+        12
+      ],
+      "type": "2-3",
+      "han": "是什麼？」谿却於居士前畫一圓相，士亦以脚踏，谿曰：「來時有，去時無。」",
+      "viet": "Bản Khê bèn bước vào vòng tròn. Ông hỏi: -Như thế hay không như thế? Ông ném gậy xuống, đứng im."
+    },
+    {
+      "block_id": "bcs_d07_bankhe",
+      "anchor_id": "d07_bankhe",
+      "volume": 1,
+      "pages": "Vi:15-16|Zh:5",
+      "han_indices": [
+        11
+      ],
+      "viet_indices": [
+        13
+      ],
+      "type": "1-1",
+      "han": "士抱拄杖而立，谿曰：「來時有，去時無。」",
+      "viet": "Bản Khê bảo: -Ông đến với gậy, ra đi không gậy."
+    },
+    {
+      "block_id": "bcs_d07_bankhe",
+      "anchor_id": "d07_bankhe",
+      "volume": 1,
+      "pages": "Vi:15-16|Zh:5",
+      "han_indices": [
+        12
+      ],
+      "viet_indices": [
+        14,
+        15
+      ],
+      "type": "1-2",
+      "han": "士曰：「幸自圓成，徒勞目視。」",
+      "viet": "-May được viên thành! Đừng nhọc xem nó."
+    },
+    {
+      "block_id": "bcs_d07_bankhe",
+      "anchor_id": "d07_bankhe",
+      "volume": 1,
+      "pages": "Vi:15-16|Zh:5",
+      "han_indices": [
+        13
+      ],
+      "viet_indices": [
+        16
+      ],
+      "type": "1-1",
+      "han": "谿拍手曰：「奇特！",
+      "viet": "Bản Khê vỗ tay: -Tuyệt diệu!"
+    },
+    {
+      "block_id": "bcs_d07_bankhe",
+      "anchor_id": "d07_bankhe",
+      "volume": 1,
+      "pages": "Vi:15-16|Zh:5",
+      "han_indices": [
+        14
+      ],
+      "viet_indices": [
+        17
+      ],
+      "type": "1-1",
+      "han": "一無所得。」",
+      "viet": "Không gì để được."
+    },
+    {
+      "block_id": "bcs_d07_bankhe",
+      "anchor_id": "d07_bankhe",
+      "volume": 1,
+      "pages": "Vi:15-16|Zh:5",
+      "han_indices": [
+        15,
+        16
+      ],
+      "viet_indices": [
+        18,
+        19
+      ],
+      "type": "2-2",
+      "han": "士拈杖子點點而去，谿曰：「看路！看路！」",
+      "viet": "Ông nắm lấy gậy, chống mà đi. Bản Khê nói với theo: -Coi chừng đường!"
+    },
+    {
+      "block_id": "bcs_d07_bankhe",
+      "anchor_id": "d07_bankhe",
+      "volume": 1,
+      "pages": "Vi:15-16|Zh:5",
+      "han_indices": [
+        17,
+        18
+      ],
+      "viet_indices": [
+        20,
+        21
+      ],
+      "type": "2-2",
+      "han": "士曰：「是什麼？是什麼？」",
+      "viet": "Ông bảo: -Vì sao? Vì sao?"
+    },
+    {
+      "block_id": "bcs_d08_daimai",
+      "anchor_id": "d08_daimai",
+      "volume": 1,
+      "pages": "Vi:16|Zh:5",
+      "han_indices": [
+        0,
+        1
+      ],
+      "viet_indices": [
+        0,
+        1,
+        2
+      ],
+      "type": "2-3",
+      "han": "居士訪大梅禪師，纔相見便問：「久嚮大梅，未審梅子熟也未？」梅曰：「熟也。",
+      "viet": "1. -Ông đến tham Đại Mai. Vừa gập nhau ông hỏi: -Từ lâu đã muốn gập ông, không biết mai đã chín chưa? -Chín rồi!"
+    },
+    {
+      "block_id": "bcs_d08_daimai",
+      "anchor_id": "d08_daimai",
+      "volume": 1,
+      "pages": "Vi:16|Zh:5",
+      "han_indices": [
+        2
+      ],
+      "viet_indices": [
+        3
+      ],
+      "type": "1-1",
+      "han": "你向什麼處下口？」",
+      "viet": "Ông cắn vào đâu?"
+    },
+    {
+      "block_id": "bcs_d08_daimai",
+      "anchor_id": "d08_daimai",
+      "volume": 1,
+      "pages": "Vi:16|Zh:5",
+      "han_indices": [
+        3,
+        4,
+        5
+      ],
+      "viet_indices": [
+        4,
+        5,
+        6
+      ],
+      "type": "3-3",
+      "han": "士曰：「百雜碎。」梅伸子曰：「還我核子來。」士便去。",
+      "viet": "-Tôi thích mứt mai. -Trả hột cho tôi! Đại Mai nói rồi chìa tay ra, ông bèn đi."
+    },
+    {
+      "block_id": "bcs_d09_daiduc",
+      "anchor_id": "d09_daiduc",
+      "volume": 1,
+      "pages": "Vi:17|Zh:5-6",
+      "han_indices": [
+        0,
+        1
+      ],
+      "viet_indices": [
+        0,
+        1,
+        2
+      ],
+      "type": "2-3",
+      "han": "居士到芙蓉山大毓縮手曰：「生心受施，淨名早訶。去此一機，居士還甘否？」",
+      "viet": "1. -Một hôm ông đến thăm Đại Dục ở núi Phù Dung. Đại Dục dâng cơm, ông đưa tay nhận; Đại Dục rụt tay lại bảo: -Khi xưa Tịnh Danh chỉ trích thọ khí khi tâm động, nay cơ này ông có chấp nhận không?"
+    },
+    {
+      "block_id": "bcs_d09_daiduc",
+      "anchor_id": "d09_daiduc",
+      "volume": 1,
+      "pages": "Vi:17|Zh:5-6",
+      "han_indices": [
+        2
+      ],
+      "viet_indices": [
+        3
+      ],
+      "type": "1-1",
+      "han": "士曰：「當時善現豈不作家？」",
+      "viet": "-Lúc đó Thiện Hiện chẳng phải là tác gia sao?"
+    },
+    {
+      "block_id": "bcs_d09_daiduc",
+      "anchor_id": "d09_daiduc",
+      "volume": 1,
+      "pages": "Vi:17|Zh:5-6",
+      "han_indices": [
+        3
+      ],
+      "viet_indices": [
+        4
+      ],
+      "type": "1-1",
+      "han": "毓曰：「非關他事。」",
+      "viet": "-Tôi không quan tâm chuyện đó."
+    },
+    {
+      "block_id": "bcs_d09_daiduc",
+      "anchor_id": "d09_daiduc",
+      "volume": 1,
+      "pages": "Vi:17|Zh:5-6",
+      "han_indices": [
+        4
+      ],
+      "viet_indices": [
+        5
+      ],
+      "type": "1-1",
+      "han": "士曰：「食到口邊，被他奪却。」",
+      "viet": "-Cơm đến miệng thì đoạt mất."
+    },
+    {
+      "block_id": "bcs_d09_daiduc",
+      "anchor_id": "d09_daiduc",
+      "volume": 1,
+      "pages": "Vi:17|Zh:5-6",
+      "han_indices": [
+        5,
+        6
+      ],
+      "viet_indices": [
+        6
+      ],
+      "type": "2-1",
+      "han": "毓乃下食。士曰：「不消一句子。」",
+      "viet": "Đại Dục bỏ cơm xuống, Bàng Uẩn nói: -Chẳng cần nói thêm một lời nào!"
+    },
+    {
+      "block_id": "bcs_d09_daiduc",
+      "anchor_id": "d09_daiduc",
+      "volume": 1,
+      "pages": "Vi:17|Zh:5-6",
+      "han_indices": [
+        7,
+        8
+      ],
+      "viet_indices": [
+        7,
+        8
+      ],
+      "type": "2-2",
+      "han": "士又問毓曰：「馬大師著實為人處，還分付吾師否？」毓曰：「某甲尚未見他，作麼生知他著實處？」",
+      "viet": "2. -Ông hỏi Đại Dục: -Mã đại sư có bầy tỏ với ông sự thành thực giúp đỡ kẻ khác của mình không? -Tôi còn chưa gập Mã Tổ, làm sao biết đại sư có thành thật hay không?"
+    },
+    {
+      "block_id": "bcs_d09_daiduc",
+      "anchor_id": "d09_daiduc",
+      "volume": 1,
+      "pages": "Vi:17|Zh:5-6",
+      "han_indices": [
+        9
+      ],
+      "viet_indices": [
+        9
+      ],
+      "type": "1-1",
+      "han": "士曰：「祇此見知，也無討處。」",
+      "viet": "-Quan điểm này thật không đâu có!"
+    },
+    {
+      "block_id": "bcs_d09_daiduc",
+      "anchor_id": "d09_daiduc",
+      "volume": 1,
+      "pages": "Vi:17|Zh:5-6",
+      "han_indices": [
+        10
+      ],
+      "viet_indices": [
+        10
+      ],
+      "type": "1-1",
+      "han": "毓曰：「居士也不得一向言說。」",
+      "viet": "-Ông không nên chỉ nói một chiều."
+    },
+    {
+      "block_id": "bcs_d09_daiduc",
+      "anchor_id": "d09_daiduc",
+      "volume": 1,
+      "pages": "Vi:17|Zh:5-6",
+      "han_indices": [
+        11,
+        12
+      ],
+      "viet_indices": [
+        11
+      ],
+      "type": "2-1",
+      "han": "士曰：「一向言說，師又失宗。若作兩向三向，師還開得口否？」",
+      "viet": "-Chỉ nói một chiều ông sẽ mất tông chỉ, nếu nói 2 chiều, 3 chiều ông còn mở miệng được không?"
+    },
+    {
+      "block_id": "bcs_d09_daiduc",
+      "anchor_id": "d09_daiduc",
+      "volume": 1,
+      "pages": "Vi:17|Zh:5-6",
+      "han_indices": [
+        13
+      ],
+      "viet_indices": [
+        12
+      ],
+      "type": "1-1",
+      "han": "毓曰：「直是開口不得，可謂實也。」",
+      "viet": "-Thật không mở miệng được."
+    },
+    {
+      "block_id": "bcs_d09_daiduc",
+      "anchor_id": "d09_daiduc",
+      "volume": 1,
+      "pages": "Vi:17|Zh:5-6",
+      "han_indices": [
+        14
+      ],
+      "viet_indices": [
+        13
+      ],
+      "type": "1-1",
+      "han": "士撫掌而出。",
+      "viet": "Ông vỗ tay rồi đi."
+    },
+    {
+      "block_id": "bcs_d10_tacxuyen",
+      "anchor_id": "d10_tacxuyen",
+      "volume": 1,
+      "pages": "Vi:17-18|Zh:6",
+      "han_indices": [
+        0,
+        1
+      ],
+      "viet_indices": [
+        0,
+        1,
+        2
+      ],
+      "type": "2-3",
+      "han": "居士相看則川和尚次，川曰：「還記得見石頭時道理否？」士曰：「猶得阿師重舉在。」",
+      "viet": "1. -Ông đến thăm Tắc Xuyên ở Thứ Châu. Tắc Xuyên hỏi: -Ông còn nhớ đạo lý khi đến tham Thạch Đầu không? -Ông còn nêu chuyện này ra làm gì?"
+    },
+    {
+      "block_id": "bcs_d10_tacxuyen",
+      "anchor_id": "d10_tacxuyen",
+      "volume": 1,
+      "pages": "Vi:17-18|Zh:6",
+      "han_indices": [
+        2
+      ],
+      "viet_indices": [
+        3
+      ],
+      "type": "1-1",
+      "han": "川曰：「情知久參事慢。」",
+      "viet": "-Tôi biết tham lâu sẽ trở thành chậm chạp."
+    },
+    {
+      "block_id": "bcs_d10_tacxuyen",
+      "anchor_id": "d10_tacxuyen",
+      "volume": 1,
+      "pages": "Vi:17-18|Zh:6",
+      "han_indices": [
+        3
+      ],
+      "viet_indices": [
+        4
+      ],
+      "type": "1-1",
+      "han": "士曰：「阿師老耄，不啻龐公。」",
+      "viet": "-Ông còn lụ khụ hơn tôi."
+    },
+    {
+      "block_id": "bcs_d10_tacxuyen",
+      "anchor_id": "d10_tacxuyen",
+      "volume": 1,
+      "pages": "Vi:17-18|Zh:6",
+      "han_indices": [
+        4
+      ],
+      "viet_indices": [
+        5
+      ],
+      "type": "1-1",
+      "han": "川曰：「二彼同時，又爭幾許？」",
+      "viet": "-Chúng ta đồng thời nên khắc biệt chẳng bao nhiêu."
+    },
+    {
+      "block_id": "bcs_d10_tacxuyen",
+      "anchor_id": "d10_tacxuyen",
+      "volume": 1,
+      "pages": "Vi:17-18|Zh:6",
+      "han_indices": [
+        5
+      ],
+      "viet_indices": [
+        6
+      ],
+      "type": "1-1",
+      "han": "士曰：「龐公鮮徤，且勝阿師。」",
+      "viet": "-Tôi mạnh hơn ông."
+    },
+    {
+      "block_id": "bcs_d10_tacxuyen",
+      "anchor_id": "d10_tacxuyen",
+      "volume": 1,
+      "pages": "Vi:17-18|Zh:6",
+      "han_indices": [
+        6
+      ],
+      "viet_indices": [
+        7
+      ],
+      "type": "1-1",
+      "han": "川曰：「不是勝我，祇欠汝箇幞頭。」",
+      "viet": "-Chẳng phải ông mạnh hơn, chỉ là tôi thiếu mũ của ông."
+    },
+    {
+      "block_id": "bcs_d10_tacxuyen",
+      "anchor_id": "d10_tacxuyen",
+      "volume": 1,
+      "pages": "Vi:17-18|Zh:6",
+      "han_indices": [
+        7
+      ],
+      "viet_indices": [
+        8
+      ],
+      "type": "1-1",
+      "han": "士拈下幞頭曰：「恰與師相似。」",
+      "viet": "Ông bỏ mũ ra nói: -Giờ tôi như ông."
+    },
+    {
+      "block_id": "bcs_d10_tacxuyen",
+      "anchor_id": "d10_tacxuyen",
+      "volume": 1,
+      "pages": "Vi:17-18|Zh:6",
+      "han_indices": [
+        8
+      ],
+      "viet_indices": [
+        9
+      ],
+      "type": "1-1",
+      "han": "川大笑而。",
+      "viet": "Tắc Xuyên cười vui vẻ."
+    },
+    {
+      "block_id": "bcs_d10_tacxuyen",
+      "anchor_id": "d10_tacxuyen",
+      "volume": 1,
+      "pages": "Vi:17-18|Zh:6",
+      "han_indices": [
+        9
+      ],
+      "viet_indices": [
+        10
+      ],
+      "type": "1-1",
+      "han": "一日，則川摘茶次，士曰：「法界不容身，師還見我否？」",
+      "viet": "2. -Một hôm, Tắc Xuyên đang hái trà, ông nói: -Pháp giới chẳng chứa thân người, ông còn thấy tôi không?"
+    },
+    {
+      "block_id": "bcs_d10_tacxuyen",
+      "anchor_id": "d10_tacxuyen",
+      "volume": 1,
+      "pages": "Vi:17-18|Zh:6",
+      "han_indices": [
+        10
+      ],
+      "viet_indices": [
+        11
+      ],
+      "type": "1-1",
+      "han": "川曰：「不是老僧，洎答公話。」",
+      "viet": "-Không ai ngoài tôi trả lời ông."
+    },
+    {
+      "block_id": "bcs_d10_tacxuyen",
+      "anchor_id": "d10_tacxuyen",
+      "volume": 1,
+      "pages": "Vi:17-18|Zh:6",
+      "han_indices": [
+        11
+      ],
+      "viet_indices": [
+        12
+      ],
+      "type": "1-1",
+      "han": "士曰：「有問有答，盖是尋常。」",
+      "viet": "-Có hỏi có đáp là chuyện thường."
+    },
+    {
+      "block_id": "bcs_d10_tacxuyen",
+      "anchor_id": "d10_tacxuyen",
+      "volume": 1,
+      "pages": "Vi:17-18|Zh:6",
+      "han_indices": [
+        12
+      ],
+      "viet_indices": [
+        13
+      ],
+      "type": "1-1",
+      "han": "川乃摘茶，不聽。",
+      "viet": "Tắc Xuyên tiếp tục hái trà không thèm để ý."
+    },
+    {
+      "block_id": "bcs_d10_tacxuyen",
+      "anchor_id": "d10_tacxuyen",
+      "volume": 1,
+      "pages": "Vi:17-18|Zh:6",
+      "han_indices": [
+        13
+      ],
+      "viet_indices": [
+        14
+      ],
+      "type": "1-1",
+      "han": "士曰：「莫怪適來容易借問。」",
+      "viet": "-Đừng phiền câu tôi vừa hỏi."
+    },
+    {
+      "block_id": "bcs_d10_tacxuyen",
+      "anchor_id": "d10_tacxuyen",
+      "volume": 1,
+      "pages": "Vi:17-18|Zh:6",
+      "han_indices": [
+        14
+      ],
+      "viet_indices": [
+        15
+      ],
+      "type": "1-1",
+      "han": "川亦不顧。",
+      "viet": "Tắc Xuyên tiếp tục hái trà."
+    },
+    {
+      "block_id": "bcs_d10_tacxuyen",
+      "anchor_id": "d10_tacxuyen",
+      "volume": 1,
+      "pages": "Vi:17-18|Zh:6",
+      "han_indices": [
+        15
+      ],
+      "viet_indices": [
+        16
+      ],
+      "type": "1-1",
+      "han": "士喝曰：「這無禮儀老漢，待我一一舉向明眼人。」",
+      "viet": "Ông hét lớn: -Lão già vô lễ này, đợi tôi đem chuyện này kể cho những người sáng mắt nghe."
+    },
+    {
+      "block_id": "bcs_d10_tacxuyen",
+      "anchor_id": "d10_tacxuyen",
+      "volume": 1,
+      "pages": "Vi:17-18|Zh:6",
+      "han_indices": [
+        16
+      ],
+      "viet_indices": [
+        17
+      ],
+      "type": "1-1",
+      "han": "川乃拋却茶籃，便歸方丈。",
+      "viet": "Tắc Xuyên bỏ rổ hái trà xuống, trở về phòng phương trượng."
+    },
+    {
+      "block_id": "bcs_d10_tacxuyen",
+      "anchor_id": "d10_tacxuyen",
+      "volume": 1,
+      "pages": "Vi:17-18|Zh:6",
+      "han_indices": [
+        17
+      ],
+      "viet_indices": [
+        18
+      ],
+      "type": "1-1",
+      "han": "川一日在方丈內坐，士見曰：「只知端坐方丈，不覺僧到參時。」",
+      "viet": "3. -Một hôm Tắc Xuyên đang ngồi ở phòng phương trượng, ông trông thấy và nói: -Ông chỉ biết ngồi thẳng, không biết có tăng đến tham."
+    },
+    {
+      "block_id": "bcs_d10_tacxuyen",
+      "anchor_id": "d10_tacxuyen",
+      "volume": 1,
+      "pages": "Vi:17-18|Zh:6",
+      "han_indices": [
+        18
+      ],
+      "viet_indices": [
+        19,
+        20,
+        21
+      ],
+      "type": "1-3",
+      "han": "川垂下一足，士便出三兩步却回，川却收足。",
+      "viet": "Tắc Xuyên thòng một chân xuống. Ông đi ra, đi được hai, ba bước quay lại nhìn. Tắc Xuyên lại kéo chân về."
+    },
+    {
+      "block_id": "bcs_d10_tacxuyen",
+      "anchor_id": "d10_tacxuyen",
+      "volume": 1,
+      "pages": "Vi:17-18|Zh:6",
+      "han_indices": [
+        19
+      ],
+      "viet_indices": [
+        22
+      ],
+      "type": "1-1",
+      "han": "士曰：「可謂自由自在。」",
+      "viet": "-Ông thật tự do, tự tại."
+    },
+    {
+      "block_id": "bcs_d10_tacxuyen",
+      "anchor_id": "d10_tacxuyen",
+      "volume": 1,
+      "pages": "Vi:17-18|Zh:6",
+      "han_indices": [
+        20
+      ],
+      "viet_indices": [
+        23
+      ],
+      "type": "1-1",
+      "han": "川曰：「爭奈主人何？」",
+      "viet": "-Tôi là chủ."
+    },
+    {
+      "block_id": "bcs_d10_tacxuyen",
+      "anchor_id": "d10_tacxuyen",
+      "volume": 1,
+      "pages": "Vi:17-18|Zh:6",
+      "han_indices": [
+        21
+      ],
+      "viet_indices": [
+        24
+      ],
+      "type": "1-1",
+      "han": "士曰：「阿師只知有主，不知有客。」",
+      "viet": "-Ông chỉ biết có chủ, không biết có khách."
+    },
+    {
+      "block_id": "bcs_d10_tacxuyen",
+      "anchor_id": "d10_tacxuyen",
+      "volume": 1,
+      "pages": "Vi:17-18|Zh:6",
+      "han_indices": [
+        22
+      ],
+      "viet_indices": [
+        25,
+        26
+      ],
+      "type": "1-2",
+      "han": "川喚侍者點茶，士乃作舞而出。",
+      "viet": "Tắc Xuyên gọi thị giả pha trà. Ông múa mà ra."
+    },
+    {
+      "block_id": "bcs_d10b_lacpho",
+      "anchor_id": "d10b_lacpho",
+      "volume": 1,
+      "pages": "Vi:18|Zh:6",
+      "han_indices": [
+        0
+      ],
+      "viet_indices": [
+        0
+      ],
+      "type": "1-1",
+      "han": "居士到洛浦禪師，拜起曰：「仲夏毒熱，孟冬薄寒。」",
+      "viet": "Ông đến thăm Lạc Phổ, vái chào rồi nói: -Mùa hạ thì nóng chết người, mùa đông thì lạnh cóng."
+    },
+    {
+      "block_id": "bcs_d10b_lacpho",
+      "anchor_id": "d10b_lacpho",
+      "volume": 1,
+      "pages": "Vi:18|Zh:6",
+      "han_indices": [
+        1
+      ],
+      "viet_indices": [
+        1
+      ],
+      "type": "1-1",
+      "han": "浦曰：「莫錯。」",
+      "viet": "-Không sai!"
+    },
+    {
+      "block_id": "bcs_d10b_lacpho",
+      "anchor_id": "d10b_lacpho",
+      "volume": 1,
+      "pages": "Vi:18|Zh:6",
+      "han_indices": [
+        2
+      ],
+      "viet_indices": [
+        2
+      ],
+      "type": "1-1",
+      "han": "士曰：「龐公年老。」",
+      "viet": "-Tôi già rồi."
+    },
+    {
+      "block_id": "bcs_d10b_lacpho",
+      "anchor_id": "d10b_lacpho",
+      "volume": 1,
+      "pages": "Vi:18|Zh:6",
+      "han_indices": [
+        3
+      ],
+      "viet_indices": [
+        3
+      ],
+      "type": "1-1",
+      "han": "浦曰：「何不寒時道寒，熱時道熱？」",
+      "viet": "-Sao không nói lạnh khi lạnh, nóng khi nóng?"
+    },
+    {
+      "block_id": "bcs_d10b_lacpho",
+      "anchor_id": "d10b_lacpho",
+      "volume": 1,
+      "pages": "Vi:18|Zh:6",
+      "han_indices": [
+        4
+      ],
+      "viet_indices": [
+        4
+      ],
+      "type": "1-1",
+      "han": "士曰：「患聾作麼？」",
+      "viet": "-Phát hiện bị điếc có lợi gì?"
+    },
+    {
+      "block_id": "bcs_d10b_lacpho",
+      "anchor_id": "d10b_lacpho",
+      "volume": 1,
+      "pages": "Vi:18|Zh:6",
+      "han_indices": [
+        5
+      ],
+      "viet_indices": [
+        5
+      ],
+      "type": "1-1",
+      "han": "浦曰：「放汝二十棒。」",
+      "viet": "-Tha ông 20 gậy."
+    },
+    {
+      "block_id": "bcs_d10b_lacpho",
+      "anchor_id": "d10b_lacpho",
+      "volume": 1,
+      "pages": "Vi:18|Zh:6",
+      "han_indices": [
+        6
+      ],
+      "viet_indices": [
+        6
+      ],
+      "type": "1-1",
+      "han": "士曰：「瘂却我口，塞却汝眼。」",
+      "viet": "-Ông làm tôi câm mồm, tôi làm ông mù mắt."
+    },
+    {
+      "block_id": "bcs_d11_thachlam",
+      "anchor_id": "d11_thachlam",
+      "volume": 1,
+      "pages": "Vi:18-19|Zh:6",
+      "han_indices": [
+        0
+      ],
+      "viet_indices": [
+        0
+      ],
+      "type": "1-1",
+      "han": "石林和尚見居士來，乃竪起拂子，曰：「不落丹霞機，試道一句子。」",
+      "viet": "1. -Thạch Lâm thấy ông đến bèn giơ phất tử lên: -Không rơi vào Đơn Hà cơ, hãy nói 1 câu xem?"
+    },
+    {
+      "block_id": "bcs_d11_thachlam",
+      "anchor_id": "d11_thachlam",
+      "volume": 1,
+      "pages": "Vi:18-19|Zh:6",
+      "han_indices": [
+        1
+      ],
+      "viet_indices": [
+        1
+      ],
+      "type": "1-1",
+      "han": "士奪却拂子，却自竪起拳。",
+      "viet": "Ông cướp lấy phất tử, giơ tay lên."
+    },
+    {
+      "block_id": "bcs_d11_thachlam",
+      "anchor_id": "d11_thachlam",
+      "volume": 1,
+      "pages": "Vi:18-19|Zh:6",
+      "han_indices": [
+        2
+      ],
+      "viet_indices": [
+        2
+      ],
+      "type": "1-1",
+      "han": "林曰：「正是丹霞機。」",
+      "viet": "Thạch Lâm nói: -Đó là Đơn Hà cơ."
+    },
+    {
+      "block_id": "bcs_d11_thachlam",
+      "anchor_id": "d11_thachlam",
+      "volume": 1,
+      "pages": "Vi:18-19|Zh:6",
+      "han_indices": [
+        3
+      ],
+      "viet_indices": [
+        3
+      ],
+      "type": "1-1",
+      "han": "士曰：「與我不落看。」",
+      "viet": "-Đừng rơi vào tôi."
+    },
+    {
+      "block_id": "bcs_d11_thachlam",
+      "anchor_id": "d11_thachlam",
+      "volume": 1,
+      "pages": "Vi:18-19|Zh:6",
+      "han_indices": [
+        4
+      ],
+      "viet_indices": [
+        4
+      ],
+      "type": "1-1",
+      "han": "林曰：「丹霞患瘂，龐公患聾。」",
+      "viet": "-Đơn Hà bị câm, Bàng công bị điếc."
+    },
+    {
+      "block_id": "bcs_d11_thachlam",
+      "anchor_id": "d11_thachlam",
+      "volume": 1,
+      "pages": "Vi:18-19|Zh:6",
+      "han_indices": [
+        5
+      ],
+      "viet_indices": [
+        5
+      ],
+      "type": "1-1",
+      "han": "士曰：「恰是。」",
+      "viet": "-Đúng vậy!"
+    },
+    {
+      "block_id": "bcs_d11_thachlam",
+      "anchor_id": "d11_thachlam",
+      "volume": 1,
+      "pages": "Vi:18-19|Zh:6",
+      "han_indices": [
+        6
+      ],
+      "viet_indices": [
+        6
+      ],
+      "type": "1-1",
+      "han": "林無語。",
+      "viet": "Thạch Lâm không nói gì."
+    },
+    {
+      "block_id": "bcs_d11_thachlam",
+      "anchor_id": "d11_thachlam",
+      "volume": 1,
+      "pages": "Vi:18-19|Zh:6",
+      "han_indices": [
+        7
+      ],
+      "viet_indices": [
+        7
+      ],
+      "type": "1-1",
+      "han": "士曰：「向道偶爾。」",
+      "viet": "-Những gì tôi nói chỉ là ngẫu nhĩ."
+    },
+    {
+      "block_id": "bcs_d11_thachlam",
+      "anchor_id": "d11_thachlam",
+      "volume": 1,
+      "pages": "Vi:18-19|Zh:6",
+      "han_indices": [
+        8
+      ],
+      "viet_indices": [
+        8
+      ],
+      "type": "1-1",
+      "han": "林一日問居士：「某甲有箇借問，居士莫惜言語。」",
+      "viet": "2. -Một hôm Thạch Lâm bảo ông: -Tôi có một câu hỏi, xin ông đừng tiếc lời."
+    },
+    {
+      "block_id": "bcs_d11_thachlam",
+      "anchor_id": "d11_thachlam",
+      "volume": 1,
+      "pages": "Vi:18-19|Zh:6",
+      "han_indices": [
+        9
+      ],
+      "viet_indices": [
+        9
+      ],
+      "type": "1-1",
+      "han": "士曰：「便請舉來。」",
+      "viet": "-Xin cứ hỏi."
+    },
+    {
+      "block_id": "bcs_d11_thachlam",
+      "anchor_id": "d11_thachlam",
+      "volume": 1,
+      "pages": "Vi:18-19|Zh:6",
+      "han_indices": [
+        10
+      ],
+      "viet_indices": [
+        10
+      ],
+      "type": "1-1",
+      "han": "林曰：「元來惜言語。」",
+      "viet": "-Sao ông tiếc lời?"
+    },
+    {
+      "block_id": "bcs_d11_thachlam",
+      "anchor_id": "d11_thachlam",
+      "volume": 1,
+      "pages": "Vi:18-19|Zh:6",
+      "han_indices": [
+        11
+      ],
+      "viet_indices": [
+        11
+      ],
+      "type": "1-1",
+      "han": "士曰：「這箇問訊，不覺落他便宜。」",
+      "viet": "-Câu hỏi này khiến rơi vào bẫy."
+    },
+    {
+      "block_id": "bcs_d11_thachlam",
+      "anchor_id": "d11_thachlam",
+      "volume": 1,
+      "pages": "Vi:18-19|Zh:6",
+      "han_indices": [
+        12,
+        13
+      ],
+      "viet_indices": [
+        12,
+        13
+      ],
+      "type": "2-2",
+      "han": "林乃掩耳。士曰：「作家，作家。」",
+      "viet": "Thạch Lâm bịt tai: -Tác gia! Tác gia!"
+    },
+    {
+      "block_id": "bcs_d11_thachlam",
+      "anchor_id": "d11_thachlam",
+      "volume": 1,
+      "pages": "Vi:18-19|Zh:6",
+      "han_indices": [
+        14
+      ],
+      "viet_indices": [
+        14,
+        15
+      ],
+      "type": "1-2",
+      "han": "林一日自下茶與居士，士纔接茶，林乃抽身退後，曰：「何似生？」",
+      "viet": "3. -Một hôm Thạch Lâm đưa trà cho ông. Ông giơ tay nhận thì Thạch Lâm rụt tay lại, hỏi: -Giờ thì sao?"
+    },
+    {
+      "block_id": "bcs_d11_thachlam",
+      "anchor_id": "d11_thachlam",
+      "volume": 1,
+      "pages": "Vi:18-19|Zh:6",
+      "han_indices": [
+        15
+      ],
+      "viet_indices": [
+        16
+      ],
+      "type": "1-1",
+      "han": "士曰：「有口道不得。」",
+      "viet": "-Có mồm chẳng nói được."
+    },
+    {
+      "block_id": "bcs_d11_thachlam",
+      "anchor_id": "d11_thachlam",
+      "volume": 1,
+      "pages": "Vi:18-19|Zh:6",
+      "han_indices": [
+        16
+      ],
+      "viet_indices": [
+        17
+      ],
+      "type": "1-1",
+      "han": "林曰：「須是恁麼始得。」",
+      "viet": "-Ông nên thế đó!"
+    },
+    {
+      "block_id": "bcs_d11_thachlam",
+      "anchor_id": "d11_thachlam",
+      "volume": 1,
+      "pages": "Vi:18-19|Zh:6",
+      "han_indices": [
+        17
+      ],
+      "viet_indices": [
+        18,
+        19
+      ],
+      "type": "1-2",
+      "han": "士拂袖而去，曰：「也太無端。」",
+      "viet": "-Vô lý! Ông phất tay áo đi ra."
+    },
+    {
+      "block_id": "bcs_d11_thachlam",
+      "anchor_id": "d11_thachlam",
+      "volume": 1,
+      "pages": "Vi:18-19|Zh:6",
+      "han_indices": [
+        18
+      ],
+      "viet_indices": [
+        20
+      ],
+      "type": "1-1",
+      "han": "林曰：「識得龐翁也。」",
+      "viet": "-Tôi rõ ông mà!"
+    },
+    {
+      "block_id": "bcs_d11_thachlam",
+      "anchor_id": "d11_thachlam",
+      "volume": 1,
+      "pages": "Vi:18-19|Zh:6",
+      "han_indices": [
+        19
+      ],
+      "viet_indices": [
+        21
+      ],
+      "type": "1-1",
+      "han": "士却回。",
+      "viet": "Ông quay lại."
+    },
+    {
+      "block_id": "bcs_d11_thachlam",
+      "anchor_id": "d11_thachlam",
+      "volume": 1,
+      "pages": "Vi:18-19|Zh:6",
+      "han_indices": [
+        20,
+        21,
+        22
+      ],
+      "viet_indices": [
+        22,
+        23
+      ],
+      "type": "3-2",
+      "han": "林曰：「也太無端。」士無語。林曰：「也解無語去。」",
+      "viet": "-Thật vô lý. Ông không nói gì, Thạch Lâm bảo: -Ông có thể không lời."
+    },
+    {
+      "block_id": "bcs_d11b_nguongson",
+      "anchor_id": "d11b_nguongson",
+      "volume": 1,
+      "pages": "Vi:19|Zh:6",
+      "han_indices": [
+        0
+      ],
+      "viet_indices": [
+        0
+      ],
+      "type": "1-1",
+      "han": "居士訪仰山禪師，問：「久響仰山，到來為甚麼却覆？」",
+      "viet": "Ông tới thăm Ngưỡng Sơn bảo: -Đã lâu tôi muốn đến thăm ông, tới nơi sao ông lại cúi đầu?"
+    },
+    {
+      "block_id": "bcs_d11b_nguongson",
+      "anchor_id": "d11b_nguongson",
+      "volume": 1,
+      "pages": "Vi:19|Zh:6",
+      "han_indices": [
+        1
+      ],
+      "viet_indices": [
+        1,
+        2
+      ],
+      "type": "1-2",
+      "han": "山竪起拂子，士曰：「恰是。」",
+      "viet": "Ngưỡng Sơn đưa phất tử lên. -Đúng vậy!"
+    },
+    {
+      "block_id": "bcs_d11b_nguongson",
+      "anchor_id": "d11b_nguongson",
+      "volume": 1,
+      "pages": "Vi:19|Zh:6",
+      "han_indices": [
+        2,
+        3
+      ],
+      "viet_indices": [
+        3
+      ],
+      "type": "2-1",
+      "han": "山曰：「是仰？是覆？」",
+      "viet": "-Chỉ lên hay chỉ xuống?"
+    },
+    {
+      "block_id": "bcs_d11b_nguongson",
+      "anchor_id": "d11b_nguongson",
+      "volume": 1,
+      "pages": "Vi:19|Zh:6",
+      "han_indices": [
+        4
+      ],
+      "viet_indices": [
+        4
+      ],
+      "type": "1-1",
+      "han": "士乃打露柱，曰：「雖然無人，也要露柱證明。」",
+      "viet": "Ông đánh vào lộ trụ bảo: -Tuy không ai tôi vẫn muốn lộ trụ chứng minh."
+    },
+    {
+      "block_id": "bcs_d11b_nguongson",
+      "anchor_id": "d11b_nguongson",
+      "volume": 1,
+      "pages": "Vi:19|Zh:6",
+      "han_indices": [
+        5
+      ],
+      "viet_indices": [
+        5
+      ],
+      "type": "1-1",
+      "han": "山擲拂子，曰：「若到諸方，一任舉似。」",
+      "viet": "Ngưỡng Sơn ném phất tử xuống: -Ông có thể đi khắp nơi kể chuyện này!"
+    },
+    {
+      "block_id": "bcs_d12_cocan",
+      "anchor_id": "d12_cocan",
+      "volume": 1,
+      "pages": "Vi:19-20|Zh:7",
+      "han_indices": [
+        0
+      ],
+      "viet_indices": [
+        0,
+        1
+      ],
+      "type": "1-2",
+      "han": "居士訪谷隱道者，隱問曰：「誰？」",
+      "viet": "Ông đến thăm Cốc Ẩn đạo giả. Cốc Ẩn hỏi: -Ai?"
+    },
+    {
+      "block_id": "bcs_d12_cocan",
+      "anchor_id": "d12_cocan",
+      "volume": 1,
+      "pages": "Vi:19-20|Zh:7",
+      "han_indices": [
+        1
+      ],
+      "viet_indices": [
+        2
+      ],
+      "type": "1-1",
+      "han": "士竪起杖子，隱曰：「莫是上上機麼？」",
+      "viet": "Ông giơ phất tử lên."
+    },
+    {
+      "block_id": "bcs_d12_cocan",
+      "anchor_id": "d12_cocan",
+      "volume": 1,
+      "pages": "Vi:19-20|Zh:7",
+      "han_indices": [
+        2
+      ],
+      "viet_indices": [
+        3
+      ],
+      "type": "1-1",
+      "han": "士拋下杖子，隱無語。",
+      "viet": "Cốc Ẩn không nói gì."
+    },
+    {
+      "block_id": "bcs_d12_cocan",
+      "anchor_id": "d12_cocan",
+      "volume": 1,
+      "pages": "Vi:19-20|Zh:7",
+      "han_indices": [
+        3
+      ],
+      "viet_indices": [
+        4
+      ],
+      "type": "1-1",
+      "han": "士曰：「只知上上機，不覺上上事。」",
+      "viet": "Ông nói: -Ông chỉ biết thượng thượng cơ, không biết thượng thượng sự."
+    },
+    {
+      "block_id": "bcs_d12_cocan",
+      "anchor_id": "d12_cocan",
+      "volume": 1,
+      "pages": "Vi:19-20|Zh:7",
+      "han_indices": [
+        4
+      ],
+      "viet_indices": [
+        5
+      ],
+      "type": "1-1",
+      "han": "隱曰：「作麼生是上上事？」",
+      "viet": "-Thế nào là thượng thượng sự?"
+    },
+    {
+      "block_id": "bcs_d12_cocan",
+      "anchor_id": "d12_cocan",
+      "volume": 1,
+      "pages": "Vi:19-20|Zh:7",
+      "han_indices": [
+        5
+      ],
+      "viet_indices": [
+        6,
+        7
+      ],
+      "type": "1-2",
+      "han": "士拈起杖子，隱曰：「不得草草。」",
+      "viet": "Ông giơ phất tử lên. -Đừng thô bạo."
+    },
+    {
+      "block_id": "bcs_d12_cocan",
+      "anchor_id": "d12_cocan",
+      "volume": 1,
+      "pages": "Vi:19-20|Zh:7",
+      "han_indices": [
+        6
+      ],
+      "viet_indices": [
+        8
+      ],
+      "type": "1-1",
+      "han": "士曰：「可憐強作主宰。」",
+      "viet": "-Khá thương ráng làm chủ."
+    },
+    {
+      "block_id": "bcs_d12_cocan",
+      "anchor_id": "d12_cocan",
+      "volume": 1,
+      "pages": "Vi:19-20|Zh:7",
+      "han_indices": [
+        7,
+        8
+      ],
+      "viet_indices": [
+        9
+      ],
+      "type": "2-1",
+      "han": "隱曰：「有一機人，不要拈槌竪拂，亦不用對答言辭。居士若逢，如何則是？」",
+      "viet": "-Người có cơ không giơ trùy, phất tử hay ngôn từ đối đáp, nếu gập người đó thì ông phải làm sao?"
+    },
+    {
+      "block_id": "bcs_d12_cocan",
+      "anchor_id": "d12_cocan",
+      "volume": 1,
+      "pages": "Vi:19-20|Zh:7",
+      "han_indices": [
+        9
+      ],
+      "viet_indices": [
+        10
+      ],
+      "type": "1-1",
+      "han": "士曰：「何處逢？」",
+      "viet": "-Tôi sẽ gập hắn ở đâu?"
+    },
+    {
+      "block_id": "bcs_d12_cocan",
+      "anchor_id": "d12_cocan",
+      "volume": 1,
+      "pages": "Vi:19-20|Zh:7",
+      "han_indices": [
+        10
+      ],
+      "viet_indices": [
+        11,
+        12
+      ],
+      "type": "1-2",
+      "han": "隱把住，士乃曰：「莫這便是否？」",
+      "viet": "Cốc Ẩn nắm lấy ông. -Đó là cách ông làm đó sao?"
+    },
+    {
+      "block_id": "bcs_d12_cocan",
+      "anchor_id": "d12_cocan",
+      "volume": 1,
+      "pages": "Vi:19-20|Zh:7",
+      "han_indices": [
+        11
+      ],
+      "viet_indices": [
+        13,
+        14
+      ],
+      "type": "1-2",
+      "han": "驀面便唾，隱無語。",
+      "viet": "Ông nhổ vào mặt Cốc Ẩn. Cốc Ẩn không nói gì."
+    },
+    {
+      "block_id": "bcs_d12_cocan",
+      "anchor_id": "d12_cocan",
+      "volume": 1,
+      "pages": "Vi:19-20|Zh:7",
+      "han_indices": [
+        12,
+        13
+      ],
+      "viet_indices": [
+        15
+      ],
+      "type": "2-1",
+      "han": "士與一頌曰：「焰水無魚下底鈎，覓魚無處笑君愁。可憐谷隱孜禪伯，被唾如今見亦羞。」",
+      "viet": "Ông làm bài kệ: Nước lửa không có cá Buông câu có cá đâu Cười ông bị chọc giận Dạy thiền cho ông râu Bị nhổ vào ngay mặt Có dám nhìn tôi đâu!"
+    },
+    {
+      "block_id": "bcs_d13_daidongphote",
+      "anchor_id": "d13_daidongphote",
+      "volume": 1,
+      "pages": "Vi:20-21|Zh:3-4",
+      "han_indices": [
+        0
+      ],
+      "viet_indices": [
+        0,
+        1
+      ],
+      "type": "1-2",
+      "han": "居士一日見大同普濟禪師，拈起手中笊籬曰：「大同師，大同師。」",
+      "viet": "1. -Một hôm ông đến thăm Phổ Tế, giơ giỏ tre đang cầm trong tay lên gọi: -Đại Đồng sư! Đại Đồng sư!"
+    },
+    {
+      "block_id": "bcs_d13_daidongphote",
+      "anchor_id": "d13_daidongphote",
+      "volume": 1,
+      "pages": "Vi:20-21|Zh:3-4",
+      "han_indices": [
+        1
+      ],
+      "viet_indices": [
+        2
+      ],
+      "type": "1-1",
+      "han": "濟不應。",
+      "viet": "Phổ Tế không trả lời."
+    },
+    {
+      "block_id": "bcs_d13_daidongphote",
+      "anchor_id": "d13_daidongphote",
+      "volume": 1,
+      "pages": "Vi:20-21|Zh:3-4",
+      "han_indices": [
+        2
+      ],
+      "viet_indices": [
+        3
+      ],
+      "type": "1-1",
+      "han": "士曰：「石頭一宗，到師處冰消瓦解。」",
+      "viet": "Ông bảo: -Khi Thạch Đầu tới băng tan, ngói vỡ."
+    },
+    {
+      "block_id": "bcs_d13_daidongphote",
+      "anchor_id": "d13_daidongphote",
+      "volume": 1,
+      "pages": "Vi:20-21|Zh:3-4",
+      "han_indices": [
+        3
+      ],
+      "viet_indices": [
+        4
+      ],
+      "type": "1-1",
+      "han": "濟曰：「不得龐翁舉，灼然如此。」",
+      "viet": "-Hiển nhiên là vậy chẳng cần ông nói."
+    },
+    {
+      "block_id": "bcs_d13_daidongphote",
+      "anchor_id": "d13_daidongphote",
+      "volume": 1,
+      "pages": "Vi:20-21|Zh:3-4",
+      "han_indices": [
+        4
+      ],
+      "viet_indices": [
+        5
+      ],
+      "type": "1-1",
+      "han": "士拋下笊籬曰：「寧知不直一文錢？」",
+      "viet": "Ông ném giỏ tre xuống hỏi: -Ai nói không đáng một xu?"
+    },
+    {
+      "block_id": "bcs_d13_daidongphote",
+      "anchor_id": "d13_daidongphote",
+      "volume": 1,
+      "pages": "Vi:20-21|Zh:3-4",
+      "han_indices": [
+        5
+      ],
+      "viet_indices": [
+        6
+      ],
+      "type": "1-1",
+      "han": "濟曰：「雖不直一文錢，欠他又爭得？」",
+      "viet": "-Dù không đáng một xu, nhưng thiếu nó sao được?"
+    },
+    {
+      "block_id": "bcs_d13_daidongphote",
+      "anchor_id": "d13_daidongphote",
+      "volume": 1,
+      "pages": "Vi:20-21|Zh:3-4",
+      "han_indices": [
+        6
+      ],
+      "viet_indices": [
+        7
+      ],
+      "type": "1-1",
+      "han": "士作舞而去。",
+      "viet": "Ông múa mà đi."
+    },
+    {
+      "block_id": "bcs_d13_daidongphote",
+      "anchor_id": "d13_daidongphote",
+      "volume": 1,
+      "pages": "Vi:20-21|Zh:3-4",
+      "han_indices": [
+        7
+      ],
+      "viet_indices": [
+        8
+      ],
+      "type": "1-1",
+      "han": "濟提起笊籬曰：「居士。」",
+      "viet": "Phổ Tế giơ giỏ tre lên gọi: -Cư sĩ?"
+    },
+    {
+      "block_id": "bcs_d13_daidongphote",
+      "anchor_id": "d13_daidongphote",
+      "volume": 1,
+      "pages": "Vi:20-21|Zh:3-4",
+      "han_indices": [
+        8
+      ],
+      "viet_indices": [
+        9,
+        10
+      ],
+      "type": "1-2",
+      "han": "士回首，濟作舞而去。",
+      "viet": "Ông ngoảnh đầu lại. Phổ Tế múa mà đi."
+    },
+    {
+      "block_id": "bcs_d13_daidongphote",
+      "anchor_id": "d13_daidongphote",
+      "volume": 1,
+      "pages": "Vi:20-21|Zh:3-4",
+      "han_indices": [
+        9
+      ],
+      "viet_indices": [
+        11,
+        12
+      ],
+      "type": "1-2",
+      "han": "士撫掌曰：「歸去來，歸去來。」",
+      "viet": "Ông vỗ tay: -Về đi! Về đi thôi!"
+    },
+    {
+      "block_id": "bcs_d13_daidongphote",
+      "anchor_id": "d13_daidongphote",
+      "volume": 1,
+      "pages": "Vi:20-21|Zh:3-4",
+      "han_indices": [
+        10
+      ],
+      "viet_indices": [
+        13
+      ],
+      "type": "1-1",
+      "han": "濟一日問居士：「是箇言語，今古少人避得唇舌，只如翁避得麼？」",
+      "viet": "2. -Một hôm Phổ Tế bảo ông: -Chỉ có một lời vài người trong quá khứ và hiện tại có thể thoát được, ông có thoát được không?"
+    },
+    {
+      "block_id": "bcs_d13_daidongphote",
+      "anchor_id": "d13_daidongphote",
+      "volume": 1,
+      "pages": "Vi:20-21|Zh:3-4",
+      "han_indices": [
+        11
+      ],
+      "viet_indices": [
+        14
+      ],
+      "type": "1-1",
+      "han": "士應喏。",
+      "viet": "-Dạ có!"
+    },
+    {
+      "block_id": "bcs_d13_daidongphote",
+      "anchor_id": "d13_daidongphote",
+      "volume": 1,
+      "pages": "Vi:20-21|Zh:3-4",
+      "han_indices": [
+        12,
+        13
+      ],
+      "viet_indices": [
+        15,
+        16
+      ],
+      "type": "2-2",
+      "han": "濟再舉前話，士曰：「什麼處去來？」濟又舉前話，士曰：「什麼處去來？」",
+      "viet": "Phổ Tế lập lại câu hỏi, ông hỏi lại: -Ông từ đâu đến? Phổ Tế lập lại câu hỏi nữa, ông cũng hỏi lại: -Ông từ đâu đến?"
+    },
+    {
+      "block_id": "bcs_d13_daidongphote",
+      "anchor_id": "d13_daidongphote",
+      "volume": 1,
+      "pages": "Vi:20-21|Zh:3-4",
+      "han_indices": [
+        14
+      ],
+      "viet_indices": [
+        17
+      ],
+      "type": "1-1",
+      "han": "濟曰：「非但如今，古人亦有此語句。」",
+      "viet": "Phổ Tế nói: -Câu này không chỉ người nay hỏi mà người xưa cũng đã hỏi."
+    },
+    {
+      "block_id": "bcs_d13_daidongphote",
+      "anchor_id": "d13_daidongphote",
+      "volume": 1,
+      "pages": "Vi:20-21|Zh:3-4",
+      "han_indices": [
+        15
+      ],
+      "viet_indices": [
+        18
+      ],
+      "type": "1-1",
+      "han": "士作舞而去。",
+      "viet": "Ông nhẩy múa mà ra."
+    },
+    {
+      "block_id": "bcs_d13_daidongphote",
+      "anchor_id": "d13_daidongphote",
+      "volume": 1,
+      "pages": "Vi:20-21|Zh:3-4",
+      "han_indices": [
+        16
+      ],
+      "viet_indices": [
+        19,
+        20
+      ],
+      "type": "1-2",
+      "han": "濟曰：「這風顛漢，自過教誰點檢？」",
+      "viet": "Phổ Tế nói: -Tên điên này sai rối. Ai sẽ khám phá hắn?"
+    },
+    {
+      "block_id": "bcs_d13_daidongphote",
+      "anchor_id": "d13_daidongphote",
+      "volume": 1,
+      "pages": "Vi:20-21|Zh:3-4",
+      "han_indices": [
+        17
+      ],
+      "viet_indices": [
+        21,
+        22
+      ],
+      "type": "1-2",
+      "han": "普濟一日訪居士，士曰：「憶在母胎時，有一則語舉似阿師，切不得作道理主持。」",
+      "viet": "3. -Một hôm Phổ Tế đến thăm ông. Ông nói: -Tôi nhớ khi còn trong bụng mẹ tôi có một lời, tôi sẽ chỉ cho ông, nhưng ông đừng coi đó là nguyên lý."
+    },
+    {
+      "block_id": "bcs_d13_daidongphote",
+      "anchor_id": "d13_daidongphote",
+      "volume": 1,
+      "pages": "Vi:20-21|Zh:3-4",
+      "han_indices": [
+        18
+      ],
+      "viet_indices": [
+        23
+      ],
+      "type": "1-1",
+      "han": "濟曰：「猶是隔生也。」",
+      "viet": "-Ông hãy còn cách đời."
+    },
+    {
+      "block_id": "bcs_d13_daidongphote",
+      "anchor_id": "d13_daidongphote",
+      "volume": 1,
+      "pages": "Vi:20-21|Zh:3-4",
+      "han_indices": [
+        19
+      ],
+      "viet_indices": [
+        24
+      ],
+      "type": "1-1",
+      "han": "士曰：「向道不得作道理。」",
+      "viet": "-Tôi vừa nói ông đừng coi đó là nguyên lý."
+    },
+    {
+      "block_id": "bcs_d13_daidongphote",
+      "anchor_id": "d13_daidongphote",
+      "volume": 1,
+      "pages": "Vi:20-21|Zh:3-4",
+      "han_indices": [
+        20
+      ],
+      "viet_indices": [
+        25
+      ],
+      "type": "1-1",
+      "han": "濟曰：「驚人之句，爭得不怕？」",
+      "viet": "-Sao tôi không kinh ngạc vì một câu làm kinh ngạc mọi người?"
+    },
+    {
+      "block_id": "bcs_d13_daidongphote",
+      "anchor_id": "d13_daidongphote",
+      "volume": 1,
+      "pages": "Vi:20-21|Zh:3-4",
+      "han_indices": [
+        21
+      ],
+      "viet_indices": [
+        26
+      ],
+      "type": "1-1",
+      "han": "士曰：「如師見解，可謂驚人。」",
+      "viet": "-Sự hiểu biết của ông đủ để làm cho người ta kinh ngạc."
+    },
+    {
+      "block_id": "bcs_d13_daidongphote",
+      "anchor_id": "d13_daidongphote",
+      "volume": 1,
+      "pages": "Vi:20-21|Zh:3-4",
+      "han_indices": [
+        22
+      ],
+      "viet_indices": [
+        27
+      ],
+      "type": "1-1",
+      "han": "濟曰：「不作道理，却成作道理。」",
+      "viet": "-Câu không coi đó là nguyên lý đã trở thành nguyên lý."
+    },
+    {
+      "block_id": "bcs_d13_daidongphote",
+      "anchor_id": "d13_daidongphote",
+      "volume": 1,
+      "pages": "Vi:20-21|Zh:3-4",
+      "han_indices": [
+        23
+      ],
+      "viet_indices": [
+        28
+      ],
+      "type": "1-1",
+      "han": "士曰：「不但隔一生兩生。」",
+      "viet": "-Ông chẳng những cách một đời, hai đời."
+    },
+    {
+      "block_id": "bcs_d13_daidongphote",
+      "anchor_id": "d13_daidongphote",
+      "volume": 1,
+      "pages": "Vi:20-21|Zh:3-4",
+      "han_indices": [
+        24
+      ],
+      "viet_indices": [],
+      "type": "1-0",
+      "han": "濟曰：「粥飯底僧，一任點檢。」",
+      "viet": ""
+    },
+    {
+      "block_id": "bcs_d13_daidongphote",
+      "anchor_id": "d13_daidongphote",
+      "volume": 1,
+      "pages": "Vi:20-21|Zh:3-4",
+      "han_indices": [
+        25
+      ],
+      "viet_indices": [
+        29
+      ],
+      "type": "1-1",
+      "han": "士彈指三下。",
+      "viet": "Ông phẩy tay ba lần."
+    },
+    {
+      "block_id": "bcs_d13_daidongphote",
+      "anchor_id": "d13_daidongphote",
+      "volume": 1,
+      "pages": "Vi:20-21|Zh:3-4",
+      "han_indices": [
+        26
+      ],
+      "viet_indices": [
+        30,
+        31
+      ],
+      "type": "1-2",
+      "han": "居士一日去看普濟，濟見居士來，便掩却門曰：「多知老翁，莫與相見。」",
+      "viet": "4. -Một hôm ông đến thăm Phổ Tế. Thấy ông đến Phổ Tế đóng cửa lại nói: -Ông lão biết nhiều đừng đến thăm tôi."
+    },
+    {
+      "block_id": "bcs_d13_daidongphote",
+      "anchor_id": "d13_daidongphote",
+      "volume": 1,
+      "pages": "Vi:20-21|Zh:3-4",
+      "han_indices": [
+        27
+      ],
+      "viet_indices": [
+        32
+      ],
+      "type": "1-1",
+      "han": "士曰：「獨坐獨語，過在阿誰？」",
+      "viet": "-Là lỗi ai khiến ông ngồi một mình, mình nói mình nghe?"
+    },
+    {
+      "block_id": "bcs_d13_daidongphote",
+      "anchor_id": "d13_daidongphote",
+      "volume": 1,
+      "pages": "Vi:20-21|Zh:3-4",
+      "han_indices": [
+        28,
+        29
+      ],
+      "viet_indices": [
+        33
+      ],
+      "type": "2-1",
+      "han": "濟便開門，纔出，被士把住曰：「師多知？我多知？」",
+      "viet": "Phổ Tế mở cửa, ngay khi ông bước ra liền bị Bàng Uẩn nắm lấy hỏi: -Là ông biết nhiều hay tôi biết nhiều?"
+    },
+    {
+      "block_id": "bcs_d13_daidongphote",
+      "anchor_id": "d13_daidongphote",
+      "volume": 1,
+      "pages": "Vi:20-21|Zh:3-4",
+      "han_indices": [
+        30
+      ],
+      "viet_indices": [
+        34
+      ],
+      "type": "1-1",
+      "han": "濟曰：「多知且置，閉門開門，卷之與舒，相較幾許？」",
+      "viet": "-Hãy bỏ biết nhiều qua một bên, sự khác biệt giữa mở cửa, đóng cửa và bầy và dấu thế nào?"
+    },
+    {
+      "block_id": "bcs_d13_daidongphote",
+      "anchor_id": "d13_daidongphote",
+      "volume": 1,
+      "pages": "Vi:20-21|Zh:3-4",
+      "han_indices": [
+        31
+      ],
+      "viet_indices": [
+        35
+      ],
+      "type": "1-1",
+      "han": "士曰：「祇此一問，氣急殺人。」",
+      "viet": "-Câu hỏi này làm người ta tức chết!"
+    },
+    {
+      "block_id": "bcs_d13_daidongphote",
+      "anchor_id": "d13_daidongphote",
+      "volume": 1,
+      "pages": "Vi:20-21|Zh:3-4",
+      "han_indices": [
+        32
+      ],
+      "viet_indices": [
+        36
+      ],
+      "type": "1-1",
+      "han": "濟嘿然。",
+      "viet": "Phổ Tế im lặng."
+    },
+    {
+      "block_id": "bcs_d13_daidongphote",
+      "anchor_id": "d13_daidongphote",
+      "volume": 1,
+      "pages": "Vi:20-21|Zh:3-4",
+      "han_indices": [
+        33
+      ],
+      "viet_indices": [
+        37
+      ],
+      "type": "1-1",
+      "han": "士曰：「弄巧成拙。」",
+      "viet": "Ông nói: -Khéo quá hóa vụng."
+    },
+    {
+      "block_id": "bcs_d14_truongtu",
+      "anchor_id": "d14_truongtu",
+      "volume": 1,
+      "pages": "Vi:21-22|Zh:4",
+      "han_indices": [
+        0
+      ],
+      "viet_indices": [
+        0,
+        1,
+        2
+      ],
+      "type": "1-3",
+      "han": "居士到長髭禪師，值上堂，大眾集定，士便出云：「各請自檢好。」",
+      "viet": "Ông đến thăm Trương Tư nhằm lúc Tư sắp thượng đường. Đại chúng đã tụ họp đầy đủ. Ông bước ra trước nói: -Các ông hãy tự kiểm điểm cho tốt."
+    },
+    {
+      "block_id": "bcs_d14_truongtu",
+      "anchor_id": "d14_truongtu",
+      "volume": 1,
+      "pages": "Vi:21-22|Zh:4",
+      "han_indices": [
+        1
+      ],
+      "viet_indices": [
+        3
+      ],
+      "type": "1-1",
+      "han": "髭便示眾，士却於禪床右立。",
+      "viet": "Lúc Trương Tư dạy chúng, ông đứng ở phía bên phải."
+    },
+    {
+      "block_id": "bcs_d14_truongtu",
+      "anchor_id": "d14_truongtu",
+      "volume": 1,
+      "pages": "Vi:21-22|Zh:4",
+      "han_indices": [
+        2
+      ],
+      "viet_indices": [
+        4
+      ],
+      "type": "1-1",
+      "han": "時有僧問：「不觸主人公，請師答話。」",
+      "viet": "Một ông tăng hỏi: -Không xúc phạm chủ nhân ông, xin thầy cho một lời."
+    },
+    {
+      "block_id": "bcs_d14_truongtu",
+      "anchor_id": "d14_truongtu",
+      "volume": 1,
+      "pages": "Vi:21-22|Zh:4",
+      "han_indices": [
+        3
+      ],
+      "viet_indices": [
+        5
+      ],
+      "type": "1-1",
+      "han": "髭云：「識龐公麼？」",
+      "viet": "Trương Tư hỏi: -Ông có biết ông Bàng không?"
+    },
+    {
+      "block_id": "bcs_d14_truongtu",
+      "anchor_id": "d14_truongtu",
+      "volume": 1,
+      "pages": "Vi:21-22|Zh:4",
+      "han_indices": [
+        4
+      ],
+      "viet_indices": [
+        6
+      ],
+      "type": "1-1",
+      "han": "僧云：「不識。」",
+      "viet": "-Không biết."
+    },
+    {
+      "block_id": "bcs_d14_truongtu",
+      "anchor_id": "d14_truongtu",
+      "volume": 1,
+      "pages": "Vi:21-22|Zh:4",
+      "han_indices": [
+        5
+      ],
+      "viet_indices": [
+        7
+      ],
+      "type": "1-1",
+      "han": "士便搊住其僧云：「苦哉！",
+      "viet": "Ông nắm lấy tay ông tăng than: -Khổ thay!"
+    },
+    {
+      "block_id": "bcs_d14_truongtu",
+      "anchor_id": "d14_truongtu",
+      "volume": 1,
+      "pages": "Vi:21-22|Zh:4",
+      "han_indices": [
+        6
+      ],
+      "viet_indices": [
+        8
+      ],
+      "type": "1-1",
+      "han": "苦哉！」",
+      "viet": "Khổ thay!"
+    },
+    {
+      "block_id": "bcs_d14_truongtu",
+      "anchor_id": "d14_truongtu",
+      "volume": 1,
+      "pages": "Vi:21-22|Zh:4",
+      "han_indices": [
+        7
+      ],
+      "viet_indices": [
+        9
+      ],
+      "type": "1-1",
+      "han": "僧無對，士托開。",
+      "viet": "Ông tăng không trả lời, ông đẩy ông tăng ra."
+    },
+    {
+      "block_id": "bcs_d14_truongtu",
+      "anchor_id": "d14_truongtu",
+      "volume": 1,
+      "pages": "Vi:21-22|Zh:4",
+      "han_indices": [
+        8
+      ],
+      "viet_indices": [
+        10
+      ],
+      "type": "1-1",
+      "han": "髭少間却問士云：「適來這僧還喫棒否？」",
+      "viet": "Lát sau Trương Tư hỏi ông: -Ông tăng vừa rồi có ăn gậy không?"
+    },
+    {
+      "block_id": "bcs_d14_truongtu",
+      "anchor_id": "d14_truongtu",
+      "volume": 1,
+      "pages": "Vi:21-22|Zh:4",
+      "han_indices": [
+        9
+      ],
+      "viet_indices": [
+        11
+      ],
+      "type": "1-1",
+      "han": "士云：「待伊甘始得。」",
+      "viet": "-Đợi ông ta cam tâm nhận."
+    },
+    {
+      "block_id": "bcs_d14_truongtu",
+      "anchor_id": "d14_truongtu",
+      "volume": 1,
+      "pages": "Vi:21-22|Zh:4",
+      "han_indices": [
+        10
+      ],
+      "viet_indices": [
+        12
+      ],
+      "type": "1-1",
+      "han": "髭云：「居士只見錐頭利，不見鑿頭方。」",
+      "viet": "-Ông chỉ thấy đầu nhọn của cái trùy, không thấy bề vuông của cái đục."
+    },
+    {
+      "block_id": "bcs_d14_truongtu",
+      "anchor_id": "d14_truongtu",
+      "volume": 1,
+      "pages": "Vi:21-22|Zh:4",
+      "han_indices": [
+        11
+      ],
+      "viet_indices": [
+        13
+      ],
+      "type": "1-1",
+      "han": "士云：「恁麼說話，某甲即得，外人聞之，要且不好。」",
+      "viet": "-Câu nói này chỉ áp dụng cho tôi, còn người ngoài nghe thì chẳng lợi."
+    },
+    {
+      "block_id": "bcs_d14_truongtu",
+      "anchor_id": "d14_truongtu",
+      "volume": 1,
+      "pages": "Vi:21-22|Zh:4",
+      "han_indices": [
+        12
+      ],
+      "viet_indices": [
+        14
+      ],
+      "type": "1-1",
+      "han": "髭云：「不好箇甚麼？」",
+      "viet": "-Không lợi cái gì?"
+    },
+    {
+      "block_id": "bcs_d14_truongtu",
+      "anchor_id": "d14_truongtu",
+      "volume": 1,
+      "pages": "Vi:21-22|Zh:4",
+      "han_indices": [
+        13
+      ],
+      "viet_indices": [
+        15
+      ],
+      "type": "1-1",
+      "han": "士云：「阿師只見鑿頭方，不見錐頭利。」",
+      "viet": "-Ông chỉ thấy bề vuông của cái đục, không thấy mũi nhọn của cái trùy."
+    },
+    {
+      "block_id": "bcs_d14b_dockinh",
+      "anchor_id": "d14b_dockinh",
+      "volume": 1,
+      "pages": "Vi:22|Zh:7",
+      "han_indices": [
+        0
+      ],
+      "viet_indices": [
+        0
+      ],
+      "type": "1-1",
+      "han": "居士因在床上臥看經，有僧見曰：「居士看經，須具威儀。」",
+      "viet": "Ông đang nằm trên giường đọc kinh, một ông tăng trông thấy bảo: -Cư sĩ, ông phải nghiêm trang khi đọc kinh."
+    },
+    {
+      "block_id": "bcs_d14b_dockinh",
+      "anchor_id": "d14b_dockinh",
+      "volume": 1,
+      "pages": "Vi:22|Zh:7",
+      "han_indices": [
+        1
+      ],
+      "viet_indices": [
+        1,
+        2
+      ],
+      "type": "1-2",
+      "han": "士翹起一足，僧無語。",
+      "viet": "Ông giơ một chân lên. Ông tăng không nói gì được."
+    },
+    {
+      "block_id": "bcs_d14c_tanghoaduyen",
+      "anchor_id": "d14c_tanghoaduyen",
+      "volume": 1,
+      "pages": "Vi:22|Zh:7",
+      "han_indices": [
+        0,
+        1
+      ],
+      "viet_indices": [
+        0
+      ],
+      "type": "2-1",
+      "han": "居士一日在洪州市賣笊籬，見一僧化緣，乃將一文錢問曰：「不辜負信施道理，還道得麼？道得即捨。」",
+      "viet": "Một hôm, ông đi bán giỏ tre ở chợ Hồng Châu gập một ông tăng hóa duyên, ông lấy ra một xu và hỏi: -Làm sao không hạnh phụ tín thí, nếu nói được thì tôi cho ông xu này!"
+    },
+    {
+      "block_id": "bcs_d14c_tanghoaduyen",
+      "anchor_id": "d14c_tanghoaduyen",
+      "volume": 1,
+      "pages": "Vi:22|Zh:7",
+      "han_indices": [
+        2
+      ],
+      "viet_indices": [
+        1
+      ],
+      "type": "1-1",
+      "han": "僧無語。",
+      "viet": "Ông tăng không nói được."
+    },
+    {
+      "block_id": "bcs_d14c_tanghoaduyen",
+      "anchor_id": "d14c_tanghoaduyen",
+      "volume": 1,
+      "pages": "Vi:22|Zh:7",
+      "han_indices": [
+        3
+      ],
+      "viet_indices": [
+        2
+      ],
+      "type": "1-1",
+      "han": "士曰：「汝問，我與汝道。」",
+      "viet": "-Ông hỏi tôi, tôi sẽ nói cho nghe."
+    },
+    {
+      "block_id": "bcs_d14c_tanghoaduyen",
+      "anchor_id": "d14c_tanghoaduyen",
+      "volume": 1,
+      "pages": "Vi:22|Zh:7",
+      "han_indices": [
+        4
+      ],
+      "viet_indices": [
+        3
+      ],
+      "type": "1-1",
+      "han": "僧便問：「不辜負信施道理作麼生？」",
+      "viet": "-Làm sao không hạnh phụ tín thí?"
+    },
+    {
+      "block_id": "bcs_d14c_tanghoaduyen",
+      "anchor_id": "d14c_tanghoaduyen",
+      "volume": 1,
+      "pages": "Vi:22|Zh:7",
+      "han_indices": [
+        5,
+        6
+      ],
+      "viet_indices": [
+        4
+      ],
+      "type": "2-1",
+      "han": "士曰：「少人聽。」又曰：「會麼？」",
+      "viet": "-Ít người nghe, ông có hiểu không?"
+    },
+    {
+      "block_id": "bcs_d14c_tanghoaduyen",
+      "anchor_id": "d14c_tanghoaduyen",
+      "volume": 1,
+      "pages": "Vi:22|Zh:7",
+      "han_indices": [
+        7
+      ],
+      "viet_indices": [
+        5
+      ],
+      "type": "1-1",
+      "han": "僧曰：「不會。」",
+      "viet": "-Không hiểu."
+    },
+    {
+      "block_id": "bcs_d14c_tanghoaduyen",
+      "anchor_id": "d14c_tanghoaduyen",
+      "volume": 1,
+      "pages": "Vi:22|Zh:7",
+      "han_indices": [
+        8
+      ],
+      "viet_indices": [
+        6
+      ],
+      "type": "1-1",
+      "han": "士曰：「是誰不會？」",
+      "viet": "-Người không hiểu là ai?"
+    },
+    {
+      "block_id": "bcs_d14d_mucdong",
+      "anchor_id": "d14d_mucdong",
+      "volume": 1,
+      "pages": "Vi:22-23|Zh:7",
+      "han_indices": [
+        0
+      ],
+      "viet_indices": [
+        0
+      ],
+      "type": "1-1",
+      "han": "居士一日見牧童，乃問：「路從什麼處去？」",
+      "viet": "Một hôm ông thấy một mục đồng, bèn hỏi: -Đường này đi đậu?"
+    },
+    {
+      "block_id": "bcs_d14d_mucdong",
+      "anchor_id": "d14d_mucdong",
+      "volume": 1,
+      "pages": "Vi:22-23|Zh:7",
+      "han_indices": [
+        1
+      ],
+      "viet_indices": [
+        1
+      ],
+      "type": "1-1",
+      "han": "童曰：「路也不識。」",
+      "viet": "-Ngay cả đường tôi cũng không biết."
+    },
+    {
+      "block_id": "bcs_d14d_mucdong",
+      "anchor_id": "d14d_mucdong",
+      "volume": 1,
+      "pages": "Vi:22-23|Zh:7",
+      "han_indices": [
+        2,
+        3
+      ],
+      "viet_indices": [
+        2,
+        3
+      ],
+      "type": "2-2",
+      "han": "士曰：「這看牛兒。」童曰：「這畜生。」",
+      "viet": "-Thằng nhỏ chăn trâu! -Súc sinh!"
+    },
+    {
+      "block_id": "bcs_d14d_mucdong",
+      "anchor_id": "d14d_mucdong",
+      "volume": 1,
+      "pages": "Vi:22-23|Zh:7",
+      "han_indices": [
+        4
+      ],
+      "viet_indices": [
+        4,
+        5
+      ],
+      "type": "1-2",
+      "han": "士曰：「今日什麼時也？」",
+      "viet": "-Hôm nay ngày mấy? -Ngày gieo mạ."
+    },
+    {
+      "block_id": "bcs_d14d_mucdong",
+      "anchor_id": "d14d_mucdong",
+      "volume": 1,
+      "pages": "Vi:22-23|Zh:7",
+      "han_indices": [
+        5
+      ],
+      "viet_indices": [],
+      "type": "1-0",
+      "han": "童曰：「插田時也。」",
+      "viet": ""
+    },
+    {
+      "block_id": "bcs_d14d_mucdong",
+      "anchor_id": "d14d_mucdong",
+      "volume": 1,
+      "pages": "Vi:22-23|Zh:7",
+      "han_indices": [
+        6
+      ],
+      "viet_indices": [
+        6
+      ],
+      "type": "1-1",
+      "han": "士大笑。",
+      "viet": "Ông bèn cười."
+    },
+    {
+      "block_id": "bcs_d15a_giangsu",
+      "anchor_id": "d15a_giangsu",
+      "volume": 1,
+      "pages": "Vi:23|Zh:7",
+      "han_indices": [
+        0,
+        1
+      ],
+      "viet_indices": [
+        0
+      ],
+      "type": "2-1",
+      "han": "居士甞遊講肆，隨喜金剛經，至無我無人處，致問曰：「座主！既無我無人，是誰講誰聽？」",
+      "viet": "Ông gập vị giảng sư đang giảng kinh Kim Cương tới đoạn vô ngã, vô nhân ông liền hỏi: -Giảng sư nếu đã vô ngã, vô nhân thì ai đang giảng và ai đang nghe?"
+    },
+    {
+      "block_id": "bcs_d15a_giangsu",
+      "anchor_id": "d15a_giangsu",
+      "volume": 1,
+      "pages": "Vi:23|Zh:7",
+      "han_indices": [
+        2
+      ],
+      "viet_indices": [
+        1
+      ],
+      "type": "1-1",
+      "han": "主無對。",
+      "viet": "Giảng sư không trả lời được."
+    },
+    {
+      "block_id": "bcs_d15a_giangsu",
+      "anchor_id": "d15a_giangsu",
+      "volume": 1,
+      "pages": "Vi:23|Zh:7",
+      "han_indices": [
+        3
+      ],
+      "viet_indices": [
+        2
+      ],
+      "type": "1-1",
+      "han": "士曰：「某甲雖是俗人，粗知信向。」",
+      "viet": "-Tuy tôi chỉ là người thường nhưng biết chút ít."
+    },
+    {
+      "block_id": "bcs_d15a_giangsu",
+      "anchor_id": "d15a_giangsu",
+      "volume": 1,
+      "pages": "Vi:23|Zh:7",
+      "han_indices": [
+        4
+      ],
+      "viet_indices": [
+        3,
+        4
+      ],
+      "type": "1-2",
+      "han": "主曰：「祇如居士意作麼生？」",
+      "viet": "-Ý ông là sao? Ông bèn đọc bài kệ."
+    },
+    {
+      "block_id": "bcs_d15b_ke3bai",
+      "anchor_id": "d15b_ke3bai",
+      "volume": 1,
+      "pages": "Vi:23|Zh:7",
+      "han_indices": [
+        0,
+        1,
+        2
+      ],
+      "viet_indices": [
+        0
+      ],
+      "type": "3-1",
+      "han": "士有偈曰：「心如境亦如，無實亦無虗。有亦不管，無亦不拘。不是賢聖，了事凡夫。",
+      "viet": "1. Tâm như cảnh cũng như Không thực cũng không hư Không quản vô vì hữu Cũng không chấp không là Không phàm phu thì thánh."
+    },
+    {
+      "block_id": "bcs_d15b_ke3bai",
+      "anchor_id": "d15b_ke3bai",
+      "volume": 1,
+      "pages": "Vi:23|Zh:7",
+      "han_indices": [
+        3,
+        4,
+        5
+      ],
+      "viet_indices": [
+        1
+      ],
+      "type": "3-1",
+      "han": "易復易，即此五蘊有真智。十方世界一乘同，無相法身豈有二。若捨煩惱入菩提，不知何方有佛地。",
+      "viet": "2. Dễ lại dễ Chân lý ngũ uẩn đây Mười phương thế giới một thừa đó Vô tướng pháp thậm há có hai Vào Bồ đề nếu bỏ được phiền não Chẳng biết đường nào hướng về Tây."
+    },
+    {
+      "block_id": "bcs_d15b_ke3bai",
+      "anchor_id": "d15b_ke3bai",
+      "volume": 1,
+      "pages": "Vi:23|Zh:7",
+      "han_indices": [
+        6,
+        7
+      ],
+      "viet_indices": [
+        2
+      ],
+      "type": "2-1",
+      "han": "護生須是殺，殺盡始安居。會得箇中意，鉄船水上浮。」",
+      "viet": "3. Hộ sinh cần phải giết Như thế mới an cư Nếu hiểu được ý đó Trên nước thuyền sắt ư."
+    },
+    {
+      "block_id": "bcs_d16b_cusi_congai",
+      "anchor_id": "d16b_cusi_congai",
+      "volume": 1,
+      "pages": "Vi:24|Zh:7-8",
+      "han_indices": [
+        0
+      ],
+      "viet_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "type": "1-4",
+      "han": "居士一日在茅廬裡坐，驀忽云：「難難難，十碩油麻樹上攤。」",
+      "viet": "Cư sĩ một hôm ngồi trong lều cỏ bỗng nói: -Khó! Khó! Khó. Mười tạ dầu mè trên đầu nước."
+    },
+    {
+      "block_id": "bcs_d16b_cusi_congai",
+      "anchor_id": "d16b_cusi_congai",
+      "volume": 1,
+      "pages": "Vi:24|Zh:7-8",
+      "han_indices": [
+        1
+      ],
+      "viet_indices": [
+        4,
+        5,
+        6
+      ],
+      "type": "1-3",
+      "han": "龐婆云：「易易易，如下眠床脚踏地。」",
+      "viet": "Bà Bàng đáp lời: -Dễ! Dễ! Dễ! như chân rời giường chạm mặt đất."
+    },
+    {
+      "block_id": "bcs_d16b_cusi_congai",
+      "anchor_id": "d16b_cusi_congai",
+      "volume": 1,
+      "pages": "Vi:24|Zh:7-8",
+      "han_indices": [
+        2
+      ],
+      "viet_indices": [
+        7
+      ],
+      "type": "1-1",
+      "han": "靈照云：「也不難，也不易，百草頭上祖師意。」",
+      "viet": "Linh Chiếu đáp: -Cũng chẳng khó, cũng chẳng dễ, trăm đầu ngọn cỏ ý tổ sư."
+    },
+    {
+      "block_id": "bcs_d16b_cusi_congai",
+      "anchor_id": "d16b_cusi_congai",
+      "volume": 1,
+      "pages": "Vi:24|Zh:7-8",
+      "han_indices": [
+        3
+      ],
+      "viet_indices": [
+        8
+      ],
+      "type": "1-1",
+      "han": "元和中，居士北遊襄漢，隨處而居。",
+      "viet": "Năm Nguyên Hòa (806-820) Cư sĩ Bắc du tới Nhương Hán."
+    },
+    {
+      "block_id": "bcs_d16b_cusi_congai",
+      "anchor_id": "d16b_cusi_congai",
+      "volume": 1,
+      "pages": "Vi:24|Zh:7-8",
+      "han_indices": [
+        4
+      ],
+      "viet_indices": [
+        9
+      ],
+      "type": "1-1",
+      "han": "有女靈照，常鬻竹漉籬以供朝夕。",
+      "viet": "Linh Chiếu bán giỏ tre để mưu sinh bữa sáng chiều."
+    },
+    {
+      "block_id": "bcs_d16b_cusi_congai",
+      "anchor_id": "d16b_cusi_congai",
+      "volume": 1,
+      "pages": "Vi:24|Zh:7-8",
+      "han_indices": [
+        5,
+        6
+      ],
+      "viet_indices": [
+        10
+      ],
+      "type": "2-1",
+      "han": "居士一日坐次，問靈照曰：「古人道：『明明百草頭，明明祖師意。』如何會？」",
+      "viet": "Một ngày kia, cư sĩ hỏi Linh Chiếu: -Cổ nhân nói: “Sáng sáng trăm đầu cỏ Sáng sáng ý tổ sư” Con hiểu thế nào?"
+    },
+    {
+      "block_id": "bcs_d16b_cusi_congai",
+      "anchor_id": "d16b_cusi_congai",
+      "volume": 1,
+      "pages": "Vi:24|Zh:7-8",
+      "han_indices": [
+        7
+      ],
+      "viet_indices": [
+        11
+      ],
+      "type": "1-1",
+      "han": "照曰：「老老大大作這箇語話。」",
+      "viet": "-Lão lão già đầu còn nói thế?"
+    },
+    {
+      "block_id": "bcs_d16b_cusi_congai",
+      "anchor_id": "d16b_cusi_congai",
+      "volume": 1,
+      "pages": "Vi:24|Zh:7-8",
+      "han_indices": [
+        8
+      ],
+      "viet_indices": [
+        12
+      ],
+      "type": "1-1",
+      "han": "士曰：「你作麼生？」",
+      "viet": "-Vậy con hiểu cách nào?"
+    },
+    {
+      "block_id": "bcs_d16b_cusi_congai",
+      "anchor_id": "d16b_cusi_congai",
+      "volume": 1,
+      "pages": "Vi:24|Zh:7-8",
+      "han_indices": [
+        9
+      ],
+      "viet_indices": [
+        13
+      ],
+      "type": "1-1",
+      "han": "照曰：「明明百草頭，明明祖師意。」",
+      "viet": "-Sáng sáng trăm đầu cỏ Sáng sáng ý tổ sư."
+    },
+    {
+      "block_id": "bcs_d16b_cusi_congai",
+      "anchor_id": "d16b_cusi_congai",
+      "volume": 1,
+      "pages": "Vi:24|Zh:7-8",
+      "han_indices": [
+        10
+      ],
+      "viet_indices": [
+        14
+      ],
+      "type": "1-1",
+      "han": "士乃笑。",
+      "viet": "Cư sĩ cười lớn."
+    },
+    {
+      "block_id": "bcs_d16b_cusi_congai",
+      "anchor_id": "d16b_cusi_congai",
+      "volume": 1,
+      "pages": "Vi:24|Zh:7-8",
+      "han_indices": [
+        11
+      ],
+      "viet_indices": [
+        15
+      ],
+      "type": "1-1",
+      "han": "居士因賣漉籬，下橋喫撲。",
+      "viet": "Bàng cư sĩ bán giỏ tre, xuống cầu và bị ngã."
+    },
+    {
+      "block_id": "bcs_d16b_cusi_congai",
+      "anchor_id": "d16b_cusi_congai",
+      "volume": 1,
+      "pages": "Vi:24|Zh:7-8",
+      "han_indices": [
+        12
+      ],
+      "viet_indices": [
+        16
+      ],
+      "type": "1-1",
+      "han": "靈照見，亦去爺邊倒。",
+      "viet": "Linh Chiếu nhìn thấy chạy lại, nằm xuống một bên cư sĩ."
+    },
+    {
+      "block_id": "bcs_d16b_cusi_congai",
+      "anchor_id": "d16b_cusi_congai",
+      "volume": 1,
+      "pages": "Vi:24|Zh:7-8",
+      "han_indices": [
+        13
+      ],
+      "viet_indices": [
+        17
+      ],
+      "type": "1-1",
+      "han": "士曰：「汝作什麼？」",
+      "viet": "-Con định làm gì?"
+    },
+    {
+      "block_id": "bcs_d16b_cusi_congai",
+      "anchor_id": "d16b_cusi_congai",
+      "volume": 1,
+      "pages": "Vi:24|Zh:7-8",
+      "han_indices": [
+        14
+      ],
+      "viet_indices": [
+        18,
+        19
+      ],
+      "type": "1-2",
+      "han": "照曰：「見爺倒地，某甲相扶。」",
+      "viet": "-Thấy tía ngã, con đến giúp. -May là chẳng có ai nhìn."
+    },
+    {
+      "block_id": "bcs_d16c_cusimat",
+      "anchor_id": "d16c_cusimat",
+      "volume": 1,
+      "pages": "Vi:24|Zh:8",
+      "han_indices": [
+        0
+      ],
+      "viet_indices": [
+        0
+      ],
+      "type": "1-1",
+      "han": "居士將入滅，謂靈照曰：「視日早晚及午以報。」",
+      "viet": "Cư sĩ sắp mất bảo Linh Chiếu: -Con ra xem mặt trời lên tới đâu."
+    },
+    {
+      "block_id": "bcs_d16c_cusimat",
+      "anchor_id": "d16c_cusimat",
+      "volume": 1,
+      "pages": "Vi:24|Zh:8",
+      "han_indices": [],
+      "viet_indices": [
+        1
+      ],
+      "type": "0-1",
+      "han": "",
+      "viet": "Nếu là chính ngọ thì báo cho ta biết."
+    },
+    {
+      "block_id": "bcs_d16c_cusimat",
+      "anchor_id": "d16c_cusimat",
+      "volume": 1,
+      "pages": "Vi:24|Zh:8",
+      "han_indices": [
+        1
+      ],
+      "viet_indices": [
+        2
+      ],
+      "type": "1-1",
+      "han": "照遽報：「日中矣，而有蝕也。」",
+      "viet": "Linh Chiếu ra xem rồi vào thưa: -Mặt trời đã chính ngọ, nhưng có nguyệt thực."
+    },
+    {
+      "block_id": "bcs_d16c_cusimat",
+      "anchor_id": "d16c_cusimat",
+      "volume": 1,
+      "pages": "Vi:24|Zh:8",
+      "han_indices": [
+        2,
+        3
+      ],
+      "viet_indices": [
+        3
+      ],
+      "type": "2-1",
+      "han": "士出戶觀次，照即登父座，合掌坐亡。士笑曰：「我女鋒捷矣。」",
+      "viet": "Ông tự ra xem thì chả có gì cả, nhưng Linh Chiếu ngồi vào chỗ ông và đã mất rồi. ông bảo: -Con ta lanh lợi thật!"
+    },
+    {
+      "block_id": "bcs_d16c_cusimat",
+      "anchor_id": "d16c_cusimat",
+      "volume": 1,
+      "pages": "Vi:24|Zh:8",
+      "han_indices": [
+        4
+      ],
+      "viet_indices": [
+        4
+      ],
+      "type": "1-1",
+      "han": "于是更延七日。",
+      "viet": "Ông lùi lại 7 ngày."
+    },
+    {
+      "block_id": "bcs_d16c_cusimat",
+      "anchor_id": "d16c_cusimat",
+      "volume": 1,
+      "pages": "Vi:24|Zh:8",
+      "han_indices": [
+        5
+      ],
+      "viet_indices": [
+        5
+      ],
+      "type": "1-1",
+      "han": "州牧于頔問疾，士謂之曰：「但願空諸所有，慎勿實諸所無。",
+      "viet": "Vu công đến thăm bệnh, ông nói: -Tất cả đều là không."
+    },
+    {
+      "block_id": "bcs_d16c_cusimat",
+      "anchor_id": "d16c_cusimat",
+      "volume": 1,
+      "pages": "Vi:24|Zh:8",
+      "han_indices": [
+        6
+      ],
+      "viet_indices": [
+        6
+      ],
+      "type": "1-1",
+      "han": "好住世間，皆如影響。」",
+      "viet": "Tất cả các vật đều như bóng theo hình."
+    },
+    {
+      "block_id": "bcs_d16c_cusimat",
+      "anchor_id": "d16c_cusimat",
+      "volume": 1,
+      "pages": "Vi:24|Zh:8",
+      "han_indices": [
+        7
+      ],
+      "viet_indices": [
+        7
+      ],
+      "type": "1-1",
+      "han": "言訖，枕于公膝而化。",
+      "viet": "Ông gối đầu lên gối Vu công mà mất."
+    },
+    {
+      "block_id": "bcs_d16c_cusimat",
+      "anchor_id": "d16c_cusimat",
+      "volume": 1,
+      "pages": "Vi:24|Zh:8",
+      "han_indices": [
+        8
+      ],
+      "viet_indices": [
+        8
+      ],
+      "type": "1-1",
+      "han": "遺命焚棄江。",
+      "viet": "Theo lời dặn tro cốt ông sẽ được rải trên sông hồ."
+    },
+    {
+      "block_id": "bcs_d16c_cusimat",
+      "anchor_id": "d16c_cusimat",
+      "volume": 1,
+      "pages": "Vi:24|Zh:8",
+      "han_indices": [
+        9
+      ],
+      "viet_indices": [
+        9
+      ],
+      "type": "1-1",
+      "han": "緇白傷悼，謂禪師龐居士，即毗耶淨名矣。",
+      "viet": "Sư vãi và cư sĩ đều khóc ông, và nhà Thiền coi ông là Duy Ma Cật của Phật giáo Trung Hoa."
+    },
+    {
+      "block_id": "bcs_d16c_cusimat",
+      "anchor_id": "d16c_cusimat",
+      "volume": 1,
+      "pages": "Vi:24|Zh:8",
+      "han_indices": [
+        10
+      ],
+      "viet_indices": [
+        10
+      ],
+      "type": "1-1",
+      "han": "有詩偈三百餘篇傳於世。",
+      "viet": "Ông để lại cho người đời 300 bài kệ."
+    },
+    {
+      "block_id": "bcs_d17_cu1_mato",
+      "anchor_id": "d17_cu1_mato",
+      "volume": 1,
+      "pages": "Vi:25-26|Zh:29",
+      "han_indices": [
+        0,
+        1
+      ],
+      "viet_indices": [
+        0,
+        1
+      ],
+      "type": "2-2",
+      "han": "舉：「居士問馬大師：『不與萬法為侶者是什麼人？』大師云：『待汝一口吸盡西江水，却向汝道。』」",
+      "viet": "Cư sĩ hỏi Mã Đại sư: -Người không cùng vạn pháp làm bạn là ai? -Đợi ông hớp một ngụm cạn hết nước sông Tây Giang tôi sẽ bảo."
+    },
+    {
+      "block_id": "bcs_d17_cu2_nguongson",
+      "anchor_id": "d17_cu2_nguongson",
+      "volume": 1,
+      "pages": "Vi:27|Zh:29",
+      "han_indices": [
+        0
+      ],
+      "viet_indices": [
+        0
+      ],
+      "type": "1-1",
+      "han": "舉：「居士問仰山：『久嚮仰山，到來為什麼却覆？』",
+      "viet": "Cư sĩ hỏi Ngưỡng Sơn: -Nghe tiếng đã lâu, tới nơi chỉ thấy phủ phục."
+    },
+    {
+      "block_id": "bcs_d17_cu2_nguongson",
+      "anchor_id": "d17_cu2_nguongson",
+      "volume": 1,
+      "pages": "Vi:27|Zh:29",
+      "han_indices": [
+        1
+      ],
+      "viet_indices": [
+        1,
+        2
+      ],
+      "type": "1-2",
+      "han": "仰山竪起拂子，居士云：『恰是。』",
+      "viet": "Ngưỡng Sơn giơ phất tử lên -Đúng đó."
+    },
+    {
+      "block_id": "bcs_d17_cu2_nguongson",
+      "anchor_id": "d17_cu2_nguongson",
+      "volume": 1,
+      "pages": "Vi:27|Zh:29",
+      "han_indices": [
+        2,
+        3
+      ],
+      "viet_indices": [
+        3
+      ],
+      "type": "2-1",
+      "han": "仰山云：『是仰？是覆？』",
+      "viet": "-Là ngưỡng hay là phủ?"
+    },
+    {
+      "block_id": "bcs_d17_cu2_nguongson",
+      "anchor_id": "d17_cu2_nguongson",
+      "volume": 1,
+      "pages": "Vi:27|Zh:29",
+      "han_indices": [
+        4,
+        5
+      ],
+      "viet_indices": [
+        4,
+        5
+      ],
+      "type": "2-2",
+      "han": "居士拍露柱一下，云：『雖無人見，露柱與我證明。』仰山擲下拂子，云：『一任舉似諸方。』」",
+      "viet": "Cư sĩ đánh lộ trụ một cái nói: Tuy không người tham viếng nhưng cùng lộ trụ chứng minh. Ngưỡng Sơn vất phất tử đi nói: -Muốn kể ai nghe cũng được."
+    }
+  ],
+  "scope": "full",
+  "num_blocks": 27,
+  "block_types": [
+    "dialogue"
+  ]
+}
