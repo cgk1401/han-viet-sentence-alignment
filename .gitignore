@@ -1,3 +1,6 @@
 00_docs
 t.txt
 notes_BangCuSiNguLuc.md
+
+*.pyc
+__pycache__/
