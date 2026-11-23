@@ -14,11 +14,24 @@ Xuất kết quả ra data_processed/04_sentences/:
 """
 
 import re
+import sys
 import json
 import time
 import argparse
 from pathlib import Path
 from typing import List, Dict, Any
+
+
+BOOK_SEGMENT_PROFILES: Dict[str, Dict[str, str]] = {
+    "bachtruong": {
+        "default_input_dir": "data_processed/03_sections",
+        "default_output_dir": "data_processed/04_sentences",
+    },
+    "bangcusi": {
+        "default_input_dir": "data_processed_bangcusi/03_sections",
+        "default_output_dir": "data_processed_bangcusi/04_sentences",
+    },
+}
 
 
 _HAN_END_PUNCT = set("。！？；")
@@ -180,6 +193,48 @@ def segment_vietnamese_text(text: str) -> List[str]:
     return sents
 
 
+def segment_poem_lines(text: str) -> List[str]:
+    """
+    Tách văn bản thơ kệ theo từng dòng thơ không rỗng (mỗi dòng 1 đơn vị câu).
+    """
+    if not text:
+        return []
+    return [ln.strip() for ln in text.splitlines() if ln.strip()]
+
+
+def segment_dialogue_vietnamese(text: str) -> List[str]:
+    """
+    Tách văn bản đối thoại tiếng Việt: giữ nguyên ranh giới lượt thoại bắt đầu
+    bằng '-' hoặc '1. -', rồi tách câu tự nhiên bên trong mỗi lượt thoại.
+    """
+    if not text:
+        return []
+
+    turns: List[str] = []
+    cur_turn: List[str] = []
+
+    def _flush_turn() -> None:
+        if cur_turn:
+            turns.append(" ".join(cur_turn))
+            cur_turn.clear()
+
+    for line in text.splitlines():
+        s = line.strip()
+        if not s:
+            _flush_turn()
+            continue
+        if cur_turn and re.match(r"^(?:-|(?:\d{1,2}\.\s*-))", s):
+            _flush_turn()
+        cur_turn.append(s)
+
+    _flush_turn()
+
+    sents: List[str] = []
+    for turn in turns:
+        sents.extend(segment_vietnamese_text(turn))
+    return sents
+
+
 def _audit_segmentation(han_sentences: List[Dict[str, Any]], viet_sentences: List[Dict[str, Any]]) -> None:
     """
     In báo cáo tự kiểm tra chất lượng tách câu (Gate Bước 4).
@@ -198,28 +253,39 @@ def _audit_segmentation(han_sentences: List[Dict[str, Any]], viet_sentences: Lis
         print(f"      * {s['block_id']}#{s['sentence_idx']} ({s['char_count']}c): {s['text'][:60]}...")
 
 
-def run_segmentation(input_dir: Path, output_dir: Path) -> None:
+def run_segmentation(input_dir: Path, output_dir: Path, book: str = "bachtruong") -> None:
     """
-    Thực thi Stage 4 trên q5_sections.json và q6_sections.json.
+    Thực thi Stage 4 theo bộ sách đã chọn.
     """
+    if book not in BOOK_SEGMENT_PROFILES:
+        raise ValueError(f"Book profile không hợp lệ: {book}. Chọn từ: {list(BOOK_SEGMENT_PROFILES)}")
+
     input_dir = Path(input_dir)
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
     start_time = time.time()
     print("=" * 70)
-    print("STAGE 4: PHÂN ĐOẠN CÂU HÁN & VIỆT (SENTENCE SEGMENTATION)")
+    print(f"STAGE 4: PHÂN ĐOẠN CÂU HÁN & VIỆT [book={book}]")
     print(f"Thư mục đầu vào: {input_dir}")
     print(f"Thư mục đầu ra:  {output_dir}")
     print("=" * 70)
 
     all_blocks: List[Dict[str, Any]] = []
-    for vol in [5, 6]:
-        json_path = input_dir / f"q{vol}_sections.json"
-        if json_path.exists():
+    if book == "bachtruong":
+        for vol in [5, 6]:
+            json_path = input_dir / f"q{vol}_sections.json"
+            if json_path.exists():
+                all_blocks.extend(json.loads(json_path.read_text(encoding="utf-8")))
+            else:
+                print(f"[!] Cảnh báo: Không tìm thấy {json_path}")
+    else:
+        section_files = sorted(input_dir.glob("*_sections.json"))
+        if not section_files:
+            print(f"[!] Cảnh báo: Không tìm thấy file *_sections.json trong {input_dir}")
+        for json_path in section_files:
+            print(f"[*] Nạp section blocks từ: {json_path.name}")
             all_blocks.extend(json.loads(json_path.read_text(encoding="utf-8")))
-        else:
-            print(f"[!] Cảnh báo: Không tìm thấy {json_path}")
 
     han_sentences: List[Dict[str, Any]] = []
     viet_sentences: List[Dict[str, Any]] = []
@@ -229,8 +295,18 @@ def run_segmentation(input_dir: Path, output_dir: Path) -> None:
         anchor_id = block["main_anchor"]
         vol = block["volume"]
         pages = block["pages"]
+        btype = block.get("block_type", "prose")
 
-        h_sents = segment_han_text(block.get("han_text", ""))
+        if btype == "poem":
+            h_sents = segment_poem_lines(block.get("han_text", ""))
+            v_sents = segment_poem_lines(block.get("viet_text", ""))
+        elif btype == "dialogue":
+            h_sents = segment_han_text(block.get("han_text", ""))
+            v_sents = segment_dialogue_vietnamese(block.get("viet_text", ""))
+        else:
+            h_sents = segment_han_text(block.get("han_text", ""))
+            v_sents = segment_vietnamese_text(block.get("viet_text", ""))
+
         for idx, s in enumerate(h_sents, 1):
             han_sentences.append({
                 "block_id": block_id,
@@ -242,7 +318,6 @@ def run_segmentation(input_dir: Path, output_dir: Path) -> None:
                 "char_count": len(s),
             })
 
-        v_sents = segment_vietnamese_text(block.get("viet_text", ""))
         for idx, s in enumerate(v_sents, 1):
             viet_sentences.append({
                 "block_id": block_id,
@@ -274,11 +349,24 @@ def run_segmentation(input_dir: Path, output_dir: Path) -> None:
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+
     parser = argparse.ArgumentParser(description="Phân đoạn câu Hán và Việt cho từng Section Block.")
-    parser.add_argument("--input_dir", type=str, default="data_processed/03_sections")
-    parser.add_argument("--output_dir", type=str, default="data_processed/04_sentences")
+    parser.add_argument(
+        "--book",
+        type=str,
+        choices=list(BOOK_SEGMENT_PROFILES.keys()),
+        default="bachtruong",
+        help="Chọn bộ sách cần xử lý (mặc định: bachtruong)",
+    )
+    parser.add_argument("--input_dir", type=str, default=None)
+    parser.add_argument("--output_dir", type=str, default=None)
     args = parser.parse_args()
-    run_segmentation(Path(args.input_dir), Path(args.output_dir))
+    profile = BOOK_SEGMENT_PROFILES[args.book]
+    input_dir = args.input_dir or profile["default_input_dir"]
+    output_dir = args.output_dir or profile["default_output_dir"]
+    run_segmentation(Path(input_dir), Path(output_dir), book=args.book)
 
 
 if __name__ == "__main__":
