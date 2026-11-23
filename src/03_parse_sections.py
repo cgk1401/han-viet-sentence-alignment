@@ -12,13 +12,28 @@ gom trọn các mốc Anchor CBETA con vào Section cha đồng bộ để bảo
 """
 
 import re
+import sys
 import json
 import time
+import difflib
 import argparse
 import unicodedata
+from collections import Counter, defaultdict
 from pathlib import Path
 from dataclasses import dataclass, asdict
 from typing import List, Dict, Any, Tuple, Optional
+
+
+BOOK_SECTION_PROFILES: Dict[str, Dict[str, str]] = {
+    "bachtruong": {
+        "default_input_dir": "data_processed/02_decoded_txt",
+        "default_output_dir": "data_processed/03_sections",
+    },
+    "bangcusi": {
+        "default_input_dir": "data_processed_bangcusi/02_decoded_txt",
+        "default_output_dir": "data_processed_bangcusi/03_sections",
+    },
+}
 
 
 ANCHOR_PATTERN = re.compile(r"(\[\d{4}[a-z]\d{2}\])")
@@ -292,21 +307,322 @@ def group_chunks_into_sections(chunks: List[Dict[str, Any]], volume: int) -> Lis
     return blocks
 
 
-def run_parsing(input_dir: Path, output_dir: Path) -> None:
-    """
-    Thực thi Stage 3 cho Quyển 5 và Quyển 6.
-    """
-    input_dir = Path(input_dir)
-    output_dir = Path(output_dir)
-    output_dir.mkdir(parents=True, exist_ok=True)
+def _is_cjk_char_ext(ch: str) -> bool:
+    code = ord(ch)
+    return (
+        (0x4E00 <= code <= 0x9FFF)
+        or (0x3400 <= code <= 0x4DBF)
+        or (0xF900 <= code <= 0xFAFF)
+    )
 
-    start_time = time.time()
-    print("=" * 70)
-    print("STAGE 3: BÓC TÁCH SECTION TRIPLET & KHÓA ANCHOR CBETA")
-    print(f"Thư mục đầu vào: {input_dir}")
-    print(f"Thư mục đầu ra:  {output_dir}")
-    print("=" * 70)
 
+def _is_cjk_line_bangcusi(line: str) -> bool:
+    s = line.strip()
+    if not s:
+        return False
+    cjk = sum(1 for ch in s if _is_cjk_char_ext(ch))
+    return cjk > len(s) * 0.3
+
+
+def _extract_page_aware_lines(text: str) -> List[Tuple[int, str]]:
+    """
+    Chuyển văn bản có banner '=== TRANG X ===' thành danh sách (page_num, line_text)
+    để vừa loại banner khỏi nội dung vừa truy vết chính xác trang bắt đầu–kết thúc.
+    """
+    out: List[Tuple[int, str]] = []
+    current_page = 1
+    for line in text.splitlines():
+        s = line.strip()
+        m_page = PAGE_BANNER_PATTERN.match(s)
+        if m_page:
+            current_page = int(m_page.group(1))
+            continue
+        out.append((current_page, s))
+    return out
+
+
+def _format_pages(pages: List[int]) -> str:
+    if not pages:
+        return "1"
+    min_p, max_p = min(pages), max(pages)
+    return str(min_p) if min_p == max_p else f"{min_p}-{max_p}"
+
+
+def _split_poem_triplet(
+    lines_with_pages: List[Tuple[int, str]],
+    stop_at_cu: bool = False,
+) -> Tuple[List[str], List[str], List[str], str]:
+    """
+    Tách một block thơ kệ thành (han_lines, phienam_lines, viet_lines, pages_str).
+    Nếu stop_at_cu=True (dùng cho mục 17. Lịch Đại Tản Văn), dừng thu thập vế Việt
+    ngay khi gặp đoạn văn xuôi bắt đầu bằng 'Cử:'.
+    """
+    han_lines: List[str] = []
+    phienam_lines: List[str] = []
+    viet_lines: List[str] = []
+    used_pages: List[int] = []
+    in_dich = False
+
+    for pno, s in lines_with_pages:
+        if not s:
+            continue
+        if s == "---o0o---":
+            if in_dich:
+                break
+            continue
+        if stop_at_cu and re.match(r"^Cử\s*[:：]\s*$", s, re.IGNORECASE):
+            break
+        if re.match(r"^Dịch\s*[:：]\s*$", s, re.IGNORECASE):
+            in_dich = True
+            continue
+
+        used_pages.append(pno)
+        if not in_dich:
+            if _is_cjk_line_bangcusi(s):
+                han_lines.append(normalize_cjk_compat(s))
+            else:
+                phienam_lines.append(s)
+        else:
+            viet_lines.append(s)
+
+    return han_lines, phienam_lines, viet_lines, _format_pages(used_pages)
+
+
+def parse_bangcusi_stream_a(vi_decoded_text: str) -> List[Dict[str, Any]]:
+    """
+    Luồng A cho Bàng Cư Sĩ Ngữ Lục: bóc tách trực tiếp từ vi_decoded.txt toàn bộ
+    6 bài thơ trong '17. Lịch Đại Tản Văn' và 172 bài trong 'Những Bài Kệ Của Bàng Uẩn'.
+    """
+    all_lines = _extract_page_aware_lines(vi_decoded_text)
+
+    s17_idx: Optional[int] = None
+    ke_idx: Optional[int] = None
+    for idx, (_, s) in enumerate(all_lines):
+        if s17_idx is None and re.match(r"^17\.\s*Lịch Đại Tản Văn\b", s):
+            s17_idx = idx
+        elif ke_idx is None and re.match(r"^Những Bài Kệ Của Bàng Uẩn\b", s):
+            ke_idx = idx
+
+    if s17_idx is None or ke_idx is None or s17_idx >= ke_idx:
+        raise ValueError("Không tìm thấy ranh giới '17. Lịch Đại Tản Văn' và 'Những Bài Kệ Của Bàng Uẩn'.")
+
+    blocks: List[Dict[str, Any]] = []
+
+    # 1. Bóc tách 6 bài thơ trong mục 17. Lịch Đại Tản Văn
+    s17_lines = all_lines[s17_idx + 1 : ke_idx]
+    s17_starts: List[Tuple[int, int, str]] = []
+    for rel_i, (_, s) in enumerate(s17_lines):
+        m = re.match(r"^([1-6])\s*(?:\.\s*-?|-)\s*(.+)$", s)
+        if m:
+            s17_starts.append((rel_i, int(m.group(1)), m.group(2).strip()))
+
+    for idx_pos, (start_i, num, author_title) in enumerate(s17_starts):
+        end_i = s17_starts[idx_pos + 1][0] if idx_pos + 1 < len(s17_starts) else len(s17_lines)
+        sub_lines = s17_lines[start_i + 1 : end_i]
+        han_lines, pa_lines, vi_lines, pages_str = _split_poem_triplet(sub_lines, stop_at_cu=True)
+        anchor = f"s17_{num:02d}"
+        blocks.append({
+            "block_id": f"bcs_{anchor}",
+            "main_anchor": anchor,
+            "sub_anchors": [anchor],
+            "volume": 3,
+            "pages": pages_str,
+            "block_type": "poem",
+            "title_han": "",
+            "title_phienam": "",
+            "title_viet": f"17.{num} {author_title}",
+            "han_text": "\n".join(han_lines),
+            "phienam_text": "\n".join(pa_lines),
+            "viet_text": "\n".join(vi_lines),
+            "han_line_count": len(han_lines),
+            "viet_line_count": len(vi_lines),
+            "line_matched": len(han_lines) == len(vi_lines),
+        })
+
+    # 2. Bóc tách 172 bài kệ trong Những Bài Kệ Của Bàng Uẩn
+    ke_lines = all_lines[ke_idx + 1 :]
+    ke_starts: List[Tuple[int, int]] = []
+    for rel_i, (_, s) in enumerate(ke_lines):
+        m = re.match(r"^Bài\s+[Ss]ố\s+(\d+)\s*$", s)
+        if m:
+            ke_starts.append((rel_i, int(m.group(1))))
+
+    for idx_pos, (start_i, num) in enumerate(ke_starts):
+        end_i = ke_starts[idx_pos + 1][0] if idx_pos + 1 < len(ke_starts) else len(ke_lines)
+        sub_lines = ke_lines[start_i + 1 : end_i]
+        han_lines, pa_lines, vi_lines, pages_str = _split_poem_triplet(sub_lines, stop_at_cu=False)
+        anchor = f"ke_{num:03d}"
+        blocks.append({
+            "block_id": f"bcs_{anchor}",
+            "main_anchor": anchor,
+            "sub_anchors": [anchor],
+            "volume": 2,
+            "pages": pages_str,
+            "block_type": "poem",
+            "title_han": "",
+            "title_phienam": "",
+            "title_viet": f"Bài số {num:02d}",
+            "han_text": "\n".join(han_lines),
+            "phienam_text": "\n".join(pa_lines),
+            "viet_text": "\n".join(vi_lines),
+            "han_line_count": len(han_lines),
+            "viet_line_count": len(vi_lines),
+            "line_matched": len(han_lines) == len(vi_lines),
+        })
+
+    return blocks
+
+
+def build_han_diff_warnings(
+    poem_blocks: List[Dict[str, Any]],
+    zh_decoded_text: str,
+) -> Dict[str, Any]:
+    """
+    Đối chiếu tự động chữ Hán trong các block thơ kệ của bản Vi với zh_decoded.txt
+    bằng n-gram voting + difflib.SequenceMatcher. Chỉ xuất log cảnh báo dị bản /
+    nghi gõ nhầm, tuyệt đối không chỉnh sửa text trong poem_blocks.
+    """
+    zh_lines = [s for _, s in _extract_page_aware_lines(zh_decoded_text)]
+    zh_chars: List[str] = []
+    zh_end_punct: List[bool] = []
+    for line in zh_lines:
+        for ch in line:
+            if _is_cjk_char_ext(ch):
+                zh_chars.append(ch)
+                zh_end_punct.append(False)
+            elif ch in "。！？" and zh_end_punct:
+                zh_end_punct[-1] = True
+    zh_cjk = "".join(zh_chars)
+
+    ngram_size = 5
+    ngram_index: Dict[str, List[int]] = defaultdict(list)
+    for i in range(max(0, len(zh_cjk) - ngram_size + 1)):
+        ngram_index[zh_cjk[i : i + ngram_size]].append(i)
+
+    exact_match_count = 0
+    diff_count = 0
+    not_found_count = 0
+    warnings: List[Dict[str, Any]] = []
+
+    for blk in poem_blocks:
+        vi_cjk = "".join(ch for ch in blk["han_text"] if _is_cjk_char_ext(ch))
+        if len(vi_cjk) < ngram_size:
+            not_found_count += 1
+            warnings.append({
+                "block_id": blk["block_id"],
+                "title": blk["title_viet"],
+                "pages": blk["pages"],
+                "status": "not_found_in_zh",
+                "similarity": 0.0,
+                "vi_han": vi_cjk,
+                "zh_han": "",
+                "diffs": [],
+            })
+            continue
+
+        votes: Counter = Counter()
+        for i in range(len(vi_cjk) - ngram_size + 1):
+            gram = vi_cjk[i : i + ngram_size]
+            for pos in ngram_index.get(gram, ()):
+                votes[pos - i] += 1
+
+        if not votes:
+            not_found_count += 1
+            warnings.append({
+                "block_id": blk["block_id"],
+                "title": blk["title_viet"],
+                "pages": blk["pages"],
+                "status": "not_found_in_zh",
+                "similarity": 0.0,
+                "vi_han": vi_cjk,
+                "zh_han": "",
+                "diffs": [],
+            })
+            continue
+
+        best_ratio = -1.0
+        best_zh_span = ""
+        best_sm: Optional[difflib.SequenceMatcher] = None
+        L = len(vi_cjk)
+
+        for est_start, _ in votes.most_common(5):
+            win_start = max(0, est_start - 15)
+            win_end = min(len(zh_cjk), est_start + L + 15)
+            window = zh_cjk[win_start:win_end]
+
+            sm_win = difflib.SequenceMatcher(None, vi_cjk, window, autojunk=False)
+            mblocks = [mb for mb in sm_win.get_matching_blocks() if mb.size > 0]
+            if not mblocks:
+                continue
+
+            first_mb, last_mb = mblocks[0], mblocks[-1]
+            span_start = max(0, first_mb.b - first_mb.a)
+            span_end = min(len(window), (last_mb.b + last_mb.size) + (L - (last_mb.a + last_mb.size)))
+            abs_start = win_start + span_start
+            abs_end = win_start + span_end
+            if abs_end > 0 and abs_end < len(zh_cjk) and not zh_end_punct[abs_end - 1]:
+                for k in range(abs_end, min(len(zh_cjk), abs_end + 5)):
+                    if zh_end_punct[k]:
+                        abs_end = k + 1
+                        break
+            zh_span = zh_cjk[abs_start:abs_end]
+
+            sm_exact = difflib.SequenceMatcher(None, vi_cjk, zh_span, autojunk=False)
+            ratio = sm_exact.ratio()
+            if ratio > best_ratio:
+                best_ratio = ratio
+                best_zh_span = zh_span
+                best_sm = sm_exact
+
+        if best_ratio < 0.70 or best_sm is None:
+            not_found_count += 1
+            warnings.append({
+                "block_id": blk["block_id"],
+                "title": blk["title_viet"],
+                "pages": blk["pages"],
+                "status": "not_found_in_zh",
+                "similarity": round(max(best_ratio, 0.0), 4),
+                "vi_han": vi_cjk,
+                "zh_han": best_zh_span,
+                "diffs": [],
+            })
+        elif vi_cjk == best_zh_span:
+            exact_match_count += 1
+        else:
+            diff_count += 1
+            diffs = [
+                {
+                    "op": tag,
+                    "vi_pos": [i1, i2],
+                    "vi_sub": vi_cjk[i1:i2],
+                    "zh_pos": [j1, j2],
+                    "zh_sub": best_zh_span[j1:j2],
+                }
+                for tag, i1, i2, j1, j2 in best_sm.get_opcodes()
+                if tag != "equal"
+            ]
+            warnings.append({
+                "block_id": blk["block_id"],
+                "title": blk["title_viet"],
+                "pages": blk["pages"],
+                "status": "diff",
+                "similarity": round(best_ratio, 4),
+                "vi_han": vi_cjk,
+                "zh_han": best_zh_span,
+                "diffs": diffs,
+            })
+
+    return {
+        "total_poems": len(poem_blocks),
+        "exact_match_count": exact_match_count,
+        "diff_count": diff_count,
+        "not_found_count": not_found_count,
+        "warning_count": len(warnings),
+        "warnings": warnings,
+    }
+
+
+def _run_bachtruong_parsing(input_dir: Path, output_dir: Path) -> None:
     all_blocks: List[SectionBlock] = []
 
     for vol in [5, 6]:
@@ -346,19 +662,120 @@ def run_parsing(input_dir: Path, output_dir: Path) -> None:
     (output_dir / "phienam_bridge.txt").write_text("\n".join(pa_out), encoding="utf-8")
     (output_dir / "viet_dich.txt").write_text("\n".join(vi_out), encoding="utf-8")
 
-    elapsed = time.time() - start_time
-    print(f"\n[✓] Hoàn thành Stage 3 trong {elapsed:.2f}s (Tổng {len(all_blocks)} Section Blocks)")
+    print(f"\n[✓] Tổng {len(all_blocks)} Section Blocks")
     print(f"    - {output_dir / 'han_full.txt'}")
     print(f"    - {output_dir / 'phienam_bridge.txt'}")
     print(f"    - {output_dir / 'viet_dich.txt'}")
 
 
+def _run_bangcusi_parsing(input_dir: Path, output_dir: Path) -> None:
+    vi_path = input_dir / "vi_decoded.txt"
+    zh_path = input_dir / "zh_decoded.txt"
+    if not vi_path.exists():
+        raise FileNotFoundError(f"Không tìm thấy file {vi_path}")
+
+    vi_text = vi_path.read_text(encoding="utf-8")
+    poem_blocks = parse_bangcusi_stream_a(vi_text)
+
+    json_path = output_dir / "poems_sections.json"
+    json_path.write_text(
+        json.dumps(poem_blocks, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+
+    han_out, pa_out, vi_out = [], [], []
+    for b in poem_blocks:
+        han_out.append(f"### [{b['main_anchor']}] {b['title_viet']} (tr.{b['pages']})\n{b['han_text']}\n")
+        pa_out.append(f"### [{b['main_anchor']}] {b['title_viet']} (tr.{b['pages']})\n{b['phienam_text']}\n")
+        vi_out.append(f"### [{b['main_anchor']}] {b['title_viet']} (tr.{b['pages']})\n{b['viet_text']}\n")
+
+    (output_dir / "han_full.txt").write_text("\n".join(han_out), encoding="utf-8")
+    (output_dir / "phienam_bridge.txt").write_text("\n".join(pa_out), encoding="utf-8")
+    (output_dir / "viet_dich.txt").write_text("\n".join(vi_out), encoding="utf-8")
+
+    s17_count = sum(1 for b in poem_blocks if b["main_anchor"].startswith("s17_"))
+    ke_count = sum(1 for b in poem_blocks if b["main_anchor"].startswith("ke_"))
+    matched_blocks = [b for b in poem_blocks if b["line_matched"]]
+    mismatched_blocks = [b for b in poem_blocks if not b["line_matched"]]
+    empty_h = sum(1 for b in poem_blocks if not b["han_text"])
+    empty_p = sum(1 for b in poem_blocks if not b["phienam_text"])
+    empty_v = sum(1 for b in poem_blocks if not b["viet_text"])
+
+    print(f"\n[*] Luồng A (Bàng Cư Sĩ): {len(poem_blocks)} block thơ ({s17_count} mục 17 + {ke_count} bài kệ)")
+    print(f"    - Thiếu vế: Hán={empty_h}, Phiên âm={empty_p}, Việt={empty_v}")
+    print(
+        f"    - Khớp dòng 1-1: {len(matched_blocks)}/{len(poem_blocks)} bài "
+        f"({sum(b['han_line_count'] for b in matched_blocks):,} dòng)"
+    )
+    print(
+        f"    - Lệch số dòng:  {len(mismatched_blocks)} bài -> "
+        f"{[(b['block_id'], b['han_line_count'], b['viet_line_count']) for b in mismatched_blocks]}"
+    )
+    print(f"    -> Đã xuất: {json_path}")
+    print(f"    -> {output_dir / 'han_full.txt'}")
+    print(f"    -> {output_dir / 'phienam_bridge.txt'}")
+    print(f"    -> {output_dir / 'viet_dich.txt'}")
+
+    if zh_path.exists():
+        zh_text = zh_path.read_text(encoding="utf-8")
+        diff_report = build_han_diff_warnings(poem_blocks, zh_text)
+        diff_path = output_dir / "han_diff_warnings.json"
+        diff_path.write_text(json.dumps(diff_report, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(
+            f"\n[*] Đối chiếu chữ Hán Vi vs Zh (chỉ xuất log kiểm tra, không sửa text): "
+            f"khớp 100%={diff_report['exact_match_count']}, "
+            f"có khác biệt={diff_report['diff_count']}, "
+            f"không tìm thấy ở Zh={diff_report['not_found_count']}"
+        )
+        print(f"    -> Đã xuất log: {diff_path}")
+
+
+def run_parsing(input_dir: Path, output_dir: Path, book: str = "bachtruong") -> None:
+    """
+    Thực thi Stage 3 theo bộ sách đã chọn.
+    """
+    if book not in BOOK_SECTION_PROFILES:
+        raise ValueError(f"Book profile không hợp lệ: {book}. Chọn từ: {list(BOOK_SECTION_PROFILES)}")
+
+    input_dir = Path(input_dir)
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    start_time = time.time()
+    print("=" * 70)
+    print(f"STAGE 3: BÓC TÁCH SECTION BLOCKS [book={book}]")
+    print(f"Thư mục đầu vào: {input_dir}")
+    print(f"Thư mục đầu ra:  {output_dir}")
+    print("=" * 70)
+
+    if book == "bachtruong":
+        _run_bachtruong_parsing(input_dir, output_dir)
+    else:
+        _run_bangcusi_parsing(input_dir, output_dir)
+
+    elapsed = time.time() - start_time
+    print(f"\n[✓] Hoàn thành Stage 3 trong {elapsed:.2f}s")
+
+
 def main():
-    parser = argparse.ArgumentParser(description="Bóc tách cấu trúc Section Triplet theo Anchor CBETA.")
-    parser.add_argument("--input_dir", type=str, default="data_processed/02_decoded_txt")
-    parser.add_argument("--output_dir", type=str, default="data_processed/03_sections")
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+
+    parser = argparse.ArgumentParser(description="Bóc tách cấu trúc Section Block theo bộ sách.")
+    parser.add_argument(
+        "--book",
+        type=str,
+        choices=list(BOOK_SECTION_PROFILES.keys()),
+        default="bachtruong",
+        help="Chọn bộ sách cần xử lý (mặc định: bachtruong)",
+    )
+    parser.add_argument("--input_dir", type=str, default=None)
+    parser.add_argument("--output_dir", type=str, default=None)
     args = parser.parse_args()
-    run_parsing(Path(args.input_dir), Path(args.output_dir))
+    profile = BOOK_SECTION_PROFILES[args.book]
+    input_dir = args.input_dir or profile["default_input_dir"]
+    output_dir = args.output_dir or profile["default_output_dir"]
+    run_parsing(Path(input_dir), Path(output_dir), book=args.book)
 
 
 if __name__ == "__main__":
