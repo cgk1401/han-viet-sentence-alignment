@@ -1,0 +1,279 @@
+{
+  "total_dialogue_blocks": 27,
+  "zh_vol1_total_cjk": 4609,
+  "zh_vol1_covered_cjk": 4557,
+  "zh_vol1_coverage_pct": 98.87,
+  "ratio_audit": {
+    "q1": 0.873,
+    "median": 0.959,
+    "q3": 1.058,
+    "iqr": 0.185,
+    "lower_bound": 0.596,
+    "upper_bound": 1.336,
+    "anomaly_count": 2,
+    "anomalies": [
+      {
+        "block_id": "bcs_d00_tieutruyen",
+        "title_viet": "Tiểu truyện mở đầu",
+        "pages": "Vi:6|Zh:1-7",
+        "han_char_count": 55,
+        "viet_word_count": 79,
+        "vi_han_ratio": 1.436,
+        "direction": "too_high"
+      },
+      {
+        "block_id": "bcs_d02_mato",
+        "title_viet": "02. Đối Thoại Với Mã Tổ",
+        "pages": "Vi:7|Zh:1",
+        "han_char_count": 140,
+        "viet_word_count": 192,
+        "vi_han_ratio": 1.371,
+        "direction": "too_high"
+      }
+    ],
+    "per_block_ratios": [
+      {
+        "block_id": "bcs_d00_tieutruyen",
+        "title_viet": "Tiểu truyện mở đầu",
+        "pages": "Vi:6|Zh:1-7",
+        "han_char_count": 55,
+        "viet_word_count": 79,
+        "vi_han_ratio": 1.436
+      },
+      {
+        "block_id": "bcs_d01_thachdau",
+        "title_viet": "01. Đối Thoại Với Thạch Đầu",
+        "pages": "Vi:6|Zh:1",
+        "han_char_count": 137,
+        "viet_word_count": 145,
+        "vi_han_ratio": 1.058
+      },
+      {
+        "block_id": "bcs_d02_mato",
+        "title_viet": "02. Đối Thoại Với Mã Tổ",
+        "pages": "Vi:7|Zh:1",
+        "han_char_count": 140,
+        "viet_word_count": 192,
+        "vi_han_ratio": 1.371
+      },
+      {
+        "block_id": "bcs_d02b_duocson",
+        "title_viet": "Đối Thoại Với Dược Sơn",
+        "pages": "Vi:7-8|Zh:1",
+        "han_char_count": 183,
+        "viet_word_count": 169,
+        "vi_han_ratio": 0.923
+      },
+      {
+        "block_id": "bcs_d03_tephong",
+        "title_viet": "03. Đối Thoại Với Tế Phong",
+        "pages": "Vi:8-9|Zh:1-2",
+        "han_char_count": 321,
+        "viet_word_count": 294,
+        "vi_han_ratio": 0.916
+      },
+      {
+        "block_id": "bcs_d04_donha",
+        "title_viet": "04. Đối Thoại Với Đơn Hà",
+        "pages": "Vi:9-12|Zh:2-3",
+        "han_char_count": 675,
+        "viet_word_count": 714,
+        "vi_han_ratio": 1.058
+      },
+      {
+        "block_id": "bcs_d05_bachlinh",
+        "title_viet": "05. Đối Thoại Với Bách Linh",
+        "pages": "Vi:12-13|Zh:3",
+        "han_char_count": 273,
+        "viet_word_count": 233,
+        "vi_han_ratio": 0.853
+      },
+      {
+        "block_id": "bcs_d06_tungson",
+        "title_viet": "06. Đối Thoại Với Tùng Sơn",
+        "pages": "Vi:13-15|Zh:4-5",
+        "han_char_count": 504,
+        "viet_word_count": 430,
+        "vi_han_ratio": 0.853
+      },
+      {
+        "block_id": "bcs_d07_bankhe",
+        "title_viet": "07. Đối Thoại Với Bản Khê",
+        "pages": "Vi:15-16|Zh:5",
+        "han_char_count": 192,
+        "viet_word_count": 166,
+        "vi_han_ratio": 0.865
+      },
+      {
+        "block_id": "bcs_d08_daimai",
+        "title_viet": "08. Đối Thoại Với Đại Mai",
+        "pages": "Vi:16|Zh:5",
+        "han_char_count": 51,
+        "viet_word_count": 47,
+        "vi_han_ratio": 0.922
+      },
+      {
+        "block_id": "bcs_d09_daiduc",
+        "title_viet": "09. Đối Thoại Với Đại Dục",
+        "pages": "Vi:17|Zh:5-6",
+        "han_char_count": 160,
+        "viet_word_count": 166,
+        "vi_han_ratio": 1.038
+      },
+      {
+        "block_id": "bcs_d10_tacxuyen",
+        "title_viet": "10. Đối Thoại Với Tắc Xuyên",
+        "pages": "Vi:17-18|Zh:6",
+        "han_char_count": 261,
+        "viet_word_count": 254,
+        "vi_han_ratio": 0.973
+      },
+      {
+        "block_id": "bcs_d10b_lacpho",
+        "title_viet": "Đối Thoại Với Lạc Phổ",
+        "pages": "Vi:18|Zh:6",
+        "han_char_count": 63,
+        "viet_word_count": 55,
+        "vi_han_ratio": 0.873
+      },
+      {
+        "block_id": "bcs_d11_thachlam",
+        "title_viet": "11. Đối Thoại Với Thạch Lâm",
+        "pages": "Vi:18-19|Zh:6",
+        "han_char_count": 198,
+        "viet_word_count": 166,
+        "vi_han_ratio": 0.838
+      },
+      {
+        "block_id": "bcs_d11b_nguongson",
+        "title_viet": "Đối Thoại Với Ngưỡng Sơn",
+        "pages": "Vi:19|Zh:6",
+        "han_char_count": 63,
+        "viet_word_count": 64,
+        "vi_han_ratio": 1.016
+      },
+      {
+        "block_id": "bcs_d12_cocan",
+        "title_viet": "12. Đối Thoại Với Cốc Ẩn Đạo Giả",
+        "pages": "Vi:19-20|Zh:7",
+        "han_char_count": 155,
+        "viet_word_count": 138,
+        "vi_han_ratio": 0.89
+      },
+      {
+        "block_id": "bcs_d13_daidongphote",
+        "title_viet": "13. Đối Thoại Với Đại Đồng Phổ Tế",
+        "pages": "Vi:20-21|Zh:3-4",
+        "han_char_count": 380,
+        "viet_word_count": 390,
+        "vi_han_ratio": 1.026
+      },
+      {
+        "block_id": "bcs_d14_truongtu",
+        "title_viet": "14. Đối Thoại Với Trương Tư",
+        "pages": "Vi:21-22|Zh:4",
+        "han_char_count": 149,
+        "viet_word_count": 158,
+        "vi_han_ratio": 1.06
+      },
+      {
+        "block_id": "bcs_d14b_dockinh",
+        "title_viet": "Bàng Cư Sĩ Đọc Kinh",
+        "pages": "Vi:22|Zh:7",
+        "han_char_count": 29,
+        "viet_word_count": 33,
+        "vi_han_ratio": 1.138
+      },
+      {
+        "block_id": "bcs_d14c_tanghoaduyen",
+        "title_viet": "Gặp Một Ông Tăng Hóa Duyên",
+        "pages": "Vi:22|Zh:7",
+        "han_char_count": 81,
+        "viet_word_count": 74,
+        "vi_han_ratio": 0.914
+      },
+      {
+        "block_id": "bcs_d14d_mucdong",
+        "title_viet": "Gặp Mục Đồng",
+        "pages": "Vi:22-23|Zh:7",
+        "han_char_count": 49,
+        "viet_word_count": 36,
+        "vi_han_ratio": 0.735
+      },
+      {
+        "block_id": "bcs_d15a_giangsu",
+        "title_viet": "15. Cư Sĩ Và Giảng Sư (đối thoại)",
+        "pages": "Vi:23|Zh:7",
+        "han_char_count": 57,
+        "viet_word_count": 60,
+        "vi_han_ratio": 1.053
+      },
+      {
+        "block_id": "bcs_d15b_ke3bai",
+        "title_viet": "15. Ba bài kệ (Tâm như / Dễ lại dễ / Hộ sinh)",
+        "pages": "Vi:23|Zh:7",
+        "han_char_count": 88,
+        "viet_word_count": 85,
+        "vi_han_ratio": 0.966
+      },
+      {
+        "block_id": "bcs_d16b_cusi_congai",
+        "title_viet": "Bàng cư sĩ và con gái",
+        "pages": "Vi:24|Zh:7-8",
+        "han_char_count": 169,
+        "viet_word_count": 162,
+        "vi_han_ratio": 0.959
+      },
+      {
+        "block_id": "bcs_d16c_cusimat",
+        "title_viet": "Cư sĩ mất",
+        "pages": "Vi:24|Zh:8",
+        "han_char_count": 124,
+        "viet_word_count": 145,
+        "vi_han_ratio": 1.169
+      },
+      {
+        "block_id": "bcs_d17_cu1_mato",
+        "title_viet": "17.2 Cử: Cư sĩ hỏi Mã Đại sư",
+        "pages": "Vi:25-26|Zh:29",
+        "han_char_count": 34,
+        "viet_word_count": 29,
+        "vi_han_ratio": 0.853
+      },
+      {
+        "block_id": "bcs_d17_cu2_nguongson",
+        "title_viet": "17.5 Cử: Cư sĩ hỏi Ngưỡng Sơn",
+        "pages": "Vi:27|Zh:29",
+        "han_char_count": 66,
+        "viet_word_count": 60,
+        "vi_han_ratio": 0.909
+      }
+    ]
+  },
+  "unpaired_exclusions": [
+    {
+      "side": "Vi",
+      "title": "04. Đối Thoại Với Đơn Hà (mục 8 — chuỗi tràng)",
+      "pages": "Vi:12",
+      "reason": "Bản Zh - X1336.pdf kết thúc mục Đơn Hà ở chuyện 7 (誰是落便宜者？), không có chuyện 8."
+    },
+    {
+      "side": "Vi",
+      "title": "07. Đối Thoại Với Bản Khê (mục 3 — Đạt Ma Tây lai)",
+      "pages": "Vi:15-16",
+      "reason": "Bản Zh - X1336.pdf kết thúc mục Bản Khê ở chuyện 2 (是什麼？是什麼？), không có chuyện 3."
+    },
+    {
+      "side": "Vi",
+      "title": "16. Bà Bàng Ở Chùa",
+      "pages": "Vi:23",
+      "reason": "Không tồn tại đoạn đối thoại này trong bản nguồn Zh - X1336.pdf."
+    },
+    {
+      "side": "Zh",
+      "title": "Bài kệ đáp giảng sư (無我復無人...)",
+      "pages": "Zh:7",
+      "reason": "Bản Vi mục 15 thay thế bằng 3 bài kệ (d15b_ke3bai: Tâm như / Dễ lại dễ / Hộ sinh) từ cuối quyển thượng."
+    }
+  ]
+}

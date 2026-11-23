@@ -622,6 +622,481 @@ def build_han_diff_warnings(
     }
 
 
+def _join_lines_with_page_map(
+    lines_with_pages: List[Tuple[int, str]],
+    sep: str,
+) -> Tuple[str, List[Tuple[int, int]]]:
+    """
+    Ghép danh sách (page_num, line_text) thành một chuỗi văn bản liên tục và
+    trả về bảng ánh xạ (char_offset, page_num) để truy vết trang cho từng lát cắt.
+    """
+    chunks: List[str] = []
+    page_markers: List[Tuple[int, int]] = []
+    char_offset = 0
+
+    for pno, s in lines_with_pages:
+        if sep == "" and not s:
+            continue
+        page_markers.append((char_offset, pno))
+        chunks.append(s)
+        char_offset += len(s) + len(sep)
+
+    return sep.join(chunks), page_markers
+
+
+def _slice_by_markers(
+    text: str,
+    start_marker: str,
+    end_marker: Optional[str],
+    include_start: bool = True,
+    include_end: bool = False,
+    search_from: int = 0,
+) -> Tuple[str, int, int]:
+    """
+    Cắt chính xác đoạn văn bản theo cặp mốc start_marker / end_marker.
+    Báo lỗi ngay nếu thiếu mốc để tránh cắt lệch âm thầm.
+    """
+    idx_start = text.find(start_marker, search_from)
+    if idx_start < 0:
+        raise ValueError(f"Không tìm thấy start_marker: {start_marker!r}")
+
+    slice_start = idx_start if include_start else idx_start + len(start_marker)
+
+    if end_marker is None:
+        slice_end = len(text)
+    else:
+        idx_end = text.find(end_marker, idx_start + len(start_marker))
+        if idx_end < 0:
+            raise ValueError(f"Không tìm thấy end_marker: {end_marker!r} (sau {start_marker!r})")
+        slice_end = idx_end + len(end_marker) if include_end else idx_end
+
+    return text[slice_start:slice_end], slice_start, slice_end
+
+
+def _clean_vi_dialogue_slice(slice_text: str, strip_first_line: bool) -> str:
+    lines = slice_text.splitlines()
+    if strip_first_line and lines:
+        lines = lines[1:]
+    cleaned = [ln.strip() for ln in lines if ln.strip() and ln.strip() != "---o0o---"]
+    return "\n".join(cleaned).strip()
+
+
+def _pages_for_span(start_off: int, end_off: int, page_markers: List[Tuple[int, int]]) -> str:
+    if not page_markers:
+        return "1"
+    p1 = page_at_offset(start_off, page_markers)
+    p2 = page_at_offset(max(start_off, end_off - 1), page_markers)
+    return _format_pages([p1, p2])
+
+
+# Bảng ánh xạ tường minh 27 block Luồng B (Đối thoại 卷上 + 2 đoạn Cử mục 17).
+# Mỗi phần tử gồm: (anchor, title_viet, vi_spec, zh_spans, strip_vi_first_line)
+_BANGCUSI_DIALOGUE_SPECS: List[Tuple[str, str, Tuple[str, Optional[str], bool], List[Tuple[str, Optional[str], bool]], bool]] = [
+    (
+        "d00_tieutruyen",
+        "Tiểu truyện mở đầu",
+        ("Nhượng Châu cư sĩ Bàng Uẩn", "01. Đối Thoại Với Thạch Đầu", False),
+        [
+            ("襄州居士龐蘊", "志求真諦。", True),
+            ("居士所至之處", "非格量軌轍之可拘也。", True),
+        ],
+        False,
+    ),
+    (
+        "d01_thachdau",
+        "01. Đối Thoại Với Thạch Đầu",
+        ("01. Đối Thoại Với Thạch Đầu", "02. Đối Thoại Với Mã Tổ", False),
+        [("唐貞元初，謁石頭禪師", "居士後之江西，參馬祖大師", False)],
+        True,
+    ),
+    (
+        "d02_mato",
+        "02. Đối Thoại Với Mã Tổ",
+        ("02. Đối Thoại Với Mã Tổ", "Đối Thoại Với Dược Sơn", False),
+        [("居士後之江西，參馬祖大師", "居士到藥山禪師", False)],
+        True,
+    ),
+    (
+        "d02b_duocson",
+        "Đối Thoại Với Dược Sơn",
+        ("Đối Thoại Với Dược Sơn", "03. Đối Thoại Với Tế Phong", False),
+        [("居士到藥山禪師", "居士到齊峰", False)],
+        True,
+    ),
+    (
+        "d03_tephong",
+        "03. Đối Thoại Với Tế Phong",
+        ("03. Đối Thoại Với Tế Phong", "04. Đối Thoại Với Đơn Hà", False),
+        [("居士到齊峰", "丹霞天然禪師一日來訪居士", False)],
+        True,
+    ),
+    (
+        "d04_donha",
+        "04. Đối Thoại Với Đơn Hà",
+        ("04. Đối Thoại Với Đơn Hà", "8. -Một hôm Đơn Hà cầm một chuỗi tràng", False),
+        [("丹霞天然禪師一日來訪居士", "百靈和尚一日與居士路次相逢", False)],
+        True,
+    ),
+    (
+        "d05_bachlinh",
+        "05. Đối Thoại Với Bách Linh",
+        ("05. Đối Thoại Với Bách Linh", "06. Đối Thoại Với Tùng Sơn", False),
+        [("百靈和尚一日與居士路次相逢", "居士一日見大同普濟禪師", False)],
+        True,
+    ),
+    (
+        "d06_tungson",
+        "06. Đối Thoại Với Tùng Sơn",
+        ("06. Đối Thoại Với Tùng Sơn", "07. Đối Thoại Với Bản Khê", False),
+        [("居士同松山和尚喫茶次", "居士問本谿和尚", False)],
+        True,
+    ),
+    (
+        "d07_bankhe",
+        "07. Đối Thoại Với Bản Khê",
+        ("07. Đối Thoại Với Bản Khê", "3. -Bản Khê hỏi ông:", False),
+        [("居士問本谿和尚", "居士訪大梅禪師", False)],
+        True,
+    ),
+    (
+        "d08_daimai",
+        "08. Đối Thoại Với Đại Mai",
+        ("08. Đối Thoại Với Đại Mai", "09. Đối Thoại Với Đại Dục", False),
+        [("居士訪大梅禪師", "居士到芙蓉山大", False)],
+        True,
+    ),
+    (
+        "d09_daiduc",
+        "09. Đối Thoại Với Đại Dục",
+        ("09. Đối Thoại Với Đại Dục", "10. Đối Thoại Với Tắc Xuyên", False),
+        [("居士到芙蓉山大", "居士相看則川和尚次", False)],
+        True,
+    ),
+    (
+        "d10_tacxuyen",
+        "10. Đối Thoại Với Tắc Xuyên",
+        ("10. Đối Thoại Với Tắc Xuyên", "Đối Thoại Với Lạc Phổ.", False),
+        [("居士相看則川和尚次", "居士到洛浦禪師", False)],
+        True,
+    ),
+    (
+        "d10b_lacpho",
+        "Đối Thoại Với Lạc Phổ",
+        ("Đối Thoại Với Lạc Phổ.", "11. Đối Thoại Với Thạch Lâm", False),
+        [("居士到洛浦禪師", "石林和尚見居士來", False)],
+        True,
+    ),
+    (
+        "d11_thachlam",
+        "11. Đối Thoại Với Thạch Lâm",
+        ("11. Đối Thoại Với Thạch Lâm", "Đối Thoại Với Ngưỡng Sơn.", False),
+        [("石林和尚見居士來", "居士訪仰山禪師", False)],
+        True,
+    ),
+    (
+        "d11b_nguongson",
+        "Đối Thoại Với Ngưỡng Sơn",
+        ("Đối Thoại Với Ngưỡng Sơn.", "12. Đối Thoại Với Cốc Ẩn Đạo Giả", False),
+        [("居士訪仰山禪師", "居士訪谷隱道者", False)],
+        True,
+    ),
+    (
+        "d12_cocan",
+        "12. Đối Thoại Với Cốc Ẩn Đạo Giả",
+        ("12. Đối Thoại Với Cốc Ẩn Đạo Giả", "13. Đối Thoại Với Đại Đồng Phổ Tế", False),
+        [("居士訪谷隱道者", "居士因在床上臥看經", False)],
+        True,
+    ),
+    (
+        "d13_daidongphote",
+        "13. Đối Thoại Với Đại Đồng Phổ Tế",
+        ("13. Đối Thoại Với Đại Đồng Phổ Tế", "14. Đối Thoại Với Trương Tư", False),
+        [("居士一日見大同普濟禪師", "居士到長髭禪師", False)],
+        True,
+    ),
+    (
+        "d14_truongtu",
+        "14. Đối Thoại Với Trương Tư",
+        ("14. Đối Thoại Với Trương Tư", "Bàng Cư Sĩ Đọc Kinh.", False),
+        [("居士到長髭禪師", "居士同松山和尚喫茶次", False)],
+        True,
+    ),
+    (
+        "d14b_dockinh",
+        "Bàng Cư Sĩ Đọc Kinh",
+        ("Bàng Cư Sĩ Đọc Kinh.", "Gặp Một Ông Tăng Hóa Duyên.", False),
+        [("居士因在床上臥看經", "居士一日在洪州市賣笊籬", False)],
+        True,
+    ),
+    (
+        "d14c_tanghoaduyen",
+        "Gặp Một Ông Tăng Hóa Duyên",
+        ("Gặp Một Ông Tăng Hóa Duyên.", "Gặp Mục Đồng.", False),
+        [("居士一日在洪州市賣笊籬", "居士一日見牧童", False)],
+        True,
+    ),
+    (
+        "d14d_mucdong",
+        "Gặp Mục Đồng",
+        ("Gặp Mục Đồng.", "15. Cư Sĩ Và Giảng Sư", False),
+        [("居士一日見牧童", "居士甞遊講肆", False)],
+        True,
+    ),
+    (
+        "d15a_giangsu",
+        "15. Cư Sĩ Và Giảng Sư (đối thoại)",
+        ("15. Cư Sĩ Và Giảng Sư", "Ông bèn đọc bài kệ.", True),
+        [("居士甞遊講肆", "主曰：「祇如居士意作麼生？」", True)],
+        True,
+    ),
+    (
+        "d15b_ke3bai",
+        "15. Ba bài kệ (Tâm như / Dễ lại dễ / Hộ sinh)",
+        ("1. Tâm như cảnh cũng như", "16. Bà Bàng Ở Chùa", False),
+        [("士有偈曰：「心如境亦如", "居士一日坐次，問靈照曰", False)],
+        False,
+    ),
+    (
+        "d16b_cusi_congai",
+        "Bàng cư sĩ và con gái",
+        ("Bàng cư sĩ và con gái.", "Cư sĩ mất.", False),
+        [
+            ("居士一日在茅廬裡坐", "元和中，居士北遊襄漢", False),
+            ("元和中，居士北遊襄漢", "士有偈曰：「心如境亦如", False),
+            ("居士一日坐次，問靈照曰", "居士將入滅", False),
+        ],
+        True,
+    ),
+    (
+        "d16c_cusimat",
+        "Cư sĩ mất",
+        ("Cư sĩ mất.", None, False),
+        [("居士將入滅", None, False)],
+        True,
+    ),
+]
+
+
+def audit_dialogue_block_ratios(blocks: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """
+    Tính tự động tỷ lệ từ Việt / chữ Hán cho từng block đối thoại và dùng ngưỡng
+    Tukey IQR [Q1 - 1.5*IQR, Q3 + 1.5*IQR] để tự phát hiện các block lệch tỷ lệ.
+    """
+    if not blocks:
+        return {
+            "q1": 0.0,
+            "median": 0.0,
+            "q3": 0.0,
+            "iqr": 0.0,
+            "lower_bound": 0.0,
+            "upper_bound": 0.0,
+            "anomaly_count": 0,
+            "anomalies": [],
+            "per_block_ratios": [],
+        }
+
+    per_block: List[Dict[str, Any]] = []
+    for blk in blocks:
+        ratio = round(blk["viet_word_count"] / max(blk["han_char_count"], 1), 3)
+        blk["vi_han_ratio"] = ratio
+        per_block.append({
+            "block_id": blk["block_id"],
+            "title_viet": blk["title_viet"],
+            "pages": blk["pages"],
+            "han_char_count": blk["han_char_count"],
+            "viet_word_count": blk["viet_word_count"],
+            "vi_han_ratio": ratio,
+        })
+
+    sorted_ratios = sorted(item["vi_han_ratio"] for item in per_block)
+    n = len(sorted_ratios)
+    q1 = sorted_ratios[n // 4]
+    median = sorted_ratios[n // 2]
+    q3 = sorted_ratios[(3 * n) // 4]
+    iqr = round(q3 - q1, 3)
+    lower_bound = round(q1 - 1.5 * iqr, 3)
+    upper_bound = round(q3 + 1.5 * iqr, 3)
+
+    anomalies: List[Dict[str, Any]] = []
+    for item in per_block:
+        r = item["vi_han_ratio"]
+        if r < lower_bound or r > upper_bound:
+            anomalies.append({
+                **item,
+                "direction": "too_high" if r > upper_bound else "too_low",
+            })
+
+    return {
+        "q1": q1,
+        "median": median,
+        "q3": q3,
+        "iqr": iqr,
+        "lower_bound": lower_bound,
+        "upper_bound": upper_bound,
+        "anomaly_count": len(anomalies),
+        "anomalies": anomalies,
+        "per_block_ratios": per_block,
+    }
+
+
+def parse_bangcusi_stream_b(
+    vi_decoded_text: str,
+    zh_decoded_text: str,
+) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    """
+    Luồng B cho Bàng Cư Sĩ Ngữ Lục: bóc tách & khóa block 1-1 cho toàn bộ 25 block
+    đối thoại/tiểu truyện (tr. 6-24 Vi <-> tr. 1-8 Zh) và 2 đoạn 'Cử:' (tr. 25-27 Vi <-> tr. 29 Zh).
+    """
+    vi_all = _extract_page_aware_lines(vi_decoded_text)
+    zh_all = _extract_page_aware_lines(zh_decoded_text)
+
+    vi_s17_idx = next(i for i, (_, s) in enumerate(vi_all) if re.match(r"^17\.\s*Lịch Đại Tản Văn\b", s))
+    vi_ke_idx = next(i for i, (_, s) in enumerate(vi_all) if re.match(r"^Những Bài Kệ Của Bàng Uẩn\b", s))
+
+    zh_poem_idx = next(i for i, (_, s) in enumerate(zh_all) if s == "詩")
+    zh_zan_idx = next(i for i, (_, s) in enumerate(zh_all) if s.startswith("歷代讚文"))
+
+    vi_diag_text, vi_diag_pages = _join_lines_with_page_map(vi_all[:vi_s17_idx], sep="\n")
+    vi_s17_text, vi_s17_pages = _join_lines_with_page_map(vi_all[vi_s17_idx:vi_ke_idx], sep="\n")
+
+    # Bỏ dòng tiêu đề '語錄' đầu trang 1 Zh nếu có
+    zh_v1_lines = [item for item in zh_all[:zh_poem_idx] if item[1] != "語錄"]
+    zh_v1_text, zh_v1_pages = _join_lines_with_page_map(zh_v1_lines, sep="")
+    zh_s17_text, zh_s17_pages = _join_lines_with_page_map(zh_all[zh_zan_idx:], sep="")
+
+    blocks: List[Dict[str, Any]] = []
+    zh_v1_covered_cjk = 0
+
+    for anchor, title_viet, vi_spec, zh_spans, strip_vi_first in _BANGCUSI_DIALOGUE_SPECS:
+        vi_start_m, vi_end_m, vi_inc_end = vi_spec
+        vi_slice_raw, v_s_off, v_e_off = _slice_by_markers(
+            vi_diag_text, vi_start_m, vi_end_m, include_start=True, include_end=vi_inc_end
+        )
+        viet_text = _clean_vi_dialogue_slice(vi_slice_raw, strip_first_line=strip_vi_first)
+        vi_pages_str = _pages_for_span(v_s_off, v_e_off, vi_diag_pages)
+
+        zh_parts: List[str] = []
+        zh_page_nums: List[int] = []
+        for z_start_m, z_end_m, z_inc_end in zh_spans:
+            z_slice, z_s_off, z_e_off = _slice_by_markers(
+                zh_v1_text, z_start_m, z_end_m, include_start=True, include_end=z_inc_end
+            )
+            zh_parts.append(z_slice.strip())
+            zh_page_nums.append(page_at_offset(z_s_off, zh_v1_pages))
+            zh_page_nums.append(page_at_offset(max(z_s_off, z_e_off - 1), zh_v1_pages))
+
+        han_text = normalize_cjk_compat("\n".join(p for p in zh_parts if p).strip())
+        zh_pages_str = _format_pages(zh_page_nums)
+        han_cjk_cnt = sum(1 for ch in han_text if _is_cjk_char_ext(ch))
+        zh_v1_covered_cjk += han_cjk_cnt
+
+        blocks.append({
+            "block_id": f"bcs_{anchor}",
+            "main_anchor": anchor,
+            "sub_anchors": [anchor],
+            "volume": 1,
+            "pages": f"Vi:{vi_pages_str}|Zh:{zh_pages_str}",
+            "block_type": "dialogue",
+            "title_han": "",
+            "title_phienam": "",
+            "title_viet": title_viet,
+            "han_text": han_text,
+            "phienam_text": "",
+            "viet_text": viet_text,
+            "han_char_count": han_cjk_cnt,
+            "viet_word_count": len(viet_text.split()),
+        })
+
+    # Thêm 2 đoạn 'Cử:' trong mục 17. Lịch Đại Tản Văn
+    cu_specs = [
+        (
+            "d17_cu1_mato",
+            "17.2 Cử: Cư sĩ hỏi Mã Đại sư",
+            ("2. Kinh Sơn", "3-Đông Lâm Quế lão."),
+            ("舉：「居士問馬大師", "東林珪老"),
+        ),
+        (
+            "d17_cu2_nguongson",
+            "17.5 Cử: Cư sĩ hỏi Ngưỡng Sơn",
+            ("5-Bạch Vân Đoan", "6-Phổ Nguyện Tuấn"),
+            ("舉：「居士問仰山", "兩箇八文為十六"),
+        ),
+    ]
+
+    for anchor, title_viet, (vi_ctx_start, vi_ctx_end), (zh_start_m, zh_end_m) in cu_specs:
+        vi_ctx, ctx_s_off, _ = _slice_by_markers(vi_s17_text, vi_ctx_start, vi_ctx_end, include_start=True, include_end=False)
+        cu_rel_idx = vi_ctx.find("Cử:")
+        if cu_rel_idx < 0:
+            raise ValueError(f"Không tìm thấy đoạn 'Cử:' trong {anchor}")
+        v_s_off = ctx_s_off + cu_rel_idx
+        v_e_off = ctx_s_off + len(vi_ctx)
+        viet_text = _clean_vi_dialogue_slice(vi_ctx[cu_rel_idx:], strip_first_line=True)
+        vi_pages_str = _pages_for_span(v_s_off, v_e_off, vi_s17_pages)
+
+        zh_slice, z_s_off, z_e_off = _slice_by_markers(
+            zh_s17_text, zh_start_m, zh_end_m, include_start=True, include_end=False
+        )
+        han_text = normalize_cjk_compat(zh_slice.strip())
+        zh_pages_str = _pages_for_span(z_s_off, z_e_off, zh_s17_pages)
+        han_cjk_cnt = sum(1 for ch in han_text if _is_cjk_char_ext(ch))
+
+        blocks.append({
+            "block_id": f"bcs_{anchor}",
+            "main_anchor": anchor,
+            "sub_anchors": [anchor],
+            "volume": 1,
+            "pages": f"Vi:{vi_pages_str}|Zh:{zh_pages_str}",
+            "block_type": "dialogue",
+            "title_han": "",
+            "title_phienam": "",
+            "title_viet": title_viet,
+            "han_text": han_text,
+            "phienam_text": "",
+            "viet_text": viet_text,
+            "han_char_count": han_cjk_cnt,
+            "viet_word_count": len(viet_text.split()),
+        })
+
+    ratio_audit = audit_dialogue_block_ratios(blocks)
+    total_v1_cjk = sum(1 for ch in zh_v1_text if _is_cjk_char_ext(ch))
+    coverage_pct = round(zh_v1_covered_cjk / max(total_v1_cjk, 1) * 100, 2)
+
+    audit = {
+        "total_dialogue_blocks": len(blocks),
+        "zh_vol1_total_cjk": total_v1_cjk,
+        "zh_vol1_covered_cjk": zh_v1_covered_cjk,
+        "zh_vol1_coverage_pct": coverage_pct,
+        "ratio_audit": ratio_audit,
+        "unpaired_exclusions": [
+            {
+                "side": "Vi",
+                "title": "04. Đối Thoại Với Đơn Hà (mục 8 — chuỗi tràng)",
+                "pages": "Vi:12",
+                "reason": "Bản Zh - X1336.pdf kết thúc mục Đơn Hà ở chuyện 7 (誰是落便宜者？), không có chuyện 8.",
+            },
+            {
+                "side": "Vi",
+                "title": "07. Đối Thoại Với Bản Khê (mục 3 — Đạt Ma Tây lai)",
+                "pages": "Vi:15-16",
+                "reason": "Bản Zh - X1336.pdf kết thúc mục Bản Khê ở chuyện 2 (是什麼？是什麼？), không có chuyện 3.",
+            },
+            {
+                "side": "Vi",
+                "title": "16. Bà Bàng Ở Chùa",
+                "pages": "Vi:23",
+                "reason": "Không tồn tại đoạn đối thoại này trong bản nguồn Zh - X1336.pdf.",
+            },
+            {
+                "side": "Zh",
+                "title": "Bài kệ đáp giảng sư (無我復無人...)",
+                "pages": "Zh:7",
+                "reason": "Bản Vi mục 15 thay thế bằng 3 bài kệ (d15b_ke3bai: Tâm như / Dễ lại dễ / Hộ sinh) từ cuối quyển thượng.",
+            },
+        ],
+    }
+    return blocks, audit
+
+
 def _run_bachtruong_parsing(input_dir: Path, output_dir: Path) -> None:
     all_blocks: List[SectionBlock] = []
 
@@ -712,9 +1187,6 @@ def _run_bangcusi_parsing(input_dir: Path, output_dir: Path) -> None:
         f"{[(b['block_id'], b['han_line_count'], b['viet_line_count']) for b in mismatched_blocks]}"
     )
     print(f"    -> Đã xuất: {json_path}")
-    print(f"    -> {output_dir / 'han_full.txt'}")
-    print(f"    -> {output_dir / 'phienam_bridge.txt'}")
-    print(f"    -> {output_dir / 'viet_dich.txt'}")
 
     if zh_path.exists():
         zh_text = zh_path.read_text(encoding="utf-8")
@@ -722,12 +1194,55 @@ def _run_bangcusi_parsing(input_dir: Path, output_dir: Path) -> None:
         diff_path = output_dir / "han_diff_warnings.json"
         diff_path.write_text(json.dumps(diff_report, ensure_ascii=False, indent=2), encoding="utf-8")
         print(
-            f"\n[*] Đối chiếu chữ Hán Vi vs Zh (chỉ xuất log kiểm tra, không sửa text): "
+            f"\n[*] Đối chiếu chữ Hán Luồng A Vi vs Zh (chỉ xuất log, không sửa text): "
             f"khớp 100%={diff_report['exact_match_count']}, "
             f"có khác biệt={diff_report['diff_count']}, "
             f"không tìm thấy ở Zh={diff_report['not_found_count']}"
         )
         print(f"    -> Đã xuất log: {diff_path}")
+
+        # Luồng B: 27 block Đối thoại (卷上 + 2 đoạn Cử mục 17)
+        diag_blocks, diag_audit = parse_bangcusi_stream_b(vi_text, zh_text)
+        diag_json_path = output_dir / "dialogues_sections.json"
+        diag_json_path.write_text(
+            json.dumps(diag_blocks, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+
+        diag_han_out, diag_vi_out = [], []
+        for b in diag_blocks:
+            diag_han_out.append(f"### [{b['main_anchor']}] {b['title_viet']} ({b['pages']})\n{b['han_text']}\n")
+            diag_vi_out.append(f"### [{b['main_anchor']}] {b['title_viet']} ({b['pages']})\n{b['viet_text']}\n")
+
+        (output_dir / "dialogues_han.txt").write_text("\n".join(diag_han_out), encoding="utf-8")
+        (output_dir / "dialogues_viet.txt").write_text("\n".join(diag_vi_out), encoding="utf-8")
+
+        diag_audit_path = output_dir / "dialogue_coverage_audit.json"
+        diag_audit_path.write_text(json.dumps(diag_audit, ensure_ascii=False, indent=2), encoding="utf-8")
+
+        d_empty_h = sum(1 for b in diag_blocks if not b["han_text"])
+        d_empty_v = sum(1 for b in diag_blocks if not b["viet_text"])
+        print(f"\n[*] Luồng B (Đối thoại & 2 đoạn Cử): {len(diag_blocks)} blocks")
+        print(f"    - Thiếu vế: Hán={d_empty_h}, Việt={d_empty_v}")
+        print(
+            f"    - Độ phủ chữ Hán 卷上: {diag_audit['zh_vol1_covered_cjk']:,}/{diag_audit['zh_vol1_total_cjk']:,} "
+            f"({diag_audit['zh_vol1_coverage_pct']}%)"
+        )
+        ratio_audit = diag_audit["ratio_audit"]
+        print(
+            f"    - Kiểm định tỷ lệ Việt/Hán (Tukey IQR): khoảng chuẩn "
+            f"[{ratio_audit['lower_bound']}, {ratio_audit['upper_bound']}] "
+            f"(median={ratio_audit['median']}), ngoại lai={ratio_audit['anomaly_count']}"
+        )
+        for anom in ratio_audit["anomalies"]:
+            print(
+                f"      * [!] {anom['block_id']} ({anom['pages']}): "
+                f"ratio={anom['vi_han_ratio']} ({anom['direction']})"
+            )
+        print(f"    -> Đã xuất: {diag_json_path}")
+        print(f"    -> {output_dir / 'dialogues_han.txt'}")
+        print(f"    -> {output_dir / 'dialogues_viet.txt'}")
+        print(f"    -> {diag_audit_path}")
 
 
 def run_parsing(input_dir: Path, output_dir: Path, book: str = "bachtruong") -> None:
