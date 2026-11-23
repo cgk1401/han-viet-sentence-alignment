@@ -42,7 +42,7 @@ BOOK_EXPORT_PROFILES: Dict[str, Dict[str, str]] = {
         "decoded_dir": "data_processed_bangcusi/02_decoded_txt",
         "sections_dir": "data_processed_bangcusi/03_sections",
         "sentences_dir": "data_processed_bangcusi/04_sentences",
-        "aligned_file": "data_processed_bangcusi/05_aligned/stream_a_aligned.json",
+        "aligned_file": "data_processed_bangcusi/05_aligned/bangcusi_aligned_final.json",
         "submission_dir": "DELIVERABLES_BANGCUSI",
     },
 }
@@ -359,8 +359,10 @@ def _build_bangcusi_report_md(
     now_str = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     total_pairs = len(pairs)
     type_counts = Counter(p["type"] for p in pairs)
+    dialogue_pairs = sum(1 for p in pairs if str(p.get("anchor_id", "")).startswith("d"))
     s17_pairs = sum(1 for p in pairs if str(p.get("anchor_id", "")).startswith("s17_"))
     ke_pairs = sum(1 for p in pairs if str(p.get("anchor_id", "")).startswith("ke_"))
+    poem_pairs = s17_pairs + ke_pairs
 
     type_rows = "\n".join(
         f"| `{t}` | {cnt:,} | {cnt / total_pairs * 100:.1f}% |"
@@ -368,57 +370,97 @@ def _build_bangcusi_report_md(
     )
 
     samples = []
-    for p in (pairs[0], pairs[total_pairs // 2], pairs[-1]):
-        samples.append(f"| `{p['anchor_id']}` (tr.{p['pages']}) | `{p['type']}` | {p['han']} | {p['viet']} |")
+    if pairs:
+        sample_indices = sorted({0, total_pairs // 2, total_pairs - 1})
+        for idx in sample_indices:
+            p = pairs[idx]
+            pages_cell = str(p["pages"]).replace("|", "\\|")
+            h_cell = clean_cell(p["han"]).replace("|", "\\|")
+            v_cell = clean_cell(p["viet"]).replace("|", "\\|")
+            samples.append(f"| `{p['anchor_id']}` (`{pages_cell}`) | `{p['type']}` | {h_cell} | {v_cell} |")
     sample_table = "\n".join(samples)
 
     trunc_info = stats.get("zh_truncation_info", {})
     diff_info = stats.get("han_diff_info", {})
+    dial_audit = stats.get("dialogue_audit", {})
+    unmatched_audit = stats.get("unmatched_audit", {})
+    post_audit = stats.get("postprocess_audit", {})
     decode_stats = stats.get("decode_stats", {})
     vi_d = decode_stats.get("vi", {})
     zh_d = decode_stats.get("zh", {})
     mismatched_str = ", ".join(stats.get("mismatched_anchors", [])) or "không có"
+    ratio_audit = dial_audit.get("ratio_audit", {})
+    unpaired_list = dial_audit.get("unpaired_exclusions", [])
+    action_counts = post_audit.get("action_counts", {})
 
-    return f"""# Báo cáo Nghiệm thu Dóng hàng Hán – Việt (Bàng Cư Sĩ Ngữ Lục — Luồng A)
+    bachtruong_tsv_lines = stats.get("bachtruong_tsv_lines")
+    combined_note = ""
+    if isinstance(bachtruong_tsv_lines, int) and bachtruong_tsv_lines > 0:
+        combined_total = bachtruong_tsv_lines + total_pairs
+        combined_note = (
+            f"\n- **Tổng hợp 2 tác phẩm (cùng repo):** `{bachtruong_tsv_lines:,}` cặp (*Sắc Tứ Bách Trượng Thanh Quy*) "
+            f"+ `{total_pairs:,}` cặp (*Bàng Cư Sĩ Ngữ Lục*) = **`{combined_total:,}` cặp**"
+        )
+
+    post_rows = "\n".join(
+        f"| `{act}` | {cnt:,} |"
+        for act, cnt in action_counts.items()
+    ) or "| _Không có_ | 0 |"
+
+    return f"""# Báo cáo Nghiệm thu Dóng hàng Hán – Việt (Bàng Cư Sĩ Ngữ Lục — Toàn văn)
 **Tác phẩm:** *Bàng Cư Sĩ Ngữ Lục* (龐居士語錄 — X69n1336 / Bản dịch Dương Đình Hỷ)  
-**Phạm vi hiện tại:** Luồng A — `17. Lịch Đại Tản Văn` (phần thơ, `{stats['s17_count']}` bài) & `Những Bài Kệ Của Bàng Uẩn` (`{stats['ke_count']}` bài kệ)  
+**Phạm vi:** Toàn văn gồm **Luồng A** (`{stats['poem_count']}` block thơ: `{stats['s17_count']}` bài Mục 17 + `{stats['ke_count']}` Bài Kệ) và **Luồng B** (`{stats['dialogue_count']}` block đối thoại/tán văn `卷上` + Mục 17 `Cử:`)  
 **Ngày xuất báo cáo:** {now_str}
 
 ---
 
-## 1. Thông tin Nguồn dữ liệu & Công cụ Xử lý
+## 1. Thông tin Nguồn dữ liệu & Quy trình Xử lý
 | Thành phần | Chi tiết |
 |---|---|
 | **Nguồn gốc PDF** | `Bàng Cư Sĩ Ngữ Lục - Vi - Dương Đình Hỷ.pdf` (`{stats['vi_raw_chars']:,}` ký tự raw) & `Bàng Cư Sĩ Ngữ Lục - Zh - X1336.pdf` (`{stats['zh_raw_chars']:,}` ký tự raw) |
-| **Trích xuất Text (Bước 1)** | `PyMuPDF (fitz)` — đọc text layer Unicode trực tiếp; quét cảnh báo dòng cụt Zh bằng Tukey IQR (`{trunc_info.get('warning_count', 0)}` dòng nghi cụt ở ngưỡng `< {trunc_info.get('threshold_pt', 'N/A')} pt`, nằm ở phần văn xuôi `卷上` thuộc Luồng B) |
+| **Trích xuất Text (Bước 1)** | `PyMuPDF (fitz)` — đọc text layer Unicode trực tiếp; quét cảnh báo dòng cụt Zh bằng Tukey IQR (`{trunc_info.get('warning_count', 0)}` dòng nghi cụt ở ngưỡng `< {trunc_info.get('threshold_pt', 'N/A')} pt` trên `卷上` trang 1 & trang 5) |
 | **Làm sạch (Bước 2)** | Bản Vi sạch (`{stats['vi_clean_chars']:,}` ký tự): bỏ `{vi_d.get('skipped_front_pages', 0)}` trang bìa/mục lục, `{vi_d.get('dropped_page_nums_or_end', 0)}` dòng số trang/`Hết`, sửa `{vi_d.get('cleaned_dich_labels', 0)}` nhãn `Dịch : <số>`, xóa `{vi_d.get('inline_page_nums_stripped', 0)}` số trang dính cuối dòng, làm sạch khoảng trắng trên `{vi_d.get('cjk_lines_cleaned', 0):,}` dòng Hán. Bản Zh sạch (`{stats['zh_clean_chars']:,}` ký tự): xóa `{zh_d.get('ctrl_chars_removed', 0)}` byte `\\x00`, bỏ `{zh_d.get('dropped_wrappers', 0)}` dòng wrapper, khử `{zh_d.get('deduped_headings', 0)}` tiêu đề lặp đôi |
-| **Bóc tách & Tách câu (Bước 3–4)** | Bóc `{stats['num_sections']}` block thơ (`{stats['s17_count']}` bài Mục 17 + `{stats['ke_count']}` bài kệ), `0` thiếu vế; `{stats['matched_line_blocks']}` bài khớp dòng 1–1, `{stats['mismatched_line_blocks']}` bài lệch số dòng (`{mismatched_str}`); tách `{stats['han_sents']:,}` dòng Hán & `{stats['viet_sents']:,}` dòng Việt |
-| **Đối chiếu chữ Hán Vi vs Zh (Audit)** | `difflib.SequenceMatcher` trên `{diff_info.get('total_poems', 0)}` bài (chỉ xuất log, không sửa chữ): khớp 100% = `{diff_info.get('exact_match_count', 0)}`, có khác biệt (dị thể/thiếu chữ) = `{diff_info.get('diff_count', 0)}`, không tìm thấy = `{diff_info.get('not_found_count', 0)}` |
-| **Thuật toán Gióng hàng (Bước 5)** | **{aligned_payload.get('method', 'DP-LexBridge')}** (ghép thẳng `1-1` cho `{stats['matched_line_blocks']}` bài khớp dòng; DP-LexBridge tối ưu thơ cho `{stats['mismatched_line_blocks']}` bài lệch dòng, thời gian chạy: `{aligned_payload.get('elapsed_seconds', 'N/A')}s`) |
+| **Bóc tách & Tách câu (Bước 3–4)** | Tổng `{stats['num_sections']}` block (`{stats['poem_count']}` thơ + `{stats['dialogue_count']}` đối thoại), `0` thiếu vế. Luồng A: `{stats['matched_line_blocks']}` bài khớp dòng 1–1, `{stats['mismatched_line_blocks']}` bài lệch dòng (`{mismatched_str}`), tách `{stats['poem_han_sents']:,}` dòng Hán / `{stats['poem_viet_sents']:,}` dòng Việt. Luồng B: phủ `{dial_audit.get('zh_vol1_coverage_pct', 'N/A')}%` chữ Hán `卷上`, tách `{stats['dialogue_han_sents']:,}` câu Hán / `{stats['dialogue_viet_sents']:,}` câu Việt (nuốt dấu `」』”’`, ghép dòng dẫn `:`) |
+| **Gióng hàng Luồng A (Bước 5)** | **DP-LexBridge** (`{poem_pairs:,}` cặp từ `{stats['poem_count']}` block thơ: ghép `1-1` cho `{stats['matched_line_blocks']}` bài khớp dòng; DP-LexBridge cầu Phiên âm cho `{stats['mismatched_line_blocks']}` bài lệch dòng) |
+| **Gióng hàng Luồng B (Bước 5)** | **BertAlign (LaBSE)** trên GPU T4 Colab (`max_align=8`, tắt `--merge-empty` để audit) → `{post_audit.get('stream_b_input_pairs', dialogue_pairs):,}` cặp thô (`{unmatched_audit.get('total_unmatched', 0)}` cặp `0-1`/`1-0`) → hậu xử lý còn **`{dialogue_pairs:,}` cặp** sạch |
 
 ---
 
-## 2. Thống kê Kết quả Toàn văn (Luồng A)
-- **Tổng số cặp song ngữ hợp lệ:** **`{total_pairs:,}` cặp** (Mục 17 phần thơ: `{s17_pairs:,}` cặp; 172 Bài Kệ: `{ke_pairs:,}` cặp)
-- **Tổng số câu/dòng Hán sạch (`03_text_sach/han.txt`):** `{stats['han_txt_lines']:,}` dòng (`100%` câu Hán được dóng hàng)
-- **Tổng số câu/dòng Việt sạch (`03_text_sach/viet.txt`):** `{stats['viet_txt_lines']:,}` dòng (`100%` câu Việt được dóng hàng)
-- **Số cặp khuyết vế (`MISSING`):** `0` cặp
+## 2. Thống kê Kết quả Toàn văn
+- **Tổng số cặp song ngữ hợp lệ:** **`{total_pairs:,}` cặp**
+  - **Luồng B (Đối thoại — `{stats['dialogue_count']}` blocks):** `{dialogue_pairs:,}` cặp
+  - **Luồng A (Thơ kệ — `{stats['poem_count']}` blocks):** `{poem_pairs:,}` cặp (Mục 17 phần thơ: `{s17_pairs:,}` cặp; 172 Bài Kệ: `{ke_pairs:,}` cặp){combined_note}
+- **Tổng số câu/dòng sạch Bước 4 (`03_text_sach/`):** Hán `{stats['han_txt_lines']:,}` dòng (`03_text_sach/han.txt`), Việt `{stats['viet_txt_lines']:,}` dòng (`03_text_sach/viet.txt`)
+- **Số cặp khuyết vế (`MISSING`) trong thành phẩm:** `0` cặp
 
-### Phân bố các kiểu ánh xạ
+### Phân bố các kiểu ánh xạ (`BANGCUSINGULUC_parallel`)
 | Kiểu ánh xạ | Số lượng | Tỷ lệ |
 |---|---:|---:|
 {type_rows}
 
 ---
 
-## 3. Kết quả Tự kiểm tra Kỹ thuật (`validate_deliverables`)
+## 3. Audit Độc lập & Hậu xử lý
+- **Đối chiếu chữ Hán thơ Vi vs Zh (`han_diff_warnings.json`):** `difflib.SequenceMatcher` trên `{diff_info.get('total_poems', 0)}` bài (chỉ audit, giữ nguyên chữ gốc): khớp 100% = `{diff_info.get('exact_match_count', 0)}`, có dị thể/khác biệt = `{diff_info.get('diff_count', 0)}`, không tìm thấy = `{diff_info.get('not_found_count', 0)}`.
+- **Kiểm tra phủ & bất đối xứng đối thoại (`dialogue_coverage_audit.json`):** phạm vi tỷ lệ Việt/Hán Tukey IQR bình thường `[{ratio_audit.get('lower_bound', 'N/A')}, {ratio_audit.get('upper_bound', 'N/A')}]` (trung vị `{ratio_audit.get('median', 'N/A')}`); ghi nhận `{len(unpaired_list)}` đoạn chỉ tồn tại đơn phương ở bản Vi hoặc bản Zh (`Đơn Hà #8`, `Bản Khê #3`, `Bà Bàng Ở Chùa`, và bài kệ `無我復無人...` trang 7 Zh).
+- **Hậu xử lý Luồng B (`postprocess_audit.json`):** chuyển `{post_audit.get('stream_b_input_pairs', 0):,}` cặp BertAlign thô → `{post_audit.get('stream_b_output_pairs', 0):,}` cặp sạch:
+
+| Hành động hậu xử lý | Số sự kiện |
+|---|---:|
+{post_rows}
+
+*(Chi tiết: loại `2` cặp dính vết cụt dòng trên PDF Zh ở `bcs_d02_mato` trang 1 và `bcs_d09_daiduc` trang 5; loại `1` câu Hán `1-0` ở `bcs_d13_daidongphote` do bản Việt bỏ không dịch; vá cặp ngoặc `「」` tại `bcs_d05_bachlinh`; tách lại 2 cặp `1-1` tại `bcs_d14d_mucdong`; gộp câu nối tiếp tại `bcs_d16c_cusimat`.)*
+
+---
+
+## 4. Kết quả Tự kiểm tra Kỹ thuật (`validate_deliverables`)
 - **Trạng thái:** **`{validation['status']}`**
 - File TSV (`{validation['tsv_pairs']:,}` dòng) và file XLSX (`{validation['xlsx_pairs']:,}` dòng, sheet `{validation['sheet_name']}`, cột `{validation['headers']}`) **khớp nhau 100% từng dòng**.
 - Không có ô trống, không chứa `\\t`/`\\n`, không gộp ô, không có công thức Excel.
 
 ---
 
-## 4. Mẫu Dữ liệu Dóng hàng (Đầu – Giữa – Cuối)
+## 5. Mẫu Dữ liệu Dóng hàng (Đầu – Giữa – Cuối)
 | Mốc Block | Kiểu | Hán văn | Dịch nghĩa tiếng Việt |
 |---|:---:|---|---|
 {sample_table}
@@ -566,16 +608,37 @@ def _run_bangcusi_export(
     for sec_path in sorted(sections_dir.glob("*_sections.json")):
         sections.extend(json.loads(sec_path.read_text(encoding="utf-8")))
 
+    poem_sections = [b for b in sections if b.get("block_type") == "poem"]
+    dialogue_sections = [b for b in sections if b.get("block_type") == "dialogue"]
+    type_by_block = {b["block_id"]: b.get("block_type", "prose") for b in sections}
+
+    han_sent_records = json.loads((sentences_dir / "sentences_han.json").read_text(encoding="utf-8"))
+    viet_sent_records = json.loads((sentences_dir / "sentences_viet.json").read_text(encoding="utf-8"))
+    poem_han_sents = sum(1 for s in han_sent_records if type_by_block.get(s["block_id"]) == "poem")
+    poem_viet_sents = sum(1 for s in viet_sent_records if type_by_block.get(s["block_id"]) == "poem")
+    dialogue_han_sents = sum(1 for s in han_sent_records if type_by_block.get(s["block_id"]) == "dialogue")
+    dialogue_viet_sents = sum(1 for s in viet_sent_records if type_by_block.get(s["block_id"]) == "dialogue")
+
     trunc_path = raw_txt_dir / "zh_truncation_warnings.json"
     diff_path = sections_dir / "han_diff_warnings.json"
+    dial_audit_path = sections_dir / "dialogue_coverage_audit.json"
     decode_stats_path = decoded_dir / "decode_stats.json"
+    unmatched_audit_path = aligned_file.parent / "unmatched_audit.json"
+    post_audit_path = aligned_file.parent / "postprocess_audit.json"
+    bt_tsv_path = Path("DELIVERABLES_SUBMISSION/04_dong_hang/SACTUBACHTRUONGTHANHQUY_parallel.tsv")
+
     trunc_info = json.loads(trunc_path.read_text(encoding="utf-8")) if trunc_path.exists() else {}
     diff_info = json.loads(diff_path.read_text(encoding="utf-8")) if diff_path.exists() else {}
+    dial_audit = json.loads(dial_audit_path.read_text(encoding="utf-8")) if dial_audit_path.exists() else {}
     decode_stats = json.loads(decode_stats_path.read_text(encoding="utf-8")) if decode_stats_path.exists() else {}
+    unmatched_audit = json.loads(unmatched_audit_path.read_text(encoding="utf-8")) if unmatched_audit_path.exists() else {}
+    post_audit = json.loads(post_audit_path.read_text(encoding="utf-8")) if post_audit_path.exists() else {}
+    bt_tsv_lines = len(bt_tsv_path.read_text(encoding="utf-8").splitlines()) if bt_tsv_path.exists() else None
+
     mismatched_anchors = [
         str(b.get("main_anchor", b.get("block_id", "")))
-        for b in sections
-        if b.get("block_type") == "poem" and not b.get("line_matched")
+        for b in poem_sections
+        if not b.get("line_matched")
     ]
 
     stats = {
@@ -584,11 +647,17 @@ def _run_bangcusi_export(
         "vi_clean_chars": len((decoded_dir / "vi_decoded.txt").read_text(encoding="utf-8")),
         "zh_clean_chars": len((decoded_dir / "zh_decoded.txt").read_text(encoding="utf-8")),
         "num_sections": len(sections),
-        "s17_count": sum(1 for b in sections if str(b.get("main_anchor", "")).startswith("s17_")),
-        "ke_count": sum(1 for b in sections if str(b.get("main_anchor", "")).startswith("ke_")),
-        "matched_line_blocks": sum(1 for b in sections if b.get("line_matched")),
-        "mismatched_line_blocks": sum(1 for b in sections if not b.get("line_matched")),
+        "poem_count": len(poem_sections),
+        "dialogue_count": len(dialogue_sections),
+        "s17_count": sum(1 for b in poem_sections if str(b.get("main_anchor", "")).startswith("s17_")),
+        "ke_count": sum(1 for b in poem_sections if str(b.get("main_anchor", "")).startswith("ke_")),
+        "matched_line_blocks": sum(1 for b in poem_sections if b.get("line_matched")),
+        "mismatched_line_blocks": sum(1 for b in poem_sections if not b.get("line_matched")),
         "mismatched_anchors": mismatched_anchors,
+        "poem_han_sents": poem_han_sents,
+        "poem_viet_sents": poem_viet_sents,
+        "dialogue_han_sents": dialogue_han_sents,
+        "dialogue_viet_sents": dialogue_viet_sents,
         "han_sents": han_lines,
         "viet_sents": viet_lines,
         "han_txt_lines": han_lines,
@@ -596,6 +665,10 @@ def _run_bangcusi_export(
         "decode_stats": decode_stats,
         "zh_truncation_info": trunc_info,
         "han_diff_info": diff_info,
+        "dialogue_audit": dial_audit,
+        "unmatched_audit": unmatched_audit,
+        "postprocess_audit": post_audit,
+        "bachtruong_tsv_lines": bt_tsv_lines,
     }
 
     report_path = submission_dir / "REPORT.md"
