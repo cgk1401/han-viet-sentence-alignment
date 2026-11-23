@@ -212,6 +212,7 @@ def process_bangcusi_vi_text(raw_text: str) -> Tuple[str, Dict[str, int]]:
         "skipped_front_pages": 0,
         "dropped_page_nums_or_end": 0,
         "cleaned_dich_labels": 0,
+        "inline_page_nums_stripped": 0,
         "cjk_lines_cleaned": 0,
     }
 
@@ -259,10 +260,21 @@ def process_bangcusi_vi_text(raw_text: str) -> Tuple[str, Dict[str, int]]:
             cjk_count = sum(1 for ch in line_str if _is_cjk_char(ch))
             if cjk_count > len(line_str) * 0.3:
                 proc_line = normalize_cjk_text(_normalize_cjk_compat(line_str)).strip()
+                # Xóa số trang in cũ dính cuối dòng chữ Hán (vd: '賣君髻中珠 152')
+                no_page = re.sub(r"\s+\d{1,3}$", "", proc_line)
+                if no_page != proc_line:
+                    stats["inline_page_nums_stripped"] += 1
+                # Xóa khoảng trắng dư quanh dấu ngoặc trong dòng chữ Hán (vd: '花蘭(一作爛)  變成香')
+                proc_line = re.sub(r"\s+", "", no_page)
                 if proc_line != line_str:
                     stats["cjk_lines_cleaned"] += 1
             else:
                 proc_line = normalize_vietnamese_punctuation(unicodedata.normalize("NFC", line_str))
+                # Xóa số trang in cũ dính cuối dòng tiếng Việt sau dấu kết câu (vd: 'Vô tâm tự độ ách. 68')
+                no_page = re.sub(r"(?<=[.!?])\s+\d{1,3}$", "", proc_line)
+                if no_page != proc_line:
+                    stats["inline_page_nums_stripped"] += 1
+                    proc_line = no_page
 
             processed_lines.append(proc_line)
 
@@ -365,7 +377,8 @@ def _run_bangcusi_decoding(input_dir: Path, output_dir: Path) -> None:
             f"    -> Bỏ {vi_stats['skipped_front_pages']} trang bìa/mục lục, "
             f"{vi_stats['dropped_page_nums_or_end']} dòng số trang/'Hết', "
             f"sửa {vi_stats['cleaned_dich_labels']} nhãn 'Dịch : <số>', "
-            f"xóa khoảng trắng trên {vi_stats['cjk_lines_cleaned']} dòng Hán."
+            f"xóa {vi_stats['inline_page_nums_stripped']} số trang dính cuối dòng, "
+            f"làm sạch khoảng trắng trên {vi_stats['cjk_lines_cleaned']} dòng Hán."
         )
     else:
         print(f"[x] Không tìm thấy file {vi_raw_path}")

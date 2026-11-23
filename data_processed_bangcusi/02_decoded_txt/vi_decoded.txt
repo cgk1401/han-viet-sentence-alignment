@@ -2445,7 +2445,7 @@ Chúng sinh nhà rất rộng
 Mười phương cùng một nhà
 Vì đâu có gián cách
 Có pháp, người đâu ta
-Vô tâm tự độ ách. 68
+Vô tâm tự độ ách.
 
 ---o0o---
 Bài Số 64
@@ -5457,7 +5457,7 @@ Thỉnh vi thuyết nhất biến
 Y như thuyết vô pháp
 龍王悟知見
 Long vương ngộ tri kiến
-賣君髻中珠 152
+賣君髻中珠
 
 Mại quân kế trung châu
 隱在如來殿
@@ -5972,7 +5972,7 @@ Sanh sanh bất giản xứ
 Tuỳ loại thuyết vô cầu
 人有五般花
 Nhân hữu ngũ ban hoa
-花蘭(一作爛)  變成香
+花蘭(一作爛)變成香
 Hoa lan (nhất tác lan) biến thành hương
 氤氳滿故宅
 Nhân huân mãn cố trạch
