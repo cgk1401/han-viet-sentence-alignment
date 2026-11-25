@@ -19,7 +19,7 @@ import json
 import time
 import argparse
 from pathlib import Path
-from typing import List, Dict, Any, Optional
+from typing import List, Dict, Any, Optional, Tuple
 
 
 BOOK_SEGMENT_PROFILES: Dict[str, Dict[str, str]] = {
@@ -30,6 +30,10 @@ BOOK_SEGMENT_PROFILES: Dict[str, Dict[str, str]] = {
     "bangcusi": {
         "default_input_dir": "data_processed_bangcusi/03_sections",
         "default_output_dir": "data_processed_bangcusi/04_sentences",
+    },
+    "baovuong": {
+        "default_input_dir": "data_processed_baovuong/03_sections",
+        "default_output_dir": "data_processed_baovuong/04_sentences",
     },
 }
 
@@ -252,10 +256,76 @@ def segment_dialogue_vietnamese(text: str) -> List[str]:
     return sents
 
 
+def segment_baovuong_mantra(han_text: str, viet_text: str) -> Tuple[List[str], List[str]]:
+    """
+    Tách khối Đà-la-ni Vãng Sanh (bv_s14b_mantra) thành đúng 2 vế khớp 1-1:
+    - Hán: tách ngay trước '唵', bảo toàn khoảng trắng fullwidth '\\u3000'.
+    - Việt: nối gạch ngang ngắt dòng rồi tách ngay trước 'Án!'.
+    """
+    han_clean = han_text.strip(" \t\r\n")
+    h_sents = [p.strip(" \t\r\n") for p in re.split(r"(?=唵)", han_clean) if p.strip(" \t\r\n")]
+
+    viet_joined = re.sub(r"(?<=\w)-\s*\n\s*(?=\w)", "-", viet_text)
+    viet_norm = " ".join(ln.strip() for ln in viet_joined.splitlines() if ln.strip())
+    v_sents = [p.strip() for p in re.split(r"(?=Án!)", viet_norm) if p.strip()]
+    return h_sents, v_sents
+
+
+def segment_baovuong_gatha(han_text: str, viet_text: str) -> Tuple[List[str], List[str]]:
+    """
+    Tách bài kệ Hồi hướng (bv_s24b_gatha):
+    - Hán: mỗi dòng đôi tách theo '\\u3000' thành 16 câu 7 chữ.
+    - Việt: tách từng dòng thơ thành 16 câu tương ứng 1-1.
+    """
+    h_sents: List[str] = []
+    for line in han_text.splitlines():
+        s = line.strip(" \t\r\n")
+        if not s:
+            continue
+        for part in s.split("\u3000"):
+            p = part.strip(" \t\r\n")
+            if p:
+                h_sents.append(p)
+    v_sents = segment_poem_lines(viet_text)
+    return h_sents, v_sents
+
+
+def _expand_baovuong_s19_han_lists(sents: List[str]) -> List[str]:
+    """
+    Tách 4 câu liệt kê 10 điều dài trong bv_s19 (十大礙行第十七) thành các vế con
+    để đồng bộ với cách ngắt từng câu ngắn ở bản dịch tiếng Việt (tránh vượt --max_align 8).
+    """
+    expanded: List[str] = []
+    for s in sents:
+        if s.startswith("一念身不求無病、"):
+            expanded.extend(p for p in re.split(r"(?<=、)", s) if p)
+        elif s.startswith("身無病則貪欲乃生，") or s.startswith("貪欲生必破戒退道，"):
+            expanded.extend(p for p in re.split(r"(?<=，)", s) if p)
+        elif s.startswith("是故大聖化人，以病苦為良藥、"):
+            parts = re.split(r"(?<=、)(?=以)|(?<=以受抑為行門，)", s)
+            expanded.extend(p for p in parts if p)
+        else:
+            expanded.append(s)
+    return expanded
+
+
+def segment_baovuong_vietnamese_prose(text: str) -> List[str]:
+    """
+    Tách văn xuôi tiếng Việt cho Bảo Vương Tam Muội:
+    - Nối lại các từ phiên âm/ghép bị ngắt dòng sau gạch nối (vd: 'tam-\\nmuội' -> 'tam-muội').
+    - Tách câu chuẩn và bảo toàn ranh giới lượt thoại bắt đầu bằng '-'.
+    """
+    if not text:
+        return []
+    joined = re.sub(r"(?<=\w)-\s*\n\s*(?=\w)", "-", text)
+    return segment_dialogue_vietnamese(joined)
+
+
 def _audit_segmentation(
     han_sentences: List[Dict[str, Any]],
     viet_sentences: List[Dict[str, Any]],
     block_types: Optional[Dict[str, str]] = None,
+    show_all_blocks: bool = False,
 ) -> None:
     """
     In báo cáo tự kiểm tra chất lượng tách câu (Gate Bước 4).
@@ -295,12 +365,15 @@ def _audit_segmentation(
                 v_cnt = sum(viet_by_block.get(bid, 0) for bid in bids)
                 print(f"      * {bt:<10}: {len(bids):>3} blocks | Hán={h_cnt:,} | Việt={v_cnt:,}")
 
-        dialogue_bids = [bid for bid, t in block_types.items() if t == "dialogue"]
-        if dialogue_bids:
-            print(f"\n[*] Bảng số câu theo từng Dialogue block ({len(dialogue_bids)} blocks):")
+        table_bids = list(block_types.keys()) if show_all_blocks else [
+            bid for bid, t in block_types.items() if t == "dialogue"
+        ]
+        if table_bids:
+            label = "tất cả các" if show_all_blocks else "từng Dialogue"
+            print(f"\n[*] Bảng số câu theo {label} block ({len(table_bids)} blocks):")
             print(f"    {'block_id':<24} {'Hán':>6} {'Việt':>6} {'Chênh':>7}")
             print("    " + "-" * 47)
-            for bid in dialogue_bids:
+            for bid in table_bids:
                 hc = han_by_block.get(bid, 0)
                 vc = viet_by_block.get(bid, 0)
                 print(f"    {bid:<24} {hc:>6} {vc:>6} {vc - hc:>+7}")
@@ -355,9 +428,22 @@ def run_segmentation(input_dir: Path, output_dir: Path, book: str = "bachtruong"
         if btype == "poem":
             h_sents = segment_poem_lines(block.get("han_text", ""))
             v_sents = segment_poem_lines(block.get("viet_text", ""))
+        elif btype == "mantra":
+            h_sents, v_sents = segment_baovuong_mantra(
+                block.get("han_text", ""), block.get("viet_text", "")
+            )
+        elif btype == "gatha":
+            h_sents, v_sents = segment_baovuong_gatha(
+                block.get("han_text", ""), block.get("viet_text", "")
+            )
         elif btype == "dialogue":
             h_sents = segment_han_text(block.get("han_text", ""))
             v_sents = segment_dialogue_vietnamese(block.get("viet_text", ""))
+        elif book == "baovuong":
+            h_sents = segment_han_text(block.get("han_text", ""))
+            if block_id == "bv_s19":
+                h_sents = _expand_baovuong_s19_han_lists(h_sents)
+            v_sents = segment_baovuong_vietnamese_prose(block.get("viet_text", ""))
         else:
             h_sents = segment_han_text(block.get("han_text", ""))
             v_sents = segment_vietnamese_text(block.get("viet_text", ""))
@@ -395,7 +481,12 @@ def run_segmentation(input_dir: Path, output_dir: Path, book: str = "bachtruong"
     print(f"    - Tổng số câu Hán:        {len(han_sentences):,}")
     print(f"    - Tổng số câu tiếng Việt: {len(viet_sentences):,}")
 
-    _audit_segmentation(han_sentences, viet_sentences, block_types=block_types)
+    _audit_segmentation(
+        han_sentences,
+        viet_sentences,
+        block_types=block_types,
+        show_all_blocks=(book == "baovuong"),
+    )
 
     elapsed = time.time() - start_time
     print(f"\n[✓] Hoàn thành Stage 4 trong {elapsed:.2f}s")
