@@ -118,7 +118,7 @@ def make_bertalign_fn(
         v_sents = block["viet_sents"]
         if not h_sents or not v_sents:
             return []
-        if block.get("block_type") == "poem" and len(h_sents) == len(v_sents):
+        if block.get("block_type") in ("poem", "gatha", "mantra") and len(h_sents) == len(v_sents):
             return [build_pair_record(block, [i], [i]) for i in range(len(h_sents))]
 
         src = "\n".join(h_sents)
@@ -174,7 +174,7 @@ def main():
     parser.add_argument(
         "--block-type",
         type=str,
-        choices=["all", "dialogue", "poem", "prose"],
+        choices=["all", "dialogue", "poem", "prose", "mantra", "gatha"],
         default="all",
         help="Lọc theo block_type trước khi chạy BertAlign (vd: dialogue cho Luồng B Bàng Cư Sĩ)",
     )
@@ -196,6 +196,8 @@ def main():
             out = f"{profile['aligned_dir']}/stream_a_bertalign.json"
         else:
             out = f"{profile['aligned_dir']}/bertalign_full.json"
+    elif args.book == "baovuong":
+        out = f"{profile['aligned_dir']}/bertalign_raw.json"
     else:
         out = "data_processed/05_aligned/bertalign_full.json"
 
@@ -220,7 +222,7 @@ def main():
         only_block_types=only_block_types,
     )
 
-    if args.book == "bangcusi" and not args.merge_empty:
+    if args.book in ("bangcusi", "baovuong") and not args.merge_empty:
         payload = json.loads(Path(out).read_text(encoding="utf-8"))
         all_pairs = payload.get("pairs", [])
         unmatched_0_1: List[Dict[str, Any]] = []

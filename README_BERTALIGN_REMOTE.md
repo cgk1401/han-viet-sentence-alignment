@@ -50,3 +50,17 @@ PYTHONPATH=bertalign_repo python src/aligners/bertalign_runner.py --book bangcus
 Sau khi chạy xong, chép 2 file sau từ Colab về đúng thư mục `data_processed_bangcusi/05_aligned/` trên máy cá nhân:
 - `data_processed_bangcusi/05_aligned/stream_b_bertalign.json`
 - `data_processed_bangcusi/05_aligned/unmatched_audit.json`
+
+---
+
+## 5. Chạy cho *Bảo Vương Tam Muội Niệm Phật Trực Chỉ* (`30` blocks)
+> Chạy BertAlign cho toàn bộ `30` blocks (trong đó `bv_s14b_mantra` và `bv_s24b_gatha` tự động ghép thẳng 1–1; `28` prose blocks còn lại chạy LaBSE) và **không** truyền `--merge-empty` để cô lập đoạn công án bị lược dịch ở `bv_s09a` vào `unmatched_audit.json`.
+
+Trên Google Colab (GPU T4), đứng tại thư mục gốc repo `han-viet-sentence-alignment`:
+```bash
+PYTHONPATH=bertalign_repo python src/aligners/bertalign_runner.py --book baovuong --max_align 8
+```
+
+Sau khi chạy xong, chép 2 file sau từ Colab về đúng thư mục `data_processed_baovuong/05_aligned/` trên máy cá nhân:
+- `data_processed_baovuong/05_aligned/bertalign_raw.json`
+- `data_processed_baovuong/05_aligned/unmatched_audit.json`

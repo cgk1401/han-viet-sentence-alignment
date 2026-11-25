@@ -27,6 +27,11 @@ BOOK_ALIGN_PROFILES: Dict[str, Dict[str, str]] = {
         "sentences_dir": "data_processed_bangcusi/04_sentences",
         "aligned_dir": "data_processed_bangcusi/05_aligned",
     },
+    "baovuong": {
+        "sections_dir": "data_processed_baovuong/03_sections",
+        "sentences_dir": "data_processed_baovuong/04_sentences",
+        "aligned_dir": "data_processed_baovuong/05_aligned",
+    },
 }
 
 

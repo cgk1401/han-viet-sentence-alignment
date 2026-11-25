@@ -1,0 +1,106 @@
+{
+  "source_output": "data_processed_baovuong/05_aligned/bertalign_raw.json",
+  "block_type_filter": "all",
+  "total_pairs": 1040,
+  "matched_pairs": 1034,
+  "total_unmatched": 6,
+  "unmatched_0_1": 0,
+  "unmatched_1_0": 6,
+  "by_block": {
+    "bv_s06": {
+      "0-1": 0,
+      "1-0": 1,
+      "total": 1
+    },
+    "bv_s09a": {
+      "0-1": 0,
+      "1-0": 4,
+      "total": 4
+    },
+    "bv_s25": {
+      "0-1": 0,
+      "1-0": 1,
+      "total": 1
+    }
+  },
+  "pairs": [
+    {
+      "block_id": "bv_s06",
+      "anchor_id": "s06",
+      "volume": 1,
+      "pages": "Vi:23-30|Zh:13-16",
+      "han_indices": [
+        74
+      ],
+      "viet_indices": [],
+      "type": "1-0",
+      "han": "有解有入，此二相應，是為入眾生心想中也。",
+      "viet": ""
+    },
+    {
+      "block_id": "bv_s09a",
+      "anchor_id": "s09a",
+      "volume": 1,
+      "pages": "Vi:41-43|Zh:20-21",
+      "han_indices": [
+        53
+      ],
+      "viet_indices": [],
+      "type": "1-0",
+      "han": "問者不會，良久又問：若一切是佛，則糞箕苕箒皆可酬彼所問，何特以極劣乾屎橛而作答耶？",
+      "viet": ""
+    },
+    {
+      "block_id": "bv_s09a",
+      "anchor_id": "s09a",
+      "volume": 1,
+      "pages": "Vi:41-43|Zh:20-21",
+      "han_indices": [
+        54
+      ],
+      "viet_indices": [],
+      "type": "1-0",
+      "han": "答：既一切是佛，則門窓戶闥目前諸境皆可為問，何特取是勝之佛而為問耶？",
+      "viet": ""
+    },
+    {
+      "block_id": "bv_s09a",
+      "anchor_id": "s09a",
+      "volume": 1,
+      "pages": "Vi:41-43|Zh:20-21",
+      "han_indices": [
+        55
+      ],
+      "viet_indices": [],
+      "type": "1-0",
+      "han": "故知問者心地本純、太取其高，而答者欲破彼執，反取其劣耳。",
+      "viet": ""
+    },
+    {
+      "block_id": "bv_s09a",
+      "anchor_id": "s09a",
+      "volume": 1,
+      "pages": "Vi:41-43|Zh:20-21",
+      "han_indices": [
+        56
+      ],
+      "viet_indices": [],
+      "type": "1-0",
+      "han": "若知屎橛非劣，則佛亦且非優，豈可謂彼語有不同，而妄認禪佛為異行哉？",
+      "viet": ""
+    },
+    {
+      "block_id": "bv_s25",
+      "anchor_id": "s25",
+      "volume": 2,
+      "pages": "Vi:111-115|Zh:46-48",
+      "han_indices": [
+        72
+      ],
+      "viet_indices": [],
+      "type": "1-0",
+      "han": "此說因吾卿大方李公居士作勸念佛圖，請著語於中，故述此云。",
+      "viet": ""
+    }
+  ]
+}
