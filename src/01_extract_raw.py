@@ -7,12 +7,13 @@ Giữ nguyên layout và định dạng nguyên bản, đánh dấu từng trang
 để phục vụ truy vết (traceability) đối chiếu theo yêu cầu của Guideline.
 """
 
+import re
 import sys
 import json
 import time
 import argparse
 from pathlib import Path
-from typing import Optional, Dict, Any, List, Tuple
+from typing import Optional, Dict, Any, List, Tuple, Set
 try:
     import pymupdf as fitz
 except ImportError:
@@ -34,6 +35,13 @@ BOOK_PROFILES: Dict[str, Dict[str, Any]] = {
             ("Bàng Cư Sĩ Ngữ Lục - Zh - X1336.pdf", "zh_raw.txt"),
         ],
     },
+    "baovuong": {
+        "default_out_dir": "data_processed_baovuong/01_raw_txt",
+        "targets": [
+            ("Bao Vuong Tam Muoi Niem Phat Truc Chi_VI_Text_MinhChanh.pdf", "vi_raw.txt"),
+            ("Bao Vuong Tam Muoi Niem Phat Truc Chi_ZH_Text_T1974.pdf", "zh_raw.txt"),
+        ],
+    },
 }
 
 _ZH_PROSE_SKIP_TITLES = {
@@ -43,23 +51,56 @@ _ZH_PROSE_SKIP_TITLES = {
     "優婆塞世燈重梓",
     "語錄",
 }
+_BAOVUONG_ZH_SKIP_TITLES = {
+    "右",
+    "刻寶王三昧念佛直指序",
+    "蕅益道人智旭著",
+    "寶王三昧念佛直指總目",
+    "卷上",
+    "卷下",
+    "附真妄心勝劣圖說",
+    "附破妄念佛說",
+    "附真妄心境圖說",
+    "真妄心境勝劣之圖",
+    "寶王三昧念佛直指卷上(并序)",
+    "四明鄞江沙門妙叶集",
+    "寶王三昧念佛直指卷上(終)",
+    "寶王三昧念佛直指卷下",
+    "寶王三昧念佛直指下",
+    "跋語",
+}
 _ZH_SENTENCE_END_CHARS = set("。！？）」』")
 
 
 def scan_zh_truncation_warnings(
     pdf_path: Path,
     stop_marker: str = "龐居士詩卷中",
+    start_page: int = 1,
+    end_page: Optional[int] = None,
+    skip_titles: Optional[Set[str]] = None,
+    skip_title_regex: Optional[str] = None,
+    skip_digits: bool = False,
+    skip_fullwidth_space_lines: bool = False,
+    extra_end_chars: str = "",
+    max_ratio_of_q1: Optional[float] = None,
 ) -> Dict[str, Any]:
     """
     Quét cảnh báo dòng văn xuôi nghi bị cụt chữ dựa trên ngưỡng ngoại lai Tukey IQR
-    (w = x1 - x0 < Q1 - 1.5 * IQR).
+    (w = x1 - x0 < Q1 - 1.5 * IQR, có thể giới hạn thêm bởi max_ratio_of_q1 * Q1).
     """
     prose_lines: List[Tuple[int, float, float, float, str]] = []
     stopped = False
+    active_skip_titles = _ZH_PROSE_SKIP_TITLES if skip_titles is None else skip_titles
+    title_pattern = re.compile(skip_title_regex) if skip_title_regex else None
+    end_chars = _ZH_SENTENCE_END_CHARS | set(extra_end_chars)
 
     with fitz.open(pdf_path) as doc:
         for page_idx, page in enumerate(doc, start=1):
             if stopped:
+                break
+            if page_idx < start_page:
+                continue
+            if end_page is not None and page_idx > end_page:
                 break
             page_dict = page.get_text("dict")
             for block in page_dict.get("blocks", []):
@@ -68,6 +109,8 @@ def scan_zh_truncation_warnings(
                 for line in block["lines"]:
                     txt = "".join(span.get("text", "") for span in line.get("spans", [])).strip()
                     if not txt:
+                        continue
+                    if skip_digits and re.fullmatch(r"[0-9]+", txt):
                         continue
                     if stop_marker and stop_marker in txt:
                         stopped = True
@@ -96,12 +139,18 @@ def scan_zh_truncation_warnings(
     q3 = sorted_widths[(3 * n) // 4]
     iqr = round(q3 - q1, 2)
     threshold = round(q1 - 1.5 * iqr, 2)
+    if max_ratio_of_q1 is not None:
+        threshold = round(min(threshold, max_ratio_of_q1 * q1), 2)
 
     warnings: List[Dict[str, Any]] = []
     for idx, (pno, x0, x1, width, txt) in enumerate(prose_lines):
-        if txt in _ZH_PROSE_SKIP_TITLES:
+        if txt in active_skip_titles:
             continue
-        if txt[-1] in _ZH_SENTENCE_END_CHARS:
+        if title_pattern and title_pattern.search(txt):
+            continue
+        if skip_fullwidth_space_lines and "\u3000" in txt:
+            continue
+        if txt[-1] in end_chars:
             continue
         if width < threshold:
             next_line = prose_lines[idx + 1][4] if idx + 1 < len(prose_lines) else ""
@@ -251,18 +300,36 @@ def run_extraction(
         extractor.save_to_disk(out_file)
         summaries[pdf_name] = extractor.get_summary()
 
+    warn_report: Optional[Dict[str, Any]] = None
     if book == "bangcusi":
         zh_pdf = pdf_dir / "Bàng Cư Sĩ Ngữ Lục - Zh - X1336.pdf"
         if zh_pdf.exists():
             warn_report = scan_zh_truncation_warnings(zh_pdf)
-            warn_path = output_dir / "zh_truncation_warnings.json"
-            warn_path.write_text(json.dumps(warn_report, ensure_ascii=False, indent=2), encoding="utf-8")
-            print(
-                f"\n[!] Quét dòng cụt văn xuôi Zh: phát hiện {warn_report['warning_count']} dòng nghi cụt "
-                f"(ngưỡng Tukey Q1 - 1.5*IQR < {warn_report['threshold_pt']} pt; "
-                f"Q1={warn_report['q1_pt']}, Q3={warn_report['q3_pt']}, IQR={warn_report['iqr_pt']})"
+    elif book == "baovuong":
+        zh_pdf = pdf_dir / "Bao Vuong Tam Muoi Niem Phat Truc Chi_ZH_Text_T1974.pdf"
+        if zh_pdf.exists():
+            warn_report = scan_zh_truncation_warnings(
+                zh_pdf,
+                stop_marker="",
+                start_page=6,
+                end_page=48,
+                skip_titles=_BAOVUONG_ZH_SKIP_TITLES,
+                skip_title_regex=r"第[一二三四五六七八九十]+$",
+                skip_digits=True,
+                skip_fullwidth_space_lines=True,
+                extra_end_chars="):：",
+                max_ratio_of_q1=0.75,
             )
-            print(f"    -> Đã lưu log: {warn_path}")
+
+    if warn_report is not None:
+        warn_path = output_dir / "zh_truncation_warnings.json"
+        warn_path.write_text(json.dumps(warn_report, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(
+            f"\n[!] Quét dòng cụt văn xuôi Zh: phát hiện {warn_report['warning_count']} dòng nghi cụt "
+            f"(ngưỡng < {warn_report['threshold_pt']} pt; "
+            f"Q1={warn_report['q1_pt']}, Q3={warn_report['q3_pt']}, IQR={warn_report['iqr_pt']})"
+        )
+        print(f"    -> Đã lưu log: {warn_path}")
 
     elapsed = time.time() - total_start
     print("\n" + "=" * 70)
