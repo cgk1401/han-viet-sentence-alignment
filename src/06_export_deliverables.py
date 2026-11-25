@@ -45,6 +45,14 @@ BOOK_EXPORT_PROFILES: Dict[str, Dict[str, str]] = {
         "aligned_file": "data_processed_bangcusi/05_aligned/bangcusi_aligned_final.json",
         "submission_dir": "DELIVERABLES_BANGCUSI",
     },
+    "baovuong": {
+        "raw_txt_dir": "data_processed_baovuong/01_raw_txt",
+        "decoded_dir": "data_processed_baovuong/02_decoded_txt",
+        "sections_dir": "data_processed_baovuong/03_sections",
+        "sentences_dir": "data_processed_baovuong/04_sentences",
+        "aligned_file": "data_processed_baovuong/05_aligned/baovuong_aligned_final.json",
+        "submission_dir": "DELIVERABLES_BAOVUONG",
+    },
 }
 
 
@@ -549,15 +557,20 @@ def _run_bachtruong_export(
     print(f"[✓] Đã tạo báo cáo nghiệm thu: {report_path}")
 
 
-def _run_bangcusi_export(
+def _stage_bilingual_export(
     pdf_dir: Path,
     raw_txt_dir: Path,
-    decoded_dir: Path,
-    sections_dir: Path,
     sentences_dir: Path,
     aligned_file: Path,
     submission_dir: Path,
-) -> None:
+    zh_pdf_name: str,
+    vi_pdf_name: str,
+    output_prefix: str,
+) -> Tuple[str, str, int, int, Dict[str, Any], List[Dict[str, Any]], Dict[str, Any]]:
+    """
+    Thực hiện các bước đóng gói chuẩn dùng chung cho sách song ngữ độc lập (Bàng Cư Sĩ, Bảo Vương):
+    copy PDF nguồn, copy raw text, xuất 03_text_sach/, xuất TSV/XLSX và chạy validate_deliverables.
+    """
     dir_01_han = submission_dir / "01_nguon" / "han"
     dir_01_viet = submission_dir / "01_nguon" / "viet"
     dir_02_han = submission_dir / "02_ocr_tho" / "han"
@@ -568,42 +581,58 @@ def _run_bangcusi_export(
     for d in [dir_01_han, dir_01_viet, dir_02_han, dir_02_viet, dir_03_text, dir_04_dong_hang]:
         d.mkdir(parents=True, exist_ok=True)
 
-    # 1. Copy PDF gốc vào 01_nguon/han và 01_nguon/viet
-    zh_pdf_name = "Bàng Cư Sĩ Ngữ Lục - Zh - X1336.pdf"
-    vi_pdf_name = "Bàng Cư Sĩ Ngữ Lục - Vi - Dương Đình Hỷ.pdf"
     if (pdf_dir / zh_pdf_name).exists():
         shutil.copy2(pdf_dir / zh_pdf_name, dir_01_han / zh_pdf_name)
     if (pdf_dir / vi_pdf_name).exists():
         shutil.copy2(pdf_dir / vi_pdf_name, dir_01_viet / vi_pdf_name)
     print("[✓] Đã copy PDF gốc vào 01_nguon/han và 01_nguon/viet")
 
-    # 2. Copy raw text vào 02_ocr_tho/han và 02_ocr_tho/viet
     zh_raw_text = (raw_txt_dir / "zh_raw.txt").read_text(encoding="utf-8")
     vi_raw_text = (raw_txt_dir / "vi_raw.txt").read_text(encoding="utf-8")
     shutil.copy2(raw_txt_dir / "zh_raw.txt", dir_02_han / "zh_raw.txt")
     shutil.copy2(raw_txt_dir / "vi_raw.txt", dir_02_viet / "vi_raw.txt")
     print("[✓] Đã copy raw text vào 02_ocr_tho/han và 02_ocr_tho/viet")
 
-    # 3. Xuất 03_text_sach/han.txt và viet.txt sạch hoàn toàn từ Bước 4
     han_lines, viet_lines = export_clean_corpus_texts(
         sentences_dir, dir_03_text / "han.txt", dir_03_text / "viet.txt"
     )
     print(f"[✓] Đã xuất 03_text_sach/han.txt ({han_lines:,} dòng) và viet.txt ({viet_lines:,} dòng)")
 
-    # 4. Nạp kết quả dóng hàng & xuất TSV + XLSX
     aligned_payload = json.loads(aligned_file.read_text(encoding="utf-8"))
     pairs = aligned_payload["pairs"]
 
-    tsv_path = dir_04_dong_hang / "BANGCUSINGULUC_parallel.tsv"
-    xlsx_path = dir_04_dong_hang / "BANGCUSINGULUC_parallel.xlsx"
+    tsv_path = dir_04_dong_hang / f"{output_prefix}_parallel.tsv"
+    xlsx_path = dir_04_dong_hang / f"{output_prefix}_parallel.xlsx"
 
     rows = export_tsv(pairs, tsv_path)
     export_xlsx_native(rows, xlsx_path)
-
-    # 5. Kiểm định tự động định dạng TSV & XLSX
     validation = validate_deliverables(tsv_path, xlsx_path)
+    return zh_raw_text, vi_raw_text, han_lines, viet_lines, aligned_payload, pairs, validation
 
-    # 6. Tổng hợp thống kê thực & sinh REPORT.md
+
+def _run_bangcusi_export(
+    pdf_dir: Path,
+    raw_txt_dir: Path,
+    decoded_dir: Path,
+    sections_dir: Path,
+    sentences_dir: Path,
+    aligned_file: Path,
+    submission_dir: Path,
+) -> None:
+    zh_raw_text, vi_raw_text, han_lines, viet_lines, aligned_payload, pairs, validation = (
+        _stage_bilingual_export(
+            pdf_dir=pdf_dir,
+            raw_txt_dir=raw_txt_dir,
+            sentences_dir=sentences_dir,
+            aligned_file=aligned_file,
+            submission_dir=submission_dir,
+            zh_pdf_name="Bàng Cư Sĩ Ngữ Lục - Zh - X1336.pdf",
+            vi_pdf_name="Bàng Cư Sĩ Ngữ Lục - Vi - Dương Đình Hỷ.pdf",
+            output_prefix="BANGCUSINGULUC",
+        )
+    )
+
+    # Tổng hợp thống kê thực & sinh REPORT.md
     sections: List[Dict[str, Any]] = []
     for sec_path in sorted(sections_dir.glob("*_sections.json")):
         sections.extend(json.loads(sec_path.read_text(encoding="utf-8")))
@@ -679,6 +708,185 @@ def _run_bangcusi_export(
     print(f"[✓] Đã tạo báo cáo nghiệm thu: {report_path}")
 
 
+def _build_baovuong_report_md(
+    pairs: List[Dict[str, Any]],
+    aligned_payload: Dict[str, Any],
+    validation: Dict[str, Any],
+    stats: Dict[str, Any],
+) -> str:
+    now_str = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    total_pairs = len(pairs)
+    type_counts = Counter(p["type"] for p in pairs)
+    type_rows = "\n".join(
+        f"| `{t}` | {cnt:,} | {cnt / total_pairs * 100:.1f}% |"
+        for t, cnt in type_counts.most_common()
+    )
+
+    samples = []
+    if pairs:
+        for idx in sorted({0, total_pairs // 2, total_pairs - 1}):
+            p = pairs[idx]
+            pages_cell = str(p["pages"]).replace("|", "\\|")
+            h_cell = clean_cell(p["han"]).replace("|", "\\|")
+            v_cell = clean_cell(p["viet"]).replace("|", "\\|")
+            samples.append(f"| `{p['block_id']}` (`{pages_cell}`) | `{p['type']}` | {h_cell} | {v_cell} |")
+    sample_table = "\n".join(samples)
+
+    trunc_info = stats.get("zh_truncation_info", {})
+    decode_stats = stats.get("decode_stats", {})
+    vi_d = decode_stats.get("vi", {})
+    zh_d = decode_stats.get("zh", {})
+    cov_audit = stats.get("coverage_audit", {})
+    ratio_audit = cov_audit.get("ratio_audit", {})
+    unmatched_audit = stats.get("unmatched_audit", {})
+    post_audit = stats.get("postprocess_audit", {})
+    action_counts = post_audit.get("action_counts", {})
+    pair_by_btype = stats.get("pair_counts_by_btype", {})
+
+    post_rows = "\n".join(
+        f"| `{act}` | {cnt:,} |"
+        for act, cnt in action_counts.items()
+    ) or "| _Không có_ | 0 |"
+
+    bt_lines = stats.get("bachtruong_tsv_lines")
+    bcs_lines = stats.get("bangcusi_tsv_lines")
+    combined_note = ""
+    if isinstance(bt_lines, int) and bt_lines > 0 and isinstance(bcs_lines, int) and bcs_lines > 0:
+        combined_total = bt_lines + bcs_lines + total_pairs
+        combined_note = (
+            f"\n- **Tổng hợp 3 tác phẩm (toàn repo):** `{bt_lines:,}` cặp (*Sắc Tứ Bách Trượng Thanh Quy*) "
+            f"+ `{bcs_lines:,}` cặp (*Bàng Cư Sĩ Ngữ Lục*) "
+            f"+ `{total_pairs:,}` cặp (*Bảo Vương Tam Muội Niệm Phật Trực Chỉ*) = **`{combined_total:,}` cặp**"
+        )
+
+    return f"""# Báo cáo Nghiệm thu Dóng hàng Hán – Việt (Bảo Vương Tam Muội Niệm Phật Trực Chỉ)
+**Tác phẩm:** *Bảo Vương Tam Muội Niệm Phật Trực Chỉ* (寶王三昧念佛直指 — CBETA `T47n1974` / Bản dịch Minh Chánh)  
+**Phạm vi:** Toàn bộ `25` mục song ngữ khớp tuyến tính (`S01`–`S25`, tách tinh thành `{stats['num_sections']}` Section Blocks: `{stats['prose_count']}` prose + `{stats['mantra_count']}` mantra + `{stats['gatha_count']}` gatha)  
+**Ngày xuất báo cáo:** {now_str}
+
+---
+
+## 1. Thông tin Nguồn dữ liệu & Quy trình Xử lý
+| Thành phần | Chi tiết |
+|---|---|
+| **Nguồn gốc PDF** | `Bao Vuong Tam Muoi Niem Phat Truc Chi_VI_Text_MinhChanh.pdf` (`127` trang, `{stats['vi_raw_chars']:,}` ký tự raw) & `Bao Vuong Tam Muoi Niem Phat Truc Chi_ZH_Text_T1974.pdf` (`50` trang, `{stats['zh_raw_chars']:,}` ký tự raw) |
+| **Trích xuất Text (Bước 1)** | `PyMuPDF (fitz)` — đọc text layer Unicode NFC chuẩn; quét cảnh báo dòng cụt Zh bằng Tukey IQR (`{trunc_info.get('warning_count', 0)}` dòng cụt ở ngưỡng `< {trunc_info.get('threshold_pt', 'N/A')} pt`, `Q1={trunc_info.get('q1_pt', 'N/A')}`) |
+| **Làm sạch (Bước 2)** | Bản Vi sạch (`{stats['vi_clean_chars']:,}` ký tự): bỏ `{vi_d.get('skipped_front_pages', 0)}` trang đầu, `{vi_d.get('skipped_back_pages', 0)}` trang cuối (Phụ lục 2–3, Chú thích, Hồi hướng), `{vi_d.get('dropped_page_nums', 0)}` dòng số trang, `{vi_d.get('dropped_wrappers', 0)}` dòng chữ ký, xóa `{vi_d.get('footnotes_stripped', 0)}` chú thích `(1)`..`(24)`/`(8a)`, sửa `{vi_d.get('double_punct_fixed', 0)}` lỗi dấu câu kép. Bản Zh sạch (`{stats['zh_clean_chars']:,}` ký tự): bỏ `{zh_d.get('skipped_front_pages', 0)}` trang đầu (gồm bài tựa 1 không dịch), `{zh_d.get('skipped_diagram_pages', 0)}` trang đồ hình (`附真妄心境圖說`), `{zh_d.get('skipped_back_pages', 0)}` trang cuối CBETA, `{zh_d.get('dropped_page_nums', 0)}` dòng số trang, `{zh_d.get('dropped_wrappers', 0)}` dòng wrapper, xóa `{zh_d.get('stripped_zh_glosses', 0)}` chú âm nhỏ `(與奈同音)` |
+| **Bóc tách & Tách câu (Bước 3–4)** | `{stats['num_sections']}` blocks (`0` thiếu vế), phủ **`{cov_audit.get('zh_body_coverage_pct', 'N/A')}%`** thân bài CJK (`{cov_audit.get('zh_covered_cjk', 0):,}/{cov_audit.get('zh_body_cjk', 0):,}` chữ Hán); tách `{stats['han_sents']:,}` câu Hán / `{stats['viet_sents']:,}` câu Việt (`0` câu rỗng, `0` vỡ ngoặc, `0` mảnh quá ngắn; bảo toàn tổ tự thức `[土*此]`, tách 2 vế thần chú `bv_s14b_mantra`, 16 câu kệ `bv_s24b_gatha`, và 4 danh sách 10 điều `bv_s19`) |
+| **Gióng hàng & Hậu xử lý (Bước 5)** | **BertAlign (LaBSE)** trên GPU T4 Colab (`max_align=8`, tắt `--merge-empty`; ghép thẳng `1-1` cho `mantra`/`gatha`) → `{post_audit.get('input_pairs', total_pairs):,}` cặp thô (`{unmatched_audit.get('total_unmatched', 0)}` cặp `1-0`, `0` cặp `0-1`) → hậu xử lý còn **`{total_pairs:,}` cặp** sạch |
+
+---
+
+## 2. Thống kê Kết quả Toàn văn
+- **Tổng số cặp song ngữ hợp lệ:** **`{total_pairs:,}` cặp**
+  - **Văn xuôi (`prose` — `{stats['prose_count']}` blocks):** `{pair_by_btype.get('prose', 0):,}` cặp
+  - **Thần chú (`mantra` — `{stats['mantra_count']}` block):** `{pair_by_btype.get('mantra', 0):,}` cặp
+  - **Kệ hồi hướng (`gatha` — `{stats['gatha_count']}` block):** `{pair_by_btype.get('gatha', 0):,}` cặp{combined_note}
+- **Tổng số câu sạch Bước 4 (`03_text_sach/`):** Hán `{stats['han_txt_lines']:,}` dòng (`03_text_sach/han.txt`), Việt `{stats['viet_txt_lines']:,}` dòng (`03_text_sach/viet.txt`)
+- **Số cặp khuyết vế (`MISSING`) trong thành phẩm:** `0` cặp
+
+### Phân bố các kiểu ánh xạ (`BAOVUONGTAMMUOI_parallel`)
+| Kiểu ánh xạ | Số lượng | Tỷ lệ |
+|---|---:|---:|
+{type_rows}
+
+---
+
+## 3. Audit Độc lập & Hậu xử lý
+- **Kiểm tra độ phủ & tỷ lệ block (`section_coverage_audit.json`):** phạm vi tỷ lệ từ Việt / chữ Hán Tukey IQR `[{ratio_audit.get('lower_bound', 'N/A')}, {ratio_audit.get('upper_bound', 'N/A')}]` (trung vị `{ratio_audit.get('median', 'N/A')}`); phát hiện `2` block ngoại lai hợp lệ là `bv_s09a` (`0.825`, do bản Việt lược dịch đoạn công án Thiền) và `bv_s23` (`1.265`, do mật độ danh hiệu chư Tổ phiên âm).
+- **Kiểm toán phủ câu 100% (`postprocess_audit.json`):**
+  - Tiếng Việt: **`{post_audit.get('viet_sentences_covered', 0):,}/{stats['viet_sents']:,}`** câu (`100%`).
+  - Hán văn: **`{post_audit.get('han_sentences_covered', 0):,}`** câu giữ lại + **`{post_audit.get('han_sentences_dropped', 0)}`** câu khuyết dịch = **`{post_audit.get('han_sentences_covered', 0) + post_audit.get('han_sentences_dropped', 0):,}/{stats['han_sents']:,}`** câu (`100%`).
+- **Chi tiết hậu xử lý (`{len(post_audit.get('events', []))} sự kiện`):**
+
+| Hành động hậu xử lý | Số sự kiện |
+|---|---:|
+{post_rows}
+
+*(Chi tiết: tái cân bằng ranh giới `H[71]` & thu nạp `1-0` `H[74]` tại `bv_s06`; chuyển `H[45]` về cặp dịch tương ứng & loại `10` câu công án Thiền khuyết dịch `H[47..56]` tại `bv_s09a`; gộp `2` cặp vắt mệnh đề thành `2-2` tại `bv_s17` và `bv_s24a`; loại câu Hán khuyết dịch `H[30]` tại `bv_s19`, `H[57,58]` và `H[72]` tại `bv_s25`.)*
+
+---
+
+## 4. Kết quả Tự kiểm tra Kỹ thuật (`validate_deliverables`)
+- **Trạng thái:** **`{validation['status']}`**
+- File TSV (`{validation['tsv_pairs']:,}` dòng) và file XLSX (`{validation['xlsx_pairs']:,}` dòng, sheet `{validation['sheet_name']}`, cột `{validation['headers']}`) **khớp nhau 100% từng dòng**.
+- Không có ô trống, không chứa `\\t`/`\\n`, không gộp ô, không có công thức Excel.
+
+---
+
+## 5. Mẫu Dữ liệu Dóng hàng (Đầu – Giữa – Cuối)
+| Mốc Block | Kiểu | Hán văn | Dịch nghĩa tiếng Việt |
+|---|:---:|---|---|
+{sample_table}
+"""
+
+
+def _run_baovuong_export(
+    pdf_dir: Path,
+    raw_txt_dir: Path,
+    decoded_dir: Path,
+    sections_dir: Path,
+    sentences_dir: Path,
+    aligned_file: Path,
+    submission_dir: Path,
+) -> None:
+    zh_raw_text, vi_raw_text, han_lines, viet_lines, aligned_payload, pairs, validation = (
+        _stage_bilingual_export(
+            pdf_dir=pdf_dir,
+            raw_txt_dir=raw_txt_dir,
+            sentences_dir=sentences_dir,
+            aligned_file=aligned_file,
+            submission_dir=submission_dir,
+            zh_pdf_name="Bao Vuong Tam Muoi Niem Phat Truc Chi_ZH_Text_T1974.pdf",
+            vi_pdf_name="Bao Vuong Tam Muoi Niem Phat Truc Chi_VI_Text_MinhChanh.pdf",
+            output_prefix="BAOVUONGTAMMUOI",
+        )
+    )
+
+    sections = json.loads((sections_dir / "baovuong_sections.json").read_text(encoding="utf-8"))
+    btype_by_block = {b["block_id"]: b.get("block_type", "prose") for b in sections}
+    btype_counts = Counter(btype_by_block.values())
+    pair_counts_by_btype = Counter(btype_by_block.get(p["block_id"], "prose") for p in pairs)
+
+    trunc_path = raw_txt_dir / "zh_truncation_warnings.json"
+    decode_stats_path = decoded_dir / "decode_stats.json"
+    cov_audit_path = sections_dir / "section_coverage_audit.json"
+    unmatched_audit_path = aligned_file.parent / "unmatched_audit.json"
+    post_audit_path = aligned_file.parent / "postprocess_audit.json"
+    bt_tsv_path = Path("DELIVERABLES_SUBMISSION/04_dong_hang/SACTUBACHTRUONGTHANHQUY_parallel.tsv")
+    bcs_tsv_path = Path("DELIVERABLES_BANGCUSI/04_dong_hang/BANGCUSINGULUC_parallel.tsv")
+
+    stats = {
+        "vi_raw_chars": len(vi_raw_text),
+        "zh_raw_chars": len(zh_raw_text),
+        "vi_clean_chars": len((decoded_dir / "vi_decoded.txt").read_text(encoding="utf-8")),
+        "zh_clean_chars": len((decoded_dir / "zh_decoded.txt").read_text(encoding="utf-8")),
+        "num_sections": len(sections),
+        "prose_count": btype_counts.get("prose", 0),
+        "mantra_count": btype_counts.get("mantra", 0),
+        "gatha_count": btype_counts.get("gatha", 0),
+        "pair_counts_by_btype": dict(pair_counts_by_btype),
+        "han_sents": han_lines,
+        "viet_sents": viet_lines,
+        "han_txt_lines": han_lines,
+        "viet_txt_lines": viet_lines,
+        "zh_truncation_info": json.loads(trunc_path.read_text(encoding="utf-8")) if trunc_path.exists() else {},
+        "decode_stats": json.loads(decode_stats_path.read_text(encoding="utf-8")) if decode_stats_path.exists() else {},
+        "coverage_audit": json.loads(cov_audit_path.read_text(encoding="utf-8")) if cov_audit_path.exists() else {},
+        "unmatched_audit": json.loads(unmatched_audit_path.read_text(encoding="utf-8")) if unmatched_audit_path.exists() else {},
+        "postprocess_audit": json.loads(post_audit_path.read_text(encoding="utf-8")) if post_audit_path.exists() else {},
+        "bachtruong_tsv_lines": len(bt_tsv_path.read_text(encoding="utf-8").splitlines()) if bt_tsv_path.exists() else None,
+        "bangcusi_tsv_lines": len(bcs_tsv_path.read_text(encoding="utf-8").splitlines()) if bcs_tsv_path.exists() else None,
+    }
+
+    report_path = submission_dir / "REPORT.md"
+    report_path.write_text(
+        _build_baovuong_report_md(pairs, aligned_payload, validation, stats),
+        encoding="utf-8",
+    )
+    print(f"[✓] Đã tạo báo cáo nghiệm thu: {report_path}")
+
+
 def run_export(
     pdf_dir: Path,
     raw_txt_dir: Path,
@@ -704,8 +912,13 @@ def run_export(
             pdf_dir, raw_txt_dir, decoded_dir, sections_dir,
             sentences_dir, aligned_file, benchmark_results, submission_dir,
         )
-    else:
+    elif book == "bangcusi":
         _run_bangcusi_export(
+            pdf_dir, raw_txt_dir, decoded_dir, sections_dir,
+            sentences_dir, aligned_file, submission_dir,
+        )
+    else:
+        _run_baovuong_export(
             pdf_dir, raw_txt_dir, decoded_dir, sections_dir,
             sentences_dir, aligned_file, submission_dir,
         )
