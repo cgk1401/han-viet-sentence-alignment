@@ -33,6 +33,10 @@ BOOK_SECTION_PROFILES: Dict[str, Dict[str, str]] = {
         "default_input_dir": "data_processed_bangcusi/02_decoded_txt",
         "default_output_dir": "data_processed_bangcusi/03_sections",
     },
+    "baovuong": {
+        "default_input_dir": "data_processed_baovuong/02_decoded_txt",
+        "default_output_dir": "data_processed_baovuong/03_sections",
+    },
 }
 
 
@@ -1245,6 +1249,275 @@ def _run_bangcusi_parsing(input_dir: Path, output_dir: Path) -> None:
         print(f"    -> {diag_audit_path}")
 
 
+_BAOVUONG_SECTION_SPECS: List[
+    Tuple[str, int, str, str, str, str, Optional[str], bool, str, Optional[str], bool]
+] = [
+    ("s01", 1, "prose", "刻寶王三昧念佛直指序", "1. Lời giới thiệu của Đại sư Ngẫu Ích",
+     "1. Lời giới thiệu của Đại sư Ngẫu Ích", "2. Lời tựa", False,
+     "刻寶王三昧念佛直指序", "寶王三昧念佛直指卷上(并序)", False),
+    ("s02", 1, "prose", "寶王三昧念佛直指卷上(并序)", "2. Lời tựa",
+     "2. Lời tựa", "3. Y, Chánh cõi Cực-Lạc", False,
+     "寶王三昧念佛直指卷上(并序)", "極樂依正第一", False),
+    ("s03", 1, "prose", "極樂依正第一", "3. Y, Chánh cõi Cực-Lạc",
+     "3. Y, Chánh cõi Cực-Lạc", "4. Phá vọng hiển chơn", False,
+     "極樂依正第一", "斥妄顯真第二", False),
+    ("s04", 1, "prose", "斥妄顯真第二", "4. Phá vọng hiển chơn",
+     "4. Phá vọng hiển chơn", "5. Trách cứ nhận thức sai lầm", False,
+     "斥妄顯真第二", "呵謬解第三", False),
+    ("s05", 1, "prose", "呵謬解第三", "5. Trách cứ nhận thức sai lầm",
+     "5. Trách cứ nhận thức sai lầm", "6. Phân tích tâm Phật, quán huệ", False,
+     "呵謬解第三", "正明心佛觀慧第四", False),
+    ("s06", 1, "prose", "正明心佛觀慧第四", "6. Phân tích tâm Phật, quán huệ",
+     "6. Phân tích tâm Phật, quán huệ", "7. Tôn tượng Phật tại Đạo tràng", False,
+     "正明心佛觀慧第四", "道場尊像念佛正觀第五", False),
+    ("s07", 1, "prose", "道場尊像念佛正觀第五", "7. Tôn tượng Phật tại Đạo tràng",
+     "7. Tôn tượng Phật tại Đạo tràng", "8. Phá thuyết chấp không", False,
+     "道場尊像念佛正觀第五", "闢斷空邪說第六", False),
+    ("s08", 1, "prose", "闢斷空邪說第六", "8. Phá thuyết chấp không",
+     "8. Phá thuyết chấp không", "9. Khai thị thiền tịnh không hai", False,
+     "闢斷空邪說第六", "開示禪佛不二法門第七", False),
+    ("s09a", 1, "prose", "開示禪佛不二法門第七 (phần 1)", "9. Khai thị thiền tịnh không hai (phần 1)",
+     "9. Khai thị thiền tịnh không hai", "Hỏi: Pháp môn niệm Phật đặc biệt như vậy", False,
+     "開示禪佛不二法門第七", "問：此念佛法門若如此奇特", False),
+    ("s09b", 1, "prose", "開示禪佛不二法門第七 (phần 2)", "9. Khai thị thiền tịnh không hai (phần 2)",
+     "Hỏi: Pháp môn niệm Phật đặc biệt như vậy", "10. Giải thích tâm chán Ta bà vui về Cực-Lạc", True,
+     "問：此念佛法門若如此奇特", "示諸佛二土折攝法門第八", True),
+    ("s10", 1, "prose", "示諸佛二土折攝法門第八", "10. Giải thích tâm chán Ta bà vui về Cực-Lạc",
+     "10. Giải thích tâm chán Ta bà vui về Cực-Lạc", "11. Khuyến tu.", False,
+     "示諸佛二土折攝法門第八", "勸修第九", False),
+    ("s11", 1, "prose", "勸修第九", "11. Khuyến tu.",
+     "11. Khuyến tu.", "12. Khuyên giữ giới sát sanh", False,
+     "勸修第九", "勸戒殺第十", False),
+    ("s12", 2, "prose", "勸戒殺第十", "12. Khuyên giữ giới sát sanh",
+     "12. Khuyên giữ giới sát sanh", "13. Khuyên giữ các giới", False,
+     "勸戒殺第十", "勸持眾戒第十一", False),
+    ("s13", 2, "prose", "勸持眾戒第十一", "13. Khuyên giữ các giới",
+     "13. Khuyên giữ các giới", "14. Khuyên nỗ lực tinh tấn", False,
+     "勸持眾戒第十一", "勉起精進力第十二", False),
+    ("s14a", 2, "prose", "勉起精進力第十二 (phần đầu)", "14. Khuyên nỗ lực tinh tấn (phần đầu)",
+     "14. Khuyên nỗ lực tinh tấn", "Nại ma lạt đát nạp", False,
+     "勉起精進力第十二", "奈麻辣怛納", False),
+    ("s14b_mantra", 2, "mantra", "拔一切輕重業障得生淨土陀羅尼", "14. Đà-la-ni Vãng Sanh",
+     "Nại ma lạt đát nạp", "Cũng có tên là “Vô-Lượng-Thọ Như-Lai căn bổn” chơn ngôn", True,
+     "奈麻辣怛納", "亦名無量壽如來根本真言。", True),
+    ("s14c", 2, "prose", "勉起精進力第十二 (kết)", "14. Khuyên nỗ lực tinh tấn (kết)",
+     "Cũng có tên là “Vô-Lượng-Thọ Như-Lai căn bổn” chơn ngôn", "15. Chánh hạnh", True,
+     "亦名無量壽如來根本真言。", "正行第十三", True),
+    ("s15", 2, "prose", "正行第十三", "15. Chánh hạnh",
+     "15. Chánh hạnh", "16. Biện minh phương cách tu tam muội", False,
+     "正行第十三", "別明客途所修三昧第十四", False),
+    ("s16", 2, "prose", "別明客途所修三昧第十四", "16. Biện minh phương cách tu tam muội",
+     "16. Biện minh phương cách tu tam muội", "17. Nghi thức tu Tam muội", False,
+     "別明客途所修三昧第十四", "三昧儀式第十五", False),
+    ("s17", 2, "prose", "三昧儀式第十五", "17. Nghi thức tu Tam muội",
+     "17. Nghi thức tu Tam muội", "18. Tán thán đức hóa độ của Phật", False,
+     "三昧儀式第十五", "揚佛下化之力第十六", False),
+    ("s18", 2, "prose", "揚佛下化之力第十六", "18. Tán thán đức hóa độ của Phật",
+     "18. Tán thán đức hóa độ của Phật", "19. Mười điều chướng ngại", False,
+     "揚佛下化之力第十六", "十大礙行第十七", False),
+    ("s19", 2, "prose", "十大礙行第十七", "19. Mười điều chướng ngại",
+     "19. Mười điều chướng ngại", "20. Nghĩa nhứt hạnh Tam muội.", False,
+     "十大礙行第十七", "羅顯眾義第十八", False),
+    ("s20", 2, "prose", "羅顯眾義第十八", "20. Nghĩa nhứt hạnh Tam muội.",
+     "20. Nghĩa nhứt hạnh Tam muội.", "21. Hiển thị một nguyện gồm đủ bốn nghĩa", False,
+     "羅顯眾義第十八", "獨示一願四義之門第十九", False),
+    ("s21", 2, "prose", "獨示一願四義之門第十九", "21. Hiển thị một nguyện gồm đủ bốn nghĩa",
+     "21. Hiển thị một nguyện gồm đủ bốn nghĩa", "22. Giải thích nghĩa niệm Phật tiêu tội", False,
+     "獨示一願四義之門第十九", "示念佛滅罪義門第二十", False),
+    ("s22", 2, "prose", "示念佛滅罪義門第二十", "22. Giải thích nghĩa niệm Phật tiêu tội",
+     "22. Giải thích nghĩa niệm Phật tiêu tội", "23. Lược thuật chư Tổ vãng sanh", False,
+     "示念佛滅罪義門第二十", "略示列祖行門第二十一", False),
+    ("s23", 2, "prose", "略示列祖行門第二十一", "23. Lược thuật chư Tổ vãng sanh",
+     "23. Lược thuật chư Tổ vãng sanh", "22. Hồi hướng, khuyên cầu vãng sanh", False,
+     "略示列祖行門第二十一", "正示迴向普勸往生第二十二", False),
+    ("s24a", 2, "prose", "正示迴向普勸往生第二十二 (phần đầu)", "24. Hồi hướng, khuyên cầu vãng sanh (phần đầu)",
+     "22. Hồi hướng, khuyên cầu vãng sanh", "Thế giới Cực-Lạc rất thanh tịnh,", False,
+     "正示迴向普勸往生第二十二", "極樂世界最清淨，\u3000莊嚴微妙超世間，", False),
+    ("s24b_gatha", 2, "gatha", "正示迴向普勸往生第二十二 (kệ)", "24. Hồi hướng, khuyên cầu vãng sanh (kệ)",
+     "Thế giới Cực-Lạc rất thanh tịnh,", "Nguyện cho tập pháp môn này", True,
+     "極樂世界最清淨，\u3000莊嚴微妙超世間，", "又願此集法門常在世間", True),
+    ("s24c", 2, "prose", "正示迴向普勸往生第二十二 (kết)", "24. Hồi hướng, khuyên cầu vãng sanh (kết)",
+     "Nguyện cho tập pháp môn này", "Phụ Lục 1: Niệm Phật phá vọng", True,
+     "又願此集法門常在世間", "附破妄念佛說(一名直指心要)", True),
+    ("s25", 2, "prose", "附破妄念佛說(一名直指心要)", "Phụ Lục 1: Niệm Phật phá vọng",
+     "Phụ Lục 1: Niệm Phật phá vọng", None, False,
+     "附破妄念佛說(一名直指心要)", None, False),
+]
+
+
+def parse_baovuong_sections(
+    vi_decoded_text: str,
+    zh_decoded_text: str,
+) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+    """
+    Bóc tách & khóa block 1-1 cho toàn bộ 30 blocks của Bảo Vương Tam Muội Niệm Phật Trực Chỉ
+    (25 mục chính tuyến tính, tách tinh tại s09a/b, s14a/b_mantra/c, s24a/b_gatha/c).
+    """
+    vi_all = _extract_page_aware_lines(vi_decoded_text)
+    zh_all = [
+        (pno, line.strip(" \t\r\n"))
+        for pno, line in _extract_page_aware_lines(zh_decoded_text)
+    ]
+
+    vi_text_full, vi_pages = _join_lines_with_page_map(vi_all, sep="\n")
+    zh_text_full, zh_pages = _join_lines_with_page_map(zh_all, sep="\n")
+
+    blocks: List[Dict[str, Any]] = []
+    vi_cursor = 0
+    zh_cursor = 0
+    zh_covered_cjk = 0
+    seen_title_han: set = set()
+    zh_titles_cjk = 0
+
+    for (
+        anchor,
+        vol,
+        btype,
+        title_han,
+        title_viet,
+        vi_start,
+        vi_end,
+        vi_inc_start,
+        zh_start,
+        zh_end,
+        zh_inc_start,
+    ) in _BAOVUONG_SECTION_SPECS:
+        vi_slice_raw, v_s_off, v_e_off = _slice_by_markers(
+            vi_text_full,
+            vi_start,
+            vi_end,
+            include_start=vi_inc_start,
+            include_end=False,
+            search_from=vi_cursor,
+        )
+        vi_cursor = v_e_off
+        viet_lines = [ln.strip() for ln in vi_slice_raw.splitlines() if ln.strip()]
+        viet_text = "\n".join(viet_lines)
+        vi_pages_str = _pages_for_span(v_s_off, v_e_off, vi_pages)
+
+        zh_slice_raw, z_s_off, z_e_off = _slice_by_markers(
+            zh_text_full,
+            zh_start,
+            zh_end,
+            include_start=zh_inc_start,
+            include_end=False,
+            search_from=zh_cursor,
+        )
+        zh_cursor = z_e_off
+        zh_lines = [ln.strip(" \t\r\n") for ln in zh_slice_raw.splitlines() if ln.strip(" \t\r\n")]
+        if btype == "gatha":
+            han_text = normalize_cjk_compat("\n".join(zh_lines).strip(" \t\r\n"))
+        else:
+            han_text = normalize_cjk_compat("".join(zh_lines).strip(" \t\r\n"))
+
+        zh_pages_str = _pages_for_span(z_s_off, z_e_off, zh_pages)
+        han_cjk_cnt = sum(1 for ch in han_text if _is_cjk_char_ext(ch))
+        zh_covered_cjk += han_cjk_cnt
+
+        if not zh_inc_start and zh_start not in seen_title_han:
+            seen_title_han.add(zh_start)
+            zh_titles_cjk += sum(1 for ch in zh_start if _is_cjk_char_ext(ch))
+
+        blocks.append({
+            "block_id": f"bv_{anchor}",
+            "main_anchor": anchor,
+            "sub_anchors": [anchor],
+            "volume": vol,
+            "pages": f"Vi:{vi_pages_str}|Zh:{zh_pages_str}",
+            "block_type": btype,
+            "title_han": title_han,
+            "title_phienam": "",
+            "title_viet": title_viet,
+            "han_text": han_text,
+            "phienam_text": "",
+            "viet_text": viet_text,
+            "han_char_count": han_cjk_cnt,
+            "viet_word_count": len(viet_text.split()),
+        })
+
+    ratio_audit = audit_dialogue_block_ratios(blocks)
+    zh_total_cjk = sum(1 for ch in zh_text_full if _is_cjk_char_ext(ch))
+    zh_body_cjk = max(1, zh_total_cjk - zh_titles_cjk)
+    body_cov_pct = round(zh_covered_cjk / zh_body_cjk * 100, 2)
+    total_cov_pct = round(zh_covered_cjk / max(1, zh_total_cjk) * 100, 2)
+
+    audit = {
+        "total_blocks": len(blocks),
+        "zh_total_cjk": zh_total_cjk,
+        "zh_titles_cjk": zh_titles_cjk,
+        "zh_body_cjk": zh_body_cjk,
+        "zh_covered_cjk": zh_covered_cjk,
+        "zh_body_coverage_pct": body_cov_pct,
+        "zh_total_coverage_pct": total_cov_pct,
+        "ratio_audit": ratio_audit,
+        "known_unilateral_omissions": [
+            {
+                "block_id": "bv_s09a",
+                "side": "Zh",
+                "pages": "Zh:21|Vi:43",
+                "reason": "Bản Việt lược bỏ không dịch đoạn công án khẩu ngữ 11 câu (若謂此說是曹溪門下搕[打-丁+(天/韭)]堆頭... 豈可謂彼語有不同，而妄認禪佛為異行哉？).",
+            },
+            {
+                "block_id": "bv_s25",
+                "side": "Zh",
+                "pages": "Zh:48|Vi:115",
+                "reason": "Bản Việt giữ câu ghi ngày (Hồng Võ ngày 23 tháng chín năm Ất Hợi) nhưng lược bỏ câu duyên khởi trước đó (此說因吾卿大方李公居士作勸念佛圖，請著語於中，故述此云。).",
+            },
+        ],
+    }
+    return blocks, audit
+
+
+def _run_baovuong_parsing(input_dir: Path, output_dir: Path) -> None:
+    vi_path = input_dir / "vi_decoded.txt"
+    zh_path = input_dir / "zh_decoded.txt"
+    if not vi_path.exists():
+        raise FileNotFoundError(f"Không tìm thấy file {vi_path}")
+    if not zh_path.exists():
+        raise FileNotFoundError(f"Không tìm thấy file {zh_path}")
+
+    vi_text = vi_path.read_text(encoding="utf-8")
+    zh_text = zh_path.read_text(encoding="utf-8")
+    blocks, audit = parse_baovuong_sections(vi_text, zh_text)
+
+    json_path = output_dir / "baovuong_sections.json"
+    json_path.write_text(json.dumps(blocks, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    han_out, vi_out = [], []
+    for b in blocks:
+        han_out.append(f"### [{b['main_anchor']}] {b['title_han']} ({b['pages']})\n{b['han_text']}\n")
+        vi_out.append(f"### [{b['main_anchor']}] {b['title_viet']} ({b['pages']})\n{b['viet_text']}\n")
+
+    (output_dir / "han_full.txt").write_text("\n".join(han_out), encoding="utf-8")
+    (output_dir / "viet_dich.txt").write_text("\n".join(vi_out), encoding="utf-8")
+
+    audit_path = output_dir / "section_coverage_audit.json"
+    audit_path.write_text(json.dumps(audit, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    empty_h = sum(1 for b in blocks if not b["han_text"])
+    empty_v = sum(1 for b in blocks if not b["viet_text"])
+    ratio_audit = audit["ratio_audit"]
+    print(f"\n[*] Bảo Vương Tam Muội: {len(blocks)} Section Blocks | Thiếu vế: Hán={empty_h}, Việt={empty_v}")
+    print(
+        f"    - Độ phủ thân bài chữ Hán: {audit['zh_covered_cjk']:,}/{audit['zh_body_cjk']:,} "
+        f"({audit['zh_body_coverage_pct']}% thân bài; {audit['zh_total_coverage_pct']}% tổng text sạch)"
+    )
+    print(
+        f"    - Kiểm định tỷ lệ từ Việt / chữ Hán (Tukey IQR): khoảng chuẩn "
+        f"[{ratio_audit['lower_bound']}, {ratio_audit['upper_bound']}] "
+        f"(median={ratio_audit['median']}), ngoại lai={ratio_audit['anomaly_count']}"
+    )
+    for anom in ratio_audit["anomalies"]:
+        print(
+            f"      * [!] {anom['block_id']} ({anom['pages']}): "
+            f"ratio={anom['vi_han_ratio']} ({anom['direction']})"
+        )
+    print(f"    -> Đã xuất: {json_path}")
+    print(f"    -> {output_dir / 'han_full.txt'}")
+    print(f"    -> {output_dir / 'viet_dich.txt'}")
+    print(f"    -> {audit_path}")
+
+
 def run_parsing(input_dir: Path, output_dir: Path, book: str = "bachtruong") -> None:
     """
     Thực thi Stage 3 theo bộ sách đã chọn.
@@ -1265,8 +1538,10 @@ def run_parsing(input_dir: Path, output_dir: Path, book: str = "bachtruong") -> 
 
     if book == "bachtruong":
         _run_bachtruong_parsing(input_dir, output_dir)
-    else:
+    elif book == "bangcusi":
         _run_bangcusi_parsing(input_dir, output_dir)
+    else:
+        _run_baovuong_parsing(input_dir, output_dir)
 
     elapsed = time.time() - start_time
     print(f"\n[✓] Hoàn thành Stage 3 trong {elapsed:.2f}s")

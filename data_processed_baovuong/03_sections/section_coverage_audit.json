@@ -1,0 +1,294 @@
+{
+  "total_blocks": 30,
+  "zh_total_cjk": 36370,
+  "zh_titles_cjk": 210,
+  "zh_body_cjk": 36160,
+  "zh_covered_cjk": 36160,
+  "zh_body_coverage_pct": 100.0,
+  "zh_total_coverage_pct": 99.42,
+  "ratio_audit": {
+    "q1": 1.011,
+    "median": 1.054,
+    "q3": 1.079,
+    "iqr": 0.068,
+    "lower_bound": 0.909,
+    "upper_bound": 1.181,
+    "anomaly_count": 2,
+    "anomalies": [
+      {
+        "block_id": "bv_s09a",
+        "title_viet": "9. Khai thị thiền tịnh không hai (phần 1)",
+        "pages": "Vi:41-43|Zh:20-21",
+        "han_char_count": 1204,
+        "viet_word_count": 993,
+        "vi_han_ratio": 0.825,
+        "direction": "too_low"
+      },
+      {
+        "block_id": "bv_s23",
+        "title_viet": "23. Lược thuật chư Tổ vãng sanh",
+        "pages": "Vi:105-107|Zh:43-44",
+        "han_char_count": 880,
+        "viet_word_count": 1113,
+        "vi_han_ratio": 1.265,
+        "direction": "too_high"
+      }
+    ],
+    "per_block_ratios": [
+      {
+        "block_id": "bv_s01",
+        "title_viet": "1. Lời giới thiệu của Đại sư Ngẫu Ích",
+        "pages": "Vi:6-7|Zh:6",
+        "han_char_count": 356,
+        "viet_word_count": 368,
+        "vi_han_ratio": 1.034
+      },
+      {
+        "block_id": "bv_s02",
+        "title_viet": "2. Lời tựa",
+        "pages": "Vi:8|Zh:7",
+        "han_char_count": 174,
+        "viet_word_count": 159,
+        "vi_han_ratio": 0.914
+      },
+      {
+        "block_id": "bv_s03",
+        "title_viet": "3. Y, Chánh cõi Cực-Lạc",
+        "pages": "Vi:9-12|Zh:7-9",
+        "han_char_count": 1711,
+        "viet_word_count": 1682,
+        "vi_han_ratio": 0.983
+      },
+      {
+        "block_id": "bv_s04",
+        "title_viet": "4. Phá vọng hiển chơn",
+        "pages": "Vi:13-18|Zh:9-12",
+        "han_char_count": 2357,
+        "viet_word_count": 2335,
+        "vi_han_ratio": 0.991
+      },
+      {
+        "block_id": "bv_s05",
+        "title_viet": "5. Trách cứ nhận thức sai lầm",
+        "pages": "Vi:19-22|Zh:12-13",
+        "han_char_count": 1649,
+        "viet_word_count": 1708,
+        "vi_han_ratio": 1.036
+      },
+      {
+        "block_id": "bv_s06",
+        "title_viet": "6. Phân tích tâm Phật, quán huệ",
+        "pages": "Vi:23-30|Zh:13-16",
+        "han_char_count": 2837,
+        "viet_word_count": 2892,
+        "vi_han_ratio": 1.019
+      },
+      {
+        "block_id": "bv_s07",
+        "title_viet": "7. Tôn tượng Phật tại Đạo tràng",
+        "pages": "Vi:31-35|Zh:17-18",
+        "han_char_count": 1624,
+        "viet_word_count": 1642,
+        "vi_han_ratio": 1.011
+      },
+      {
+        "block_id": "bv_s08",
+        "title_viet": "8. Phá thuyết chấp không",
+        "pages": "Vi:36-40|Zh:18-20",
+        "han_char_count": 1665,
+        "viet_word_count": 1776,
+        "vi_han_ratio": 1.067
+      },
+      {
+        "block_id": "bv_s09a",
+        "title_viet": "9. Khai thị thiền tịnh không hai (phần 1)",
+        "pages": "Vi:41-43|Zh:20-21",
+        "han_char_count": 1204,
+        "viet_word_count": 993,
+        "vi_han_ratio": 0.825
+      },
+      {
+        "block_id": "bv_s09b",
+        "title_viet": "9. Khai thị thiền tịnh không hai (phần 2)",
+        "pages": "Vi:43-44|Zh:21-22",
+        "han_char_count": 255,
+        "viet_word_count": 275,
+        "vi_han_ratio": 1.078
+      },
+      {
+        "block_id": "bv_s10",
+        "title_viet": "10. Giải thích tâm chán Ta bà vui về Cực-Lạc",
+        "pages": "Vi:45-48|Zh:22-23",
+        "han_char_count": 1181,
+        "viet_word_count": 1223,
+        "vi_han_ratio": 1.036
+      },
+      {
+        "block_id": "bv_s11",
+        "title_viet": "11. Khuyến tu.",
+        "pages": "Vi:49-51|Zh:23-24",
+        "han_char_count": 1063,
+        "viet_word_count": 1131,
+        "vi_han_ratio": 1.064
+      },
+      {
+        "block_id": "bv_s12",
+        "title_viet": "12. Khuyên giữ giới sát sanh",
+        "pages": "Vi:52-58|Zh:25-27",
+        "han_char_count": 2247,
+        "viet_word_count": 2449,
+        "vi_han_ratio": 1.09
+      },
+      {
+        "block_id": "bv_s13",
+        "title_viet": "13. Khuyên giữ các giới",
+        "pages": "Vi:59-60|Zh:27",
+        "han_char_count": 428,
+        "viet_word_count": 471,
+        "vi_han_ratio": 1.1
+      },
+      {
+        "block_id": "bv_s14a",
+        "title_viet": "14. Khuyên nỗ lực tinh tấn (phần đầu)",
+        "pages": "Vi:61-62|Zh:28",
+        "han_char_count": 594,
+        "viet_word_count": 627,
+        "vi_han_ratio": 1.056
+      },
+      {
+        "block_id": "bv_s14b_mantra",
+        "title_viet": "14. Đà-la-ni Vãng Sanh",
+        "pages": "Vi:63|Zh:28",
+        "han_char_count": 142,
+        "viet_word_count": 142,
+        "vi_han_ratio": 1.0
+      },
+      {
+        "block_id": "bv_s14c",
+        "title_viet": "14. Khuyên nỗ lực tinh tấn (kết)",
+        "pages": "Vi:63|Zh:28",
+        "han_char_count": 21,
+        "viet_word_count": 21,
+        "vi_han_ratio": 1.0
+      },
+      {
+        "block_id": "bv_s15",
+        "title_viet": "15. Chánh hạnh",
+        "pages": "Vi:64-67|Zh:28-29",
+        "han_char_count": 1020,
+        "viet_word_count": 1139,
+        "vi_han_ratio": 1.117
+      },
+      {
+        "block_id": "bv_s16",
+        "title_viet": "16. Biện minh phương cách tu tam muội",
+        "pages": "Vi:68-75|Zh:30-32",
+        "han_char_count": 2712,
+        "viet_word_count": 2815,
+        "vi_han_ratio": 1.038
+      },
+      {
+        "block_id": "bv_s17",
+        "title_viet": "17. Nghi thức tu Tam muội",
+        "pages": "Vi:76-79|Zh:32-34",
+        "han_char_count": 1336,
+        "viet_word_count": 1461,
+        "vi_han_ratio": 1.094
+      },
+      {
+        "block_id": "bv_s18",
+        "title_viet": "18. Tán thán đức hóa độ của Phật",
+        "pages": "Vi:80-84|Zh:34-36",
+        "han_char_count": 1613,
+        "viet_word_count": 1700,
+        "vi_han_ratio": 1.054
+      },
+      {
+        "block_id": "bv_s19",
+        "title_viet": "19. Mười điều chướng ngại",
+        "pages": "Vi:85-88|Zh:36-37",
+        "han_char_count": 1252,
+        "viet_word_count": 1332,
+        "vi_han_ratio": 1.064
+      },
+      {
+        "block_id": "bv_s20",
+        "title_viet": "20. Nghĩa nhứt hạnh Tam muội.",
+        "pages": "Vi:89-95|Zh:37-40",
+        "han_char_count": 2603,
+        "viet_word_count": 2743,
+        "vi_han_ratio": 1.054
+      },
+      {
+        "block_id": "bv_s21",
+        "title_viet": "21. Hiển thị một nguyện gồm đủ bốn nghĩa",
+        "pages": "Vi:96-100|Zh:40-41",
+        "han_char_count": 1387,
+        "viet_word_count": 1528,
+        "vi_han_ratio": 1.102
+      },
+      {
+        "block_id": "bv_s22",
+        "title_viet": "22. Giải thích nghĩa niệm Phật tiêu tội",
+        "pages": "Vi:101-104|Zh:41-43",
+        "han_char_count": 1377,
+        "viet_word_count": 1486,
+        "vi_han_ratio": 1.079
+      },
+      {
+        "block_id": "bv_s23",
+        "title_viet": "23. Lược thuật chư Tổ vãng sanh",
+        "pages": "Vi:105-107|Zh:43-44",
+        "han_char_count": 880,
+        "viet_word_count": 1113,
+        "vi_han_ratio": 1.265
+      },
+      {
+        "block_id": "bv_s24a",
+        "title_viet": "24. Hồi hướng, khuyên cầu vãng sanh (phần đầu)",
+        "pages": "Vi:108-109|Zh:44",
+        "han_char_count": 421,
+        "viet_word_count": 477,
+        "vi_han_ratio": 1.133
+      },
+      {
+        "block_id": "bv_s24b_gatha",
+        "title_viet": "24. Hồi hướng, khuyên cầu vãng sanh (kệ)",
+        "pages": "Vi:109|Zh:44",
+        "han_char_count": 112,
+        "viet_word_count": 110,
+        "vi_han_ratio": 0.982
+      },
+      {
+        "block_id": "bv_s24c",
+        "title_viet": "24. Hồi hướng, khuyên cầu vãng sanh (kết)",
+        "pages": "Vi:109-110|Zh:44",
+        "han_char_count": 55,
+        "viet_word_count": 56,
+        "vi_han_ratio": 1.018
+      },
+      {
+        "block_id": "bv_s25",
+        "title_viet": "Phụ Lục 1: Niệm Phật phá vọng",
+        "pages": "Vi:111-115|Zh:46-48",
+        "han_char_count": 1884,
+        "viet_word_count": 1921,
+        "vi_han_ratio": 1.02
+      }
+    ]
+  },
+  "known_unilateral_omissions": [
+    {
+      "block_id": "bv_s09a",
+      "side": "Zh",
+      "pages": "Zh:21|Vi:43",
+      "reason": "Bản Việt lược bỏ không dịch đoạn công án khẩu ngữ 11 câu (若謂此說是曹溪門下搕[打-丁+(天/韭)]堆頭... 豈可謂彼語有不同，而妄認禪佛為異行哉？)."
+    },
+    {
+      "block_id": "bv_s25",
+      "side": "Zh",
+      "pages": "Zh:48|Vi:115",
+      "reason": "Bản Việt giữ câu ghi ngày (Hồng Võ ngày 23 tháng chín năm Ất Hợi) nhưng lược bỏ câu duyên khởi trước đó (此說因吾卿大方李公居士作勸念佛圖，請著語於中，故述此云。)."
+    }
+  ]
+}
