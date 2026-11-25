@@ -1,0 +1,162 @@
+{
+  "input_pairs": 1040,
+  "output_pairs": 1032,
+  "median_vi_han_ratio": 1.0571,
+  "han_sentences_covered": 1598,
+  "han_sentences_dropped": 14,
+  "viet_sentences_covered": 1160,
+  "action_counts": {
+    "rebalance_boundary_and_absorb_10": 1,
+    "trim_untranslated_koan_and_rebalance": 1,
+    "merge_cross_clause_boundary": 2,
+    "trim_untranslated_clause": 2,
+    "drop_unmatched_omission": 1
+  },
+  "events": [
+    {
+      "block_id": "bv_s06",
+      "action": "rebalance_boundary_and_absorb_10",
+      "from_types": [
+        "3-1",
+        "3-1",
+        "1-0"
+      ],
+      "to_types": [
+        "4-1",
+        "3-1"
+      ],
+      "moved_han_indices": [
+        71,
+        74
+      ],
+      "pairs": [
+        {
+          "han": "然非眾生能感，則諸佛亦豈能應？能感如水、能應如日，是故始覺合本，猶白月昇天，應入淨想，如影現百川。有感有應。此二道交，是為入眾生心想之義也。",
+          "viet": "Chúng sanh năng cảm thì chư Phật năng ứng, năng cảm như nước, năng ứng như bầu trời, thỉ giác hiệp với bổn giác như trăng tròn giữa trời lộng, ứng nhập tịnh tướng như ảnh hiện trăm sông, cảm ứng đạo giao, ấy là nghĩa nhập chúng sanh tâm tưởng."
+        },
+        {
+          "han": "又法界身者即佛身也，無所不遍故，以法界為體。若能得此觀佛三昧，則觀解心契入佛體、佛體入觀解心，斯乃始覺解於本覺，是故本覺入於始覺。有解有入，此二相應，是為入眾生心想中也。",
+          "viet": "Lại pháp giới thân tức là Phật thân, lấy pháp giới làm thể nên châu biến cùng khắp, khi được Phật tam muội quán này thì quán tâm khế nhập Phật thể, Phật thể nhập quán tâm, đây là thỉ giác ngộ được bổn giác, nên bổn giác nhập vào thỉ giác, có ngộ có nhập cả hai tương ứng tức nhập vào tâm tưởng chúng sanh vậy."
+        }
+      ]
+    },
+    {
+      "block_id": "bv_s09a",
+      "action": "trim_untranslated_koan_and_rebalance",
+      "from_types": [
+        "2-1",
+        "7-1",
+        "1-0",
+        "1-0",
+        "1-0",
+        "1-0"
+      ],
+      "to_types": [
+        "1-1",
+        "2-1"
+      ],
+      "dropped_han_indices": [
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56
+      ],
+      "dropped_han_sentences": [
+        "若謂此說是曹溪門下搕[打-丁+(天/韭)]堆頭觸著得底，且未曾夢見在，我早打折爾驢腰間，恐不容汝如此計較。",
+        "答：亦不外此計較。",
+        "又汝莫謂計較有心、計較無心。",
+        "我幾曾計較來？",
+        "問：只此早是計較了。",
+        "答：我適來說什麼底？",
+        "問者不會，良久又問：若一切是佛，則糞箕苕箒皆可酬彼所問，何特以極劣乾屎橛而作答耶？",
+        "答：既一切是佛，則門窓戶闥目前諸境皆可為問，何特取是勝之佛而為問耶？",
+        "故知問者心地本純、太取其高，而答者欲破彼執，反取其劣耳。",
+        "若知屎橛非劣，則佛亦且非優，豈可謂彼語有不同，而妄認禪佛為異行哉？"
+      ],
+      "pairs": [
+        {
+          "han": "六年苦行，降魔說法，於無生滅平等法中唱生唱滅、賣弄千端，攪動世界、惱亂一切，使平地上死人無數，豈不天下太平。",
+          "viet": "Một đời mô phạm, sáu năm khổ hạnh, hàng ma thuyết pháp, nơi pháp bình đẳng vô sanh vô diệt, nói sanh nói diệt, quấy động thế giới, não loạn tất cả, phá lộng hiển chơn, khiến người người tỏ ngộ, há không phải thiên hạ thái bình sao?"
+        },
+        {
+          "han": "咦到這裏，切忌錯會。不得動著，動著則喫我手中痛棒有分。",
+          "viet": "Phải suy nghĩ kỷ tránh xa lầm lẫn, không được dao động, dao động thì tự đã có phần sai quấy."
+        }
+      ]
+    },
+    {
+      "block_id": "bv_s17",
+      "action": "merge_cross_clause_boundary",
+      "reason": "Vế cuối '乃能遠破界之相也。' của H[53] nằm ở đầu V[38].",
+      "from_types": [
+        "1-1",
+        "1-1"
+      ],
+      "to_type": "2-2",
+      "han": "若如經旨，則當重建道場，再行懺悔，乃能遠破界之相也。行人可不畏哉？",
+      "viet": "Trong kinh nói: Nếu giới bị phá phải nên kiến lập lại đạo tràng, phải thật hành sám hối lại. Vậy phải xa lìa các duyên phá hoại sự kiết giới, hành nhơn có thể chẳng cẩn thận ư!"
+    },
+    {
+      "block_id": "bv_s19",
+      "action": "trim_untranslated_clause",
+      "from_type": "2-1",
+      "to_type": "1-1",
+      "dropped_han_indices": [
+        30
+      ],
+      "dropped_han_sentences": [
+        "世無難則驕奢必起，"
+      ],
+      "han": "心無障則所學躐等，",
+      "viet": "Đời không khúc mắc thì sở học không thấu đáo."
+    },
+    {
+      "block_id": "bv_s24a",
+      "action": "merge_cross_clause_boundary",
+      "reason": "Vế cuối '五體投地胡跪合掌，志心奉勸。' của H[11] nằm ở đầu V[12].",
+      "from_types": [
+        "1-1",
+        "1-1"
+      ],
+      "to_type": "2-2",
+      "han": "以此根身，即於一切眾生之前，盡未來際不生疲厭，供養恭敬如事世尊，五體投地胡跪合掌，志心奉勸。勸以偈曰：",
+      "viet": "Xin đem căn thân này vì tất cả chúng sanh cùng tận đời vị lai cúng dường kính lễ thừa sự đức Thế Tôn không sanh lòng mỏi mệt. Xin đem năm vóc sát đất, quỳ thẳng chấp tay hết lòng khuyến thỉnh, thưa rằng:"
+    },
+    {
+      "block_id": "bv_s25",
+      "action": "trim_untranslated_clause",
+      "from_type": "4-1",
+      "to_type": "2-1",
+      "dropped_han_indices": [
+        57,
+        58
+      ],
+      "dropped_han_sentences": [
+        "今彼三家村裏愚夫愚婦，雖不識理，以信實有彼土故，於命終時反得往生。",
+        "彼畏有陷空之人，因認緣影為心，謂無外土故，雖修道行，還受生死。"
+      ],
+      "han": "如是而修，譬如一滴投海便同一味，方知大海即自己也。豈有一行虛棄不成功德者哉？",
+      "viet": "Ngộ được lý duy tâm Tịnh-Độ, cứ vậy mà tu tập, ví như một giọt nước rơi vào biển cả liền đồng một vị, mới biết biển cả tự như vậy, há lại có một hạnh hư ngụy mà chẳng có công đức hay sao?"
+    },
+    {
+      "block_id": "bv_s25",
+      "action": "drop_unmatched_omission",
+      "original_type": "1-0",
+      "dropped_han_indices": [
+        72
+      ],
+      "dropped_han_sentences": [
+        "此說因吾卿大方李公居士作勸念佛圖，請著語於中，故述此云。"
+      ],
+      "dropped_viet_indices": [],
+      "han": "此說因吾卿大方李公居士作勸念佛圖，請著語於中，故述此云。",
+      "viet": ""
+    }
+  ]
+}
