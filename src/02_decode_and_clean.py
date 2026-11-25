@@ -42,6 +42,10 @@ BOOK_DECODE_PROFILES: Dict[str, Dict[str, str]] = {
         "default_input_dir": "data_processed_bangcusi/01_raw_txt",
         "default_output_dir": "data_processed_bangcusi/02_decoded_txt",
     },
+    "baovuong": {
+        "default_input_dir": "data_processed_baovuong/01_raw_txt",
+        "default_output_dir": "data_processed_baovuong/02_decoded_txt",
+    },
 }
 
 _XML_CTRL_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
@@ -52,6 +56,21 @@ _BANGCUSI_ZH_WRAPPERS = {
     "優婆塞世燈重梓",
     "龐居士詩卷中",
     "龐居士詩卷下",
+}
+_BAOVUONG_VI_FOOTNOTE_RE = re.compile(r"\s*\((?:[1-9]|1\d|2[0-4]|8a)\)")
+_BAOVUONG_VI_DROP_LINES = {
+    "Trí Húc đạo nhơn",
+    "tự Ngẫu-Ích cẩn bút",
+    "(Liên Tông Cửu tổ)",
+}
+_BAOVUONG_ELLIPSIS_RE = re.compile(r"v\.\s*v(?:\.+|…)|\.{2,}|…", re.IGNORECASE)
+_BAOVUONG_ZH_WRAPPERS = {
+    "蕅益道人智旭著",
+    "右序編錄乎淨信堂初集，今鈔出冠于篇首也。",
+    "四明鄞江沙門妙叶集",
+    "寶王三昧念佛直指卷上(終)",
+    "寶王三昧念佛直指卷下",
+    "寶王三昧念佛直指下",
 }
 
 
@@ -411,6 +430,256 @@ def _run_bangcusi_decoding(input_dir: Path, output_dir: Path) -> None:
     print(f"[✓] Đã lưu thống kê làm sạch: {stats_path}")
 
 
+def _normalize_baovuong_vi_line(line: str) -> Tuple[str, int, int]:
+    """
+    Chuẩn hóa 1 dòng tiếng Việt của Bảo Vương Tam Muội:
+    - Xóa 25 chỉ mục chú thích (1)..(24), (8a) nhưng giữ nguyên các ngoặc đơn nội dung như (100.000).
+    - Sửa dấu câu kép phát sinh sau chú thích (vd: '! .') và bảo vệ dấu lửng / 'v.v...' khi chỉnh khoảng trắng.
+    """
+    s = unicodedata.normalize("NFC", line)
+    s, fn_count = _BAOVUONG_VI_FOOTNOTE_RE.subn("", s)
+    s, dp_count = re.subn(r"([!?])\s*(?:\.\s*)+", r"\1", s)
+
+    ellipsis_tokens = []
+
+    def _save_ellipsis(match: re.Match) -> str:
+        ellipsis_tokens.append(match.group(0))
+        return f"__ELLIP_{len(ellipsis_tokens) - 1}__"
+
+    s = _BAOVUONG_ELLIPSIS_RE.sub(_save_ellipsis, s)
+    s = re.sub(r"\s+([,.:;!?])", r"\1", s)
+    s = re.sub(r"([,.:;!?])([^\s0-9\"'”’\),.:;!?])", r"\1 \2", s)
+
+    for idx, tok in enumerate(ellipsis_tokens):
+        placeholder = f"__ELLIP_{idx}__"
+        s = re.sub(
+            re.escape(placeholder) + r"(?=[^\s\"'”’\),.:;!?])",
+            lambda _, t=tok: t + " ",
+            s,
+        )
+        s = s.replace(placeholder, tok)
+
+    s = re.sub(r"[ \t]+", " ", s).strip()
+    return s, fn_count, dp_count
+
+
+def process_baovuong_vi_text(raw_text: str) -> Tuple[str, Dict[str, int]]:
+    """
+    Làm sạch bản Việt của Bảo Vương Tam Muội Niệm Phật Trực Chỉ:
+    - Bỏ trang 1-5 (bìa, lời giới thiệu HT. Đức Niệm, mục lục) và trang 116-127 (Phụ lục 2-3, Chú thích, Hồi hướng).
+    - Tại trang 6, cắt phần tiêu đề bìa đứng trước '1. Lời giới thiệu của Đại sư Ngẫu Ích'.
+    - Xóa dòng số trang, chữ ký cuối trang 7, 25 chỉ mục chú thích (1)..(24)/(8a) và chuẩn hóa dấu câu.
+    """
+    ctrl_removed = len(_XML_CTRL_RE.findall(raw_text))
+    cleaned_raw = unicodedata.normalize("NFC", _XML_CTRL_RE.sub("", raw_text))
+    pages = cleaned_raw.split("=== TRANG ")
+
+    cleaned_pages = []
+    stats = {
+        "ctrl_chars_removed": ctrl_removed,
+        "skipped_front_pages": 0,
+        "skipped_back_pages": 0,
+        "dropped_page_nums": 0,
+        "dropped_wrappers": 0,
+        "footnotes_stripped": 0,
+        "double_punct_fixed": 0,
+    }
+
+    for page_block in pages:
+        if not page_block.strip():
+            continue
+        first_line, _, content = page_block.partition("\n")
+        page_num_str = first_line.replace("===", "").strip()
+        try:
+            page_num = int(page_num_str)
+        except ValueError:
+            page_num = 0
+
+        if 1 <= page_num <= 5:
+            stats["skipped_front_pages"] += 1
+            continue
+        if page_num >= 116:
+            stats["skipped_back_pages"] += 1
+            continue
+
+        if page_num == 6:
+            marker = "1. Lời giới thiệu của Đại sư Ngẫu Ích"
+            idx = content.find(marker)
+            if idx != -1:
+                content = content[idx:]
+
+        banner = f"=== TRANG {page_num_str} ==="
+        processed_lines = []
+        for line in content.splitlines():
+            line_str = line.strip()
+            if not line_str:
+                processed_lines.append("")
+                continue
+            if re.fullmatch(r"[0-9]+", line_str):
+                stats["dropped_page_nums"] += 1
+                continue
+            if line_str in _BAOVUONG_VI_DROP_LINES:
+                stats["dropped_wrappers"] += 1
+                continue
+
+            proc_line, fn_cnt, dp_cnt = _normalize_baovuong_vi_line(line_str)
+            stats["footnotes_stripped"] += fn_cnt
+            stats["double_punct_fixed"] += dp_cnt
+            processed_lines.append(proc_line)
+
+        page_body = re.sub(r"\n{3,}", "\n\n", "\n".join(processed_lines)).strip()
+        # Gắn lại dấu câu bị rớt sang đầu dòng do ngắt dòng PDF (vd: 'hay sao\n? Đức')
+        page_body = re.sub(r"[ \t]*\n+([,.:;!?](?!\.))", r"\1", page_body)
+        cleaned_pages.append(f"{banner}\n{page_body}" if page_body else banner)
+
+    return "\n\n".join(cleaned_pages) + "\n", stats
+
+
+def process_baovuong_zh_text(raw_text: str) -> Tuple[str, Dict[str, int]]:
+    """
+    Làm sạch bản Hán của Bảo Vương Tam Muội Niệm Phật Trực Chỉ (T1974):
+    - Bỏ trang 1-5 (bìa, mục lục CBETA, bài tựa 1), trang 45 (đồ hình), trang 49-50 (CBETA cuối sách).
+    - Cắt biên nội trang tại trang 6 (giữ bài tựa 2, bỏ tổng mục), trang 7 (từ 巻上並序),
+      trang 46 (từ 附破妄念佛說), và trang 48 (trước 跋語).
+    - Xóa số trang chạy, các dòng wrapper và chú âm '(與奈同音)' nhưng bảo toàn '\\u3000' và tổ tự thức '[...]'.
+    """
+    ctrl_removed = len(_XML_CTRL_RE.findall(raw_text))
+    cleaned_raw = unicodedata.normalize("NFC", _XML_CTRL_RE.sub("", raw_text))
+    pages = cleaned_raw.split("=== TRANG ")
+
+    cleaned_pages = []
+    stats = {
+        "ctrl_chars_removed": ctrl_removed,
+        "skipped_front_pages": 0,
+        "skipped_diagram_pages": 0,
+        "skipped_back_pages": 0,
+        "dropped_page_nums": 0,
+        "dropped_wrappers": 0,
+        "stripped_zh_glosses": 0,
+    }
+
+    def _slice_lines(lines: list, start_marker: str = "", end_marker: str = "") -> list:
+        lo = 0
+        if start_marker:
+            for i, ln in enumerate(lines):
+                if ln.strip() == start_marker:
+                    lo = i
+                    break
+        hi = len(lines)
+        if end_marker:
+            for i in range(lo, len(lines)):
+                if lines[i].strip() == end_marker:
+                    hi = i
+                    break
+        return lines[lo:hi]
+
+    for page_block in pages:
+        if not page_block.strip():
+            continue
+        first_line, _, content = page_block.partition("\n")
+        page_num_str = first_line.replace("===", "").strip()
+        try:
+            page_num = int(page_num_str)
+        except ValueError:
+            page_num = 0
+
+        if 1 <= page_num <= 5:
+            stats["skipped_front_pages"] += 1
+            continue
+        if page_num == 45:
+            stats["skipped_diagram_pages"] += 1
+            continue
+        if page_num >= 49:
+            stats["skipped_back_pages"] += 1
+            continue
+
+        raw_lines = []
+        for line in content.splitlines():
+            stripped = line.strip(" \t\r\n")
+            if stripped and re.fullmatch(r"[0-9]+", stripped):
+                stats["dropped_page_nums"] += 1
+                continue
+            raw_lines.append(stripped)
+
+        if page_num == 6:
+            raw_lines = _slice_lines(raw_lines, start_marker="刻寶王三昧念佛直指序", end_marker="寶王三昧念佛直指總目")
+        elif page_num == 7:
+            raw_lines = _slice_lines(raw_lines, start_marker="寶王三昧念佛直指卷上(并序)")
+        elif page_num == 46:
+            raw_lines = _slice_lines(raw_lines, start_marker="附破妄念佛說(一名直指心要)")
+        elif page_num == 48:
+            raw_lines = _slice_lines(raw_lines, end_marker="跋語")
+
+        banner = f"=== TRANG {page_num_str} ==="
+        processed_lines = []
+        for s in raw_lines:
+            if not s:
+                processed_lines.append("")
+                continue
+            s = _normalize_cjk_compat(s)
+            if s in _BAOVUONG_ZH_WRAPPERS:
+                stats["dropped_wrappers"] += 1
+                continue
+            s, gloss_cnt = re.subn(r"\(與奈同音\)", "", s)
+            stats["stripped_zh_glosses"] += gloss_cnt
+            processed_lines.append(s)
+
+        page_body = re.sub(r"\n{3,}", "\n\n", "\n".join(processed_lines)).strip()
+        cleaned_pages.append(f"{banner}\n{page_body}" if page_body else banner)
+
+    return "\n\n".join(cleaned_pages) + "\n", stats
+
+
+def _run_baovuong_decoding(input_dir: Path, output_dir: Path) -> None:
+    vi_stats: Dict[str, int] = {}
+    zh_stats: Dict[str, int] = {}
+
+    vi_raw_path = input_dir / "vi_raw.txt"
+    vi_out_path = output_dir / "vi_decoded.txt"
+    if vi_raw_path.exists():
+        print("\n[*] Đang làm sạch bản Việt (Bảo Vương Tam Muội Niệm Phật Trực Chỉ)...")
+        vi_raw = vi_raw_path.read_text(encoding="utf-8")
+        vi_decoded, vi_stats = process_baovuong_vi_text(vi_raw)
+        vi_out_path.write_text(vi_decoded, encoding="utf-8")
+        print(f"[✓] Đã lưu bản Việt sạch: {vi_out_path} ({len(vi_decoded):,} ký tự)")
+        print(
+            f"    -> Bỏ {vi_stats['skipped_front_pages']} trang đầu, "
+            f"{vi_stats['skipped_back_pages']} trang cuối, "
+            f"{vi_stats['dropped_page_nums']} dòng số trang, "
+            f"{vi_stats['dropped_wrappers']} dòng chữ ký/wrapper, "
+            f"xóa {vi_stats['footnotes_stripped']} chỉ mục chú thích, "
+            f"sửa {vi_stats['double_punct_fixed']} lỗi dấu câu kép."
+        )
+    else:
+        print(f"[x] Không tìm thấy file {vi_raw_path}")
+
+    zh_raw_path = input_dir / "zh_raw.txt"
+    zh_out_path = output_dir / "zh_decoded.txt"
+    if zh_raw_path.exists():
+        print("\n[*] Đang làm sạch bản Hán (Bảo Vương Tam Muội Niệm Phật Trực Chỉ)...")
+        zh_raw = zh_raw_path.read_text(encoding="utf-8")
+        zh_decoded, zh_stats = process_baovuong_zh_text(zh_raw)
+        zh_out_path.write_text(zh_decoded, encoding="utf-8")
+        print(f"[✓] Đã lưu bản Hán sạch:  {zh_out_path} ({len(zh_decoded):,} ký tự)")
+        print(
+            f"    -> Bỏ {zh_stats['skipped_front_pages']} trang đầu, "
+            f"{zh_stats['skipped_diagram_pages']} trang đồ hình, "
+            f"{zh_stats['skipped_back_pages']} trang cuối, "
+            f"{zh_stats['dropped_page_nums']} dòng số trang, "
+            f"{zh_stats['dropped_wrappers']} dòng wrapper, "
+            f"xóa {zh_stats['stripped_zh_glosses']} chú âm nhỏ."
+        )
+    else:
+        print(f"[x] Không tìm thấy file {zh_raw_path}")
+
+    stats_path = output_dir / "decode_stats.json"
+    stats_path.write_text(
+        json.dumps({"vi": vi_stats, "zh": zh_stats}, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    print(f"[✓] Đã lưu thống kê làm sạch: {stats_path}")
+
+
 def run_decoding(input_dir: Path, output_dir: Path, book: str = "bachtruong") -> None:
     """
     Hàm thực thi Stage 2 theo bộ sách đã chọn.
@@ -431,8 +700,10 @@ def run_decoding(input_dir: Path, output_dir: Path, book: str = "bachtruong") ->
 
     if book == "bachtruong":
         _run_bachtruong_decoding(input_dir, output_dir)
-    else:
+    elif book == "bangcusi":
         _run_bangcusi_decoding(input_dir, output_dir)
+    else:
+        _run_baovuong_decoding(input_dir, output_dir)
 
     elapsed = time.time() - start_time
     print("\n" + "=" * 70)

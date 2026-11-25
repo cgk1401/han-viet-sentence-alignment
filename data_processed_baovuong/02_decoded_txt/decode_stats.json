@@ -1,0 +1,20 @@
+{
+  "vi": {
+    "ctrl_chars_removed": 0,
+    "skipped_front_pages": 5,
+    "skipped_back_pages": 12,
+    "dropped_page_nums": 110,
+    "dropped_wrappers": 3,
+    "footnotes_stripped": 25,
+    "double_punct_fixed": 1
+  },
+  "zh": {
+    "ctrl_chars_removed": 0,
+    "skipped_front_pages": 5,
+    "skipped_diagram_pages": 1,
+    "skipped_back_pages": 2,
+    "dropped_page_nums": 42,
+    "dropped_wrappers": 7,
+    "stripped_zh_glosses": 1
+  }
+}
