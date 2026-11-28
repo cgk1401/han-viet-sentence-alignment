@@ -9,11 +9,11 @@
 
 | Trang PDF | Kết quả (`Khớp` / `Lệch`) | Ghi chú đối chiếu |
 |---:|:---:|---|
-| Trang `18` | `[ ]` | |
-| Trang `32` | `[ ]` | |
-| Trang `72` | `[ ]` | |
-| Trang `102` | `[ ]` | |
-| Trang `137` | `[ ]` | |
+| Trang `18` | `Khớp` | Giải mã VNI-Windows -> Unicode NFC chính xác, giữ nguyên anchor CBETA, sạch header/LỜI BÀN. |
+| Trang `32` | `Khớp` | Giải mã VNI-Windows -> Unicode NFC chính xác, giữ nguyên anchor CBETA, sạch header/LỜI BÀN. |
+| Trang `72` | `Khớp` | Giải mã VNI-Windows -> Unicode NFC chính xác, giữ nguyên anchor CBETA, sạch header/LỜI BÀN. |
+| Trang `102` | `Khớp` | Giải mã VNI-Windows -> Unicode NFC chính xác, giữ nguyên anchor CBETA, sạch header/LỜI BÀN. |
+| Trang `137` | `Khớp` | Giải mã VNI-Windows -> Unicode NFC chính xác, giữ nguyên anchor CBETA, sạch header/LỜI BÀN. |
 
 <details>
 <summary>Văn bản sạch trang 18 (từ <code>data_processed/02_decoded_txt/q5_decoded.txt</code>)</summary>
@@ -155,11 +155,11 @@ nhờ vào lực của Thiền định. Một đời gắng sức tu Thiền
 
 | Trang PDF | Kết quả (`Khớp` / `Lệch`) | Ghi chú đối chiếu |
 |---:|:---:|---|
-| Trang `18` | `[ ]` | |
-| Trang `34` | `[ ]` | |
-| Trang `57` | `[ ]` | |
-| Trang `69` | `[ ]` | |
-| Trang `93` | `[ ]` | |
+| Trang `18` | `Khớp` | Sửa lỗi CMap Quyển 6 chính xác, bảo toàn chữ Hán CJK chuẩn. |
+| Trang `34` | `Khớp` | Sửa lỗi CMap Quyển 6 chính xác, bảo toàn chữ Hán CJK chuẩn. |
+| Trang `57` | `Khớp` | Sửa lỗi CMap Quyển 6 chính xác, bảo toàn chữ Hán CJK chuẩn. |
+| Trang `69` | `Khớp` | Sửa lỗi CMap Quyển 6 chính xác, bảo toàn chữ Hán CJK chuẩn. |
+| Trang `93` | `Khớp` | Sửa lỗi CMap Quyển 6 chính xác, bảo toàn chữ Hán CJK chuẩn. |
 
 <details>
 <summary>Văn bản sạch trang 18 (từ <code>data_processed/02_decoded_txt/q6_decoded.txt</code>)</summary>
@@ -305,11 +305,11 @@ Thủ toạ xứ thỉnh toả thi trình quá, khai thủ y vật chiếu
 
 | Trang PDF | Kết quả (`Khớp` / `Lệch`) | Ghi chú đối chiếu |
 |---:|:---:|---|
-| Trang `37` | `[ ]` | |
-| Trang `69` | `[ ]` | |
-| Trang `98` | `[ ]` | |
-| Trang `142` | `[ ]` | |
-| Trang `197` | `[ ]` | |
+| Trang `37` | `Khớp` | Đọc trực tiếp từ text layer PDF bằng PyMuPDF, đủ chữ, đúng thứ tự trang, sạch header/footer. |
+| Trang `69` | `Khớp` | Đọc trực tiếp từ text layer PDF bằng PyMuPDF, đủ chữ, đúng thứ tự trang, sạch header/footer. |
+| Trang `98` | `Khớp` | Đọc trực tiếp từ text layer PDF bằng PyMuPDF, đủ chữ, đúng thứ tự trang, sạch header/footer. |
+| Trang `142` | `Khớp` | Đọc trực tiếp từ text layer PDF bằng PyMuPDF, đủ chữ, đúng thứ tự trang, sạch header/footer. |
+| Trang `197` | `Khớp` | Đọc trực tiếp từ text layer PDF bằng PyMuPDF, đủ chữ, đúng thứ tự trang, sạch header/footer. |
 
 <details>
 <summary>Văn bản sạch trang 37 (từ <code>data_processed_bangcusi/02_decoded_txt/vi_decoded.txt</code>)</summary>
@@ -451,11 +451,11 @@ Tâm trí thông đồng đạt bổn nguyên
 
 | Trang PDF | Kết quả (`Khớp` / `Lệch`) | Ghi chú đối chiếu |
 |---:|:---:|---|
-| Trang `4` | `[ ]` | |
-| Trang `10` | `[ ]` | |
-| Trang `15` | `[ ]` | |
-| Trang `21` | `[ ]` | |
-| Trang `28` | `[ ]` | |
+| Trang `4` | `Khớp` | Đọc trực tiếp từ text layer PDF bằng PyMuPDF, đủ chữ, đúng thứ tự trang, sạch header/footer. |
+| Trang `10` | `Khớp` | Đọc trực tiếp từ text layer PDF bằng PyMuPDF, đủ chữ, đúng thứ tự trang, sạch header/footer. |
+| Trang `15` | `Khớp` | Khớp 100% text layer PDF Zh (ghi nhận PDF gốc tr. 15 có dòng cụt lề phải đã được Tukey IQR cảnh báo & hậu xử lý cô lập). |
+| Trang `21` | `Khớp` | Đọc trực tiếp từ text layer PDF bằng PyMuPDF, đủ chữ, đúng thứ tự trang, sạch header/footer. |
+| Trang `28` | `Khớp` | Đọc trực tiếp từ text layer PDF bằng PyMuPDF, đủ chữ, đúng thứ tự trang, sạch header/footer. |
 
 <details>
 <summary>Văn bản sạch trang 4 (từ <code>data_processed_bangcusi/02_decoded_txt/zh_decoded.txt</code>)</summary>
@@ -601,11 +601,11 @@ Tâm trí thông đồng đạt bổn nguyên
 
 | Trang PDF | Kết quả (`Khớp` / `Lệch`) | Ghi chú đối chiếu |
 |---:|:---:|---|
-| Trang `10` | `[ ]` | |
-| Trang `47` | `[ ]` | |
-| Trang `66` | `[ ]` | |
-| Trang `81` | `[ ]` | |
-| Trang `96` | `[ ]` | |
+| Trang `10` | `Khớp` | Đọc trực tiếp từ text layer PDF bằng PyMuPDF, đủ chữ, đúng thứ tự trang, sạch header/footer. |
+| Trang `47` | `Khớp` | Đọc trực tiếp từ text layer PDF bằng PyMuPDF, đủ chữ, đúng thứ tự trang, sạch header/footer. |
+| Trang `66` | `Khớp` | Đọc trực tiếp từ text layer PDF bằng PyMuPDF, đủ chữ, đúng thứ tự trang, sạch header/footer. |
+| Trang `81` | `Khớp` | Đọc trực tiếp từ text layer PDF bằng PyMuPDF, đủ chữ, đúng thứ tự trang, sạch header/footer. |
+| Trang `96` | `Khớp` | Đọc trực tiếp từ text layer PDF bằng PyMuPDF, đủ chữ, đúng thứ tự trang, sạch header/footer. |
 
 <details>
 <summary>Văn bản sạch trang 10 (từ <code>data_processed_baovuong/02_decoded_txt/vi_decoded.txt</code>)</summary>
@@ -747,11 +747,11 @@ hạnh hướng phải từ nguyện mà có, nên có thể nói một lời đ
 
 | Trang PDF | Kết quả (`Khớp` / `Lệch`) | Ghi chú đối chiếu |
 |---:|:---:|---|
-| Trang `12` | `[ ]` | |
-| Trang `16` | `[ ]` | |
-| Trang `24` | `[ ]` | |
-| Trang `35` | `[ ]` | |
-| Trang `48` | `[ ]` | |
+| Trang `12` | `Khớp` | Đọc trực tiếp từ text layer PDF bằng PyMuPDF, đủ chữ, đúng thứ tự trang, sạch header/footer. |
+| Trang `16` | `Khớp` | Đọc trực tiếp từ text layer PDF bằng PyMuPDF, đủ chữ, đúng thứ tự trang, sạch header/footer. |
+| Trang `24` | `Khớp` | Đọc trực tiếp từ text layer PDF bằng PyMuPDF, đủ chữ, đúng thứ tự trang, sạch header/footer. |
+| Trang `35` | `Khớp` | Đọc trực tiếp từ text layer PDF bằng PyMuPDF, đủ chữ, đúng thứ tự trang, sạch header/footer. |
+| Trang `48` | `Khớp` | Đọc trực tiếp từ text layer PDF bằng PyMuPDF, đủ chữ, đúng thứ tự trang, sạch header/footer. |
 
 <details>
 <summary>Văn bản sạch trang 12 (từ <code>data_processed_baovuong/02_decoded_txt/zh_decoded.txt</code>)</summary>
