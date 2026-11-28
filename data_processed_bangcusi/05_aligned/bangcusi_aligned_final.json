@@ -5570,12 +5570,11 @@
         4
       ],
       "viet_indices": [
-        3,
-        4
+        3
       ],
-      "type": "1-2",
+      "type": "1-1",
       "han": "主曰：「祇如居士意作麼生？」",
-      "viet": "-Ý ông là sao? Ông bèn đọc bài kệ."
+      "viet": "-Ý ông là sao?"
     },
     {
       "block_id": "bcs_d15b_ke3bai",
@@ -5592,7 +5591,7 @@
       ],
       "type": "3-1",
       "han": "士有偈曰：「心如境亦如，無實亦無虗。有亦不管，無亦不拘。不是賢聖，了事凡夫。",
-      "viet": "1. Tâm như cảnh cũng như Không thực cũng không hư Không quản vô vì hữu Cũng không chấp không là Không phàm phu thì thánh."
+      "viet": "Ông bèn đọc bài kệ. 1. Tâm như cảnh cũng như Không thực cũng không hư Không quản vô vì hữu Cũng không chấp không là Không phàm phu thì thánh."
     },
     {
       "block_id": "bcs_d15b_ke3bai",
@@ -32015,8 +32014,8 @@
   "stream_a_pairs": 1728,
   "empty_pairs": 0,
   "pair_types": {
-    "1-1": 2015,
-    "1-2": 43,
+    "1-1": 2016,
+    "1-2": 42,
     "5-1": 1,
     "2-1": 30,
     "1-3": 5,
@@ -32028,8 +32027,8 @@
     "1-4": 1
   },
   "stream_b_pair_types": {
-    "1-1": 295,
-    "1-2": 43,
+    "1-1": 296,
+    "1-2": 42,
     "5-1": 1,
     "2-1": 22,
     "1-3": 5,

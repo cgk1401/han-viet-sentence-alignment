@@ -1,0 +1,121 @@
+{
+  "input_pairs": 964,
+  "output_pairs": 957,
+  "han_sentences_covered": 2157,
+  "viet_sentences_covered": 1133,
+  "action_counts": {
+    "merge_cross_clause_boundary": 5,
+    "rebalance_chant_and_dedication": 1,
+    "rebalance_bell_and_certificate": 1
+  },
+  "events": [
+    {
+      "block_id": "q5_01_1136c18",
+      "action": "merge_cross_clause_boundary",
+      "reason": "Vế '須鋪設戒師位座。' của H[16] nằm ở cuối V[3].",
+      "from_types": [
+        "3-1",
+        "3-1"
+      ],
+      "to_type": "6-2",
+      "han": "選日既定。則隔宿剃頭。頂心留髮(名曰周羅。梵語周羅。此云小結也)設戒師座几。與住持分手。几上安香燭手爐戒尺。",
+      "viet": "Chọn ngày lành tháng tốt đã xong, tức cách ngày đó một đêm cạo đầu, tại đỉnh đầu (mỏ ác) chừa một chỏm tóc (cái vá) (gọi là chu-la, tiếng Phạn là chu-la có nghĩa là cái chỏm tóc nhỏ), phải bày trí tòa vị và ghế ngồi của giới sư. Tòa vị này cùng với tòa vị của trụ trì bày liệt hai bên đối diện nhau, trên bàn đặt hương – đèn cầy – lư hương nhỏ cầm tay và cây giới xích."
+    },
+    {
+      "block_id": "q5_24_1141b15",
+      "action": "merge_cross_clause_boundary",
+      "reason": "Cụm '同至寮' của H[20] nằm ở cuối V[10].",
+      "from_types": [
+        "3-1",
+        "2-1"
+      ],
+      "to_type": "5-2",
+      "han": "或方丈發榜頭煩首座。請送則首座令堂司行者。請知事一人維那侍者及受送人。同至寮首座燒香獻茶。白住持發批山門相送之意。",
+      "viet": "Hoặc phương trượng phát bảng thu nhận phiền thủ tọa mời thỉnh đưa về liêu thì thủ tọa lệnh cho hành giả đường ty mời thỉnh tri sự một người, thị giả của duy-na và người được đưa về liêu cùng đến liêu. Thủ tọa đốt hương hiến trà, bẩm bạch trụ trì phát bảng phê ý nhà chùa chấp nhận đưa về liêu."
+    },
+    {
+      "block_id": "q5_28_1142b05",
+      "action": "merge_cross_clause_boundary",
+      "reason": "Cụm '鳴照堂板。' của H[33] nằm ở đầu V[21].",
+      "from_types": [
+        "2-1",
+        "1-1"
+      ],
+      "to_type": "3-2",
+      "han": "照堂排位。都寺光伴鳴照堂板。全班行禮。",
+      "viet": "Chiếu đường bày biện vị trí, có mời đô tự quang lâm bầu bạn. Đánh bản của chiếu đường, toàn ban hành lễ."
+    },
+    {
+      "block_id": "q6_07_1144b06",
+      "action": "merge_cross_clause_boundary",
+      "reason": "Cụm '遊山' của H[271] nằm ở đầu V[149].",
+      "from_types": [
+        "1-1",
+        "1-1"
+      ],
+      "to_type": "2-2",
+      "han": "草履五條。遊山不得經行佛殿法堂。",
+      "viet": "Khi đi chơi núi, phải mang theo giày cỏ và y ngũ điều. Khi mang những thứ này, không được đi kinh hành ở điện Phật và pháp đường."
+    },
+    {
+      "block_id": "q6_09_1147b19",
+      "action": "rebalance_chant_and_dedication",
+      "reason": "Trả V[14] (niệm 100 danh hiệu Phật/Bồ-tát) về H[6] và gộp H[7,8,9] với V[15,16].",
+      "from_types": [
+        "1-6",
+        "1-2",
+        "2-1"
+      ],
+      "to_types": [
+        "1-7",
+        "3-2"
+      ],
+      "pairs": [
+        {
+          "han": "念時先白贊云(阿彌陀佛真金色。相好端嚴無等倫。白毫宛轉五須彌。紺目澄清曰大海。光中化佛無數億。化菩薩眾亦無邊。四十八願度眾生。九品咸令登彼岸。今晨則為在病比丘某甲。釋多生之冤對。懺累劫之愆尤。特運至誠仰投清眾。稱揚聖號蕩滌深殃。仰憑尊眾念。南無阿彌陀佛一百聲。觀世音菩薩大勢至菩薩。清淨大海眾菩薩各十聲)",
+          "viet": "Trước lúc niệm nên tán thán: “Phật A-di-đà thân vàng ánh, Tướng đẹp đoan nghiêm không gì sánh. Lông trắng uyển chuyển tựa Tu-di, Mắt xanh trong trẻo như biển lớn. Không trung hóa Phật vô số ức, Bồ-tát hóa hiện cũng vô biên. Bốn mươi tám nguyện độ chúng sinh, Chín phẩm sen vàng lên bờ giác. Giờ đây đứng trước Tỷ-kheo mỗ giáp đang lâm bệnh, mong giải thoát oan khuất nhiều đời, sám hối lỗi lầm muôn vạn kiếp. Ngưỡng mong đại chúng vận dụng lòng chí thành xưng dương thánh hiệu, rửa sạch tội lỗi sâu dày. Kính xin đại chúng niệm 100 lần danh hiệu Phật A-di-đà, và niệm mười lần các danh hiệu Quan Thế Âm bồ-tát, Đại Thế Chí bồ-tát, Thanh Tịnh Đại Hải Chúng bồ-tát."
+        },
+        {
+          "han": "回向云(伏願在病比丘某甲。諸緣未盡早遂輕安。大命難逃徑生安養。十方三世云云)當念佛時眾宜攝心清淨。不得雜念攀緣。",
+          "viet": "Đoạn hồi hướng: Phục nguyện, đứng trước Tỷ-kheo mỗ giáp đang lâm bệnh, các duyên chưa hết, sớm được nhẹ nhàng; mạng sống khó qua, sinh về An dưỡng Thập phương tam thế Phật…Lúc đang niệm Phật, Tăng chúng phải nhiếp tâm thanh tịnh, không để tâm dong ruổi theo tạp niệm."
+        }
+      ]
+    },
+    {
+      "block_id": "q6_10_1147c08",
+      "action": "merge_cross_clause_boundary",
+      "reason": "Bài hồi hướng của H[45] nằm vắt qua cuối V[23] và đầu V[24].",
+      "from_types": [
+        "6-1",
+        "2-1"
+      ],
+      "to_type": "8-2",
+      "han": "燒香齋粥殿堂諷經罷。及放參罷。堂司行者即鳴手磬前引。首座領眾至龕前。住持燒香畢。維那舉大悲呪。回向云(上來諷經功德奉為新圓寂某甲上座莊嚴報地十方三世云云)次鄉人舉呪。鄉長出燒香。",
+      "viet": "Sau khi đốt đèn hương dâng trà nước, tụng kinh rồi nghỉ giải lao, bấy giờ hành giả của Đường ty đánh khánh hướng dẫn, Thủ tọa lãnh đạo đại chúng đến trước kim quan, Trụ trì niêm hương, Duy-na cử tụng chú Đại bi, cuối cùng hồi hướng: “Nguyện đem công đức tụng kinh này hồi hướng cho Thượng tọa mỗ giáp vừa mới viên tịch được sinh về cảnh giới trang nghiêm. Nam mô thập phương tam thế Phật…” Tiếp theo, người đồng hương làm lễ, do vị trưởng đoàn niêm hương, chủ lễ."
+    },
+    {
+      "block_id": "q6_16_1148c18",
+      "action": "rebalance_bell_and_certificate",
+      "reason": "Trả V[14] ('Kính cẩn thông bạch.') về H[21] và chuyển H[22] ('再鳴磬一下') sang ghép với H[23,24,25]/V[15].",
+      "from_types": [
+        "2-3",
+        "1-1",
+        "2-1"
+      ],
+      "to_types": [
+        "1-4",
+        "4-1"
+      ],
+      "pairs": [
+        {
+          "han": "十號畢鳴磬一下云(夫唱衣之法蓋稟常規。新舊短長自宜照顧。磬聲斷後不許翻悔。謹白)",
+          "viet": "Nam mô Thanh tịnh Pháp thân Tỳ-lô-giá-na Phật…” Niệm xong mười danh hiệu, lại đánh một tiếng khánh, tuyên bố: “Phàm cách thức xướng y là dựa theo quy tắc thông thường. Xin quí vị hãy lưu tâm để ý về mức độ mới cũ, dài ngắn của các di vật. Hễ khi dứt tiếng khánh thì không được đổi lại. Kính cẩn thông bạch.”"
+        },
+        {
+          "han": "再鳴磬一下。拈度牒。於亡僧名字上。橫剪破云(亡僧本名度牒一道對眾剪破)鳴磬一下。",
+          "viet": "Thế rồi, tiếp tục đánh một tiếng khánh, cầm độ điệp lên, vừa cắt bỏ tên người quá cố vừa tuyên bố: “Ở trước đại chúng, tôi xin cắt bỏ tên của vị Tăng quá cố trong độ điệp.”"
+        }
+      ]
+    }
+  ]
+}

@@ -13,7 +13,8 @@
     "merge_split_quote_with_next": 1,
     "drop_unmatched_omission": 1,
     "resplit_12_10_to_two_11": 1,
-    "merge_continuation_with_prev": 1
+    "merge_continuation_with_prev": 1,
+    "move_cross_block_intro": 1
   },
   "events": [
     {
@@ -88,6 +89,13 @@
       "ratio_after": 1.412,
       "han": "居士將入滅，謂靈照曰：「視日早晚及午以報。」",
       "viet": "Cư sĩ sắp mất bảo Linh Chiếu: -Con ra xem mặt trời lên tới đâu. Nếu là chính ngọ thì báo cho ta biết."
+    },
+    {
+      "block_id": "bcs_d15a_giangsu -> bcs_d15b_ke3bai",
+      "action": "move_cross_block_intro",
+      "moved_viet": "Ông bèn đọc bài kệ.",
+      "han_target": "士有偈曰：「心如境亦如，無實亦無虗。有亦不管，無亦不拘。不是賢聖，了事凡夫。",
+      "viet_target": "Ông bèn đọc bài kệ. 1. Tâm như cảnh cũng như Không thực cũng không hư Không quản vô vì hữu Cũng không chấp không là Không phàm phu thì thánh."
     }
   ]
 }

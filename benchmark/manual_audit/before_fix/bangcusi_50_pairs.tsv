@@ -1,0 +1,51 @@
+sample_id	tsv_row	block_id	pages	type	han	viet	label	note
+1	8	bcs_d01_thachdau	Vi:6|Zh:1	1-1	頭曰：「知子恁麼，方始問子。」	-Vì tôi biết ông như thế nên nay tôi mới hỏi.	OK	Khớp nội dung và ranh giới hợp lý
+2	23	bcs_d02b_duocson	Vi:7-8|Zh:1	1-1	山曰：「老僧住持事繁。」	-Làm phương trượng lão tăng bận lắm!	OK	Khớp nội dung và ranh giới hợp lý
+3	52	bcs_d03_tephong	Vi:8-9|Zh:1-2	2-1	峰笑曰：「是我拙？是公巧？」	Tế Phong cười lớn: -Là tôi vụng về hay ông khéo léo.	OK	Khớp nội dung và ranh giới hợp lý
+4	68	bcs_d04_donha	Vi:9-12|Zh:2-3	1-3	丹霞天然禪師一日來訪居士，纔到門首，見女子靈照携一菜籃，霞問曰：「居士在否？」	1. -Một hôm Đơn Hà Thiên Nhiên đến thăm ông. Vừa tới cửa thì thấy con gái ông là Linh Chiếu đang mang một giỏ rau. Đơn Hà hỏi: -Cư sĩ có nhà không?	OK	Khớp nội dung và ranh giới hợp lý
+5	94	bcs_d04_donha	Vi:9-12|Zh:2-3	1-1	便回。	Than rồi trở về nhà.	OK	Khớp nội dung và ranh giới hợp lý
+6	110	bcs_d04_donha	Vi:9-12|Zh:2-3	1-1	霞曰：「引得這漢到這田地。」	-Tôi đã dẫn gã tới mộng.	OK	Khớp nội dung và ranh giới hợp lý
+7	124	bcs_d04_donha	Vi:9-12|Zh:2-3	1-1	士乃哭三聲而去。	Ông khóc 3 tiếng rồi đi!	OK	Khớp nội dung và ranh giới hợp lý
+8	150	bcs_d05_bachlinh	Vi:12-13|Zh:3	1-1	靈便珍重。	-Bảo trọng!	OK	Khớp nội dung và ranh giới hợp lý
+9	170	bcs_d06_tungson	Vi:13-15|Zh:4-5	1-1	士曰：「阿師道渠未知有箇什麼？」	-Cho tôi biết nó chưa biết gì?	OK	Khớp nội dung và ranh giới hợp lý
+10	184	bcs_d06_tungson	Vi:13-15|Zh:4-5	1-1	士曰：「不落黃葉又作麼生？」	-Nếu không xanh, không vàng thì sao?	OK	Khớp nội dung và ranh giới hợp lý
+11	206	bcs_d07_bankhe	Vi:15-16|Zh:5	1-1	谿曰：「大老翁見人長短在。」	Đó là đại lão ông xem người dài ngắn thế nào.	OK	Khớp nội dung và ranh giới hợp lý
+12	220	bcs_d07_bankhe	Vi:15-16|Zh:5	2-2	士曰：「是什麼？是什麼？」	Ông bảo: -Vì sao? Vì sao?	OK	Khớp nội dung và ranh giới hợp lý
+13	243	bcs_d10_tacxuyen	Vi:17-18|Zh:6	1-1	川曰：「不是老僧，洎答公話。」	-Không ai ngoài tôi trả lời ông.	OK	Khớp nội dung và ranh giới hợp lý
+14	274	bcs_d11_thachlam	Vi:18-19|Zh:6	1-1	士曰：「這箇問訊，不覺落他便宜。」	-Câu hỏi này khiến rơi vào bẫy.	OK	Khớp nội dung và ranh giới hợp lý
+15	284	bcs_d11b_nguongson	Vi:19|Zh:6	1-2	山竪起拂子，士曰：「恰是。」	Ngưỡng Sơn đưa phất tử lên. -Đúng vậy!	OK	Khớp nội dung và ranh giới hợp lý
+16	302	bcs_d13_daidongphote	Vi:20-21|Zh:3-4	1-1	士曰：「石頭一宗，到師處冰消瓦解。」	Ông bảo: -Khi Thạch Đầu tới băng tan, ngói vỡ.	OK	Khớp nội dung và ranh giới hợp lý
+17	331	bcs_d14_truongtu	Vi:21-22|Zh:4	1-3	居士到長髭禪師，值上堂，大眾集定，士便出云：「各請自檢好。」	Ông đến thăm Trương Tư nhằm lúc Tư sắp thượng đường. Đại chúng đã tụ họp đầy đủ. Ông bước ra trước nói: -Các ông hãy tự kiểm điểm cho tốt.	OK	Khớp nội dung và ranh giới hợp lý
+18	348	bcs_d14c_tanghoaduyen	Vi:22|Zh:7	1-1	僧無語。	Ông tăng không nói được.	OK	Khớp nội dung và ranh giới hợp lý
+19	364	bcs_d15b_ke3bai	Vi:23|Zh:7	3-1	士有偈曰：「心如境亦如，無實亦無虗。有亦不管，無亦不拘。不是賢聖，了事凡夫。	1. Tâm như cảnh cũng như Không thực cũng không hư Không quản vô vì hữu Cũng không chấp không là Không phàm phu thì thánh.	OMISSION	Mất vế dẫn '士有偈曰：' (đã gắn ở dòng 363) và câu kệ thứ 6 '了事凡夫' không có trong phần Việt.
+20	393	bcs_d17_cu2_nguongson	Vi:27|Zh:29	1-2	仰山竪起拂子，居士云：『恰是。』	Ngưỡng Sơn giơ phất tử lên -Đúng đó.	OK	Khớp nội dung và ranh giới hợp lý
+21	410	bcs_s17_04	26	1-1	咄咄咄	Đốt, đốt, đốt	OK	Khớp nội dung và ranh giới hợp lý
+22	496	bcs_ke_020	37	1-1	有男不肯婚	Có trai chẳng cưới vợ	OK	Khớp nội dung và ranh giới hợp lý
+23	531	bcs_ke_026	41	1-1	鎔銷五岳銅	Nấu chẩy năm non đồng	OK	Khớp nội dung và ranh giới hợp lý
+24	621	bcs_ke_040	51-52	1-1	無自亦無他	Không mình không người ta	OK	Khớp nội dung và ranh giới hợp lý
+25	675	bcs_ke_046	56-57	1-1	運水與搬柴	Xách nước, bửa củi thôi.	OK	Khớp nội dung và ranh giới hợp lý
+26	733	bcs_ke_054	63-64	1-1	尋文轉相背	Tìm văn như xoay lưng	OK	Khớp nội dung và ranh giới hợp lý
+27	744	bcs_ke_055	64-65	1-1	豁達無關津	Người đạt không cần bến	OK	Khớp nội dung và ranh giới hợp lý
+28	813	bcs_ke_064	72	1-1	繫來無量時	Lúc buộc vô tận thời	OK	Khớp nội dung và ranh giới hợp lý
+29	908	bcs_ke_076	82-83	1-1	外求非是寶	Cầu ngoài chẳng của quý	OK	Khớp nội dung và ranh giới hợp lý
+30	916	bcs_ke_077	83-84	1-1	報汝尋真理	Bảo ông tìm chân lý	OK	Khớp nội dung và ranh giới hợp lý
+31	1023	bcs_ke_088	93-94	1-1	圓通最大精	Viên thông tối đại linh.	OK	Khớp nội dung và ranh giới hợp lý
+32	1049	bcs_ke_091	97	1-1	多見不如盲	Thấy nhiều chả bằng mù	OK	Khớp nội dung và ranh giới hợp lý
+33	1112	bcs_ke_097	103-104	1-1	身心如幻化	Thân tâm là ảo hóa	OK	Khớp nội dung và ranh giới hợp lý
+34	1161	bcs_ke_102	108-109	1-1	曲亦變成直	Cong biến thành thẳng rồi	OK	Khớp nội dung và ranh giới hợp lý
+35	1206	bcs_ke_107	113-114	1-1	非常省心力	Phi thường ra công sức	OK	Khớp nội dung và ranh giới hợp lý
+36	1273	bcs_ke_113	119-120	1-1	賺你更無疑	Khiến ông chẳng có nghi	OK	Khớp nội dung và ranh giới hợp lý
+37	1353	bcs_ke_120	128-129	1-1	我是世尊兒	Tôi là con Thế Tôn	OK	Khớp nội dung và ranh giới hợp lý
+38	1431	bcs_ke_126	135-136	1-1	不如展腳睡	Thẳng hai chân ngủ ngay.	OK	Khớp nội dung và ranh giới hợp lý
+39	1477	bcs_ke_130	140-141	1-1	無勞問姓名	Không nhọc hỏi tánh danh	OK	Khớp nội dung và ranh giới hợp lý
+40	1510	bcs_ke_133	144-145	1-1	五歲更不長	Năm tuổi chẳng khôn lớn	OK	Khớp nội dung và ranh giới hợp lý
+41	1561	bcs_ke_136	148-149	1-1	總是假因緣	Dều là giả nhân duyên	OK	Khớp nội dung và ranh giới hợp lý
+42	1646	bcs_ke_142	157-159	1-1	被物牽入廛	Bị vật lôi vào chợ	OK	Khớp nội dung và ranh giới hợp lý
+43	1694	bcs_ke_144	161-163	1-1	若論心與境	Nếu luận tâm và cảnh	OK	Khớp nội dung và ranh giới hợp lý
+44	1745	bcs_ke_146	166-176	1-1	世上蠢蠢者	Kẻ ngu xuẩn khắp nơi	OK	Khớp nội dung và ranh giới hợp lý
+45	1834	bcs_ke_146	166-176	1-1	分付鑰匙開	Mở khóa phải có chìa	OK	Khớp nội dung và ranh giới hợp lý
+46	1877	bcs_ke_150	179	1-1	身隨世流心不流	Thân theo người đời, tâm chẳng có	OK	Khớp nội dung và ranh giới hợp lý
+47	1922	bcs_ke_156	183-184	1-1	優曇時時一出現	Ưu đàm thường thường khi hiện ra	OK	Khớp nội dung và ranh giới hợp lý
+48	1960	bcs_ke_160	188	1-1	難復難	Khó càng khó	OK	Khớp nội dung và ranh giới hợp lý
+49	2024	bcs_ke_167	194-196	1-1	常持不離身	Chẳng rời thân khi mặc	OK	Khớp nội dung và ranh giới hợp lý
+50	2074	bcs_ke_170	199-201	1-1	過即已過	Qua rồi cho qua	OK	Khớp nội dung và ranh giới hợp lý

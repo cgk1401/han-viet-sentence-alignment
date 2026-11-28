@@ -1,7 +1,7 @@
 # Báo cáo Nghiệm thu Dóng hàng Hán – Việt (Bàng Cư Sĩ Ngữ Lục — Toàn văn)
 **Tác phẩm:** *Bàng Cư Sĩ Ngữ Lục* (龐居士語錄 — X69n1336 / Bản dịch Dương Đình Hỷ)  
 **Phạm vi:** Toàn văn gồm **Luồng A** (`178` block thơ: `6` bài Mục 17 + `172` Bài Kệ) và **Luồng B** (`27` block đối thoại/tán văn `卷上` + Mục 17 `Cử:`)  
-**Ngày xuất báo cáo:** 2026-11-24 00:26:15
+**Ngày xuất báo cáo:** 2026-11-28 16:08:42
 
 ---
 
@@ -21,15 +21,15 @@
 - **Tổng số cặp song ngữ hợp lệ:** **`2,123` cặp**
   - **Luồng B (Đối thoại — `27` blocks):** `395` cặp
   - **Luồng A (Thơ kệ — `178` blocks):** `1,728` cặp (Mục 17 phần thơ: `24` cặp; 172 Bài Kệ: `1,704` cặp)
-- **Tổng hợp 2 tác phẩm (cùng repo):** `964` cặp (*Sắc Tứ Bách Trượng Thanh Quy*) + `2,123` cặp (*Bàng Cư Sĩ Ngữ Lục*) = **`3,087` cặp**
+- **Tổng hợp 3 tác phẩm (toàn repo):** `957` cặp (*Sắc Tứ Bách Trượng Thanh Quy*) + `2,123` cặp (*Bàng Cư Sĩ Ngữ Lục*) + `1,029` cặp (*Bảo Vương Tam Muội Niệm Phật Trực Chỉ*) = **`4,109` cặp**
 - **Tổng số câu/dòng sạch Bước 4 (`03_text_sach/`):** Hán `2,195` dòng (`03_text_sach/han.txt`), Việt `2,220` dòng (`03_text_sach/viet.txt`)
 - **Số cặp khuyết vế (`MISSING`) trong thành phẩm:** `0` cặp
 
 ### Phân bố các kiểu ánh xạ (`BANGCUSINGULUC_parallel`)
 | Kiểu ánh xạ | Số lượng | Tỷ lệ |
 |---|---:|---:|
-| `1-1` | 2,015 | 94.9% |
-| `1-2` | 43 | 2.0% |
+| `1-1` | 2,016 | 95.0% |
+| `1-2` | 42 | 2.0% |
 | `2-1` | 30 | 1.4% |
 | `2-2` | 18 | 0.8% |
 | `1-3` | 5 | 0.2% |
@@ -54,15 +54,23 @@
 | `drop_unmatched_omission` | 1 |
 | `resplit_12_10_to_two_11` | 1 |
 | `merge_continuation_with_prev` | 1 |
+| `move_cross_block_intro` | 1 |
 
-*(Chi tiết: loại `2` cặp dính vết cụt dòng trên PDF Zh ở `bcs_d02_mato` trang 1 và `bcs_d09_daiduc` trang 5; loại `1` câu Hán `1-0` ở `bcs_d13_daidongphote` do bản Việt bỏ không dịch; vá cặp ngoặc `「」` tại `bcs_d05_bachlinh`; tách lại 2 cặp `1-1` tại `bcs_d14d_mucdong`; gộp câu nối tiếp tại `bcs_d16c_cusimat`.)*
+*(Chi tiết: loại `2` cặp dính vết cụt dòng trên PDF Zh ở `bcs_d02_mato` trang 1 và `bcs_d09_daiduc` trang 5; loại `1` câu Hán `1-0` ở `bcs_d13_daidongphote` do bản Việt bỏ không dịch; vá cặp ngoặc `「」` tại `bcs_d05_bachlinh`; tách lại 2 cặp `1-1` tại `bcs_d14d_mucdong`; gộp câu nối tiếp tại `bcs_d16c_cusimat`; chuyển câu dẫn `Ông bèn đọc bài kệ.` từ `bcs_d15a_giangsu` sang `bcs_d15b_ke3bai`.)*
 
 ---
 
-## 4. Kết quả Tự kiểm tra Kỹ thuật (`validate_deliverables`)
+## 4. Kết quả Tự kiểm tra Kỹ thuật & Chất lượng
+### 4.1. Kiểm định Định dạng (`validate_deliverables`)
 - **Trạng thái:** **`PASS`**
 - File TSV (`2,123` dòng) và file XLSX (`2,123` dòng, sheet `DONG_HANG`, cột `['Hán', 'Việt']`) **khớp nhau 100% từng dòng**.
 - Không có ô trống, không chứa `\t`/`\n`, không gộp ô, không có công thức Excel.
+
+### 4.2. Kiểm tra Thủ công & Đánh giá Lỗi (`Guideline.pdf` Mục 7–8)
+- **Đối chiếu tối thiểu 5 trang PDF gốc vs text sạch (`HUONG_DAN.docx`):** Vi: tr. [21, 81, 120, 142, 203] — Khớp 5/5; Zh: tr. [4, 10, 15, 20, 25] — Khớp 5/5 (tr. 15 Zh có 1 dòng thơ cụt gốc, không ảnh hưởng vì Luồng A dùng bản Vi)
+- **Chấm mẫu ngẫu nhiên phân tầng `50` cặp (`Guideline.pdf` Mục 7–8):**
+  - **Trước hậu xử lý mẫu:** `OK=49`, `OMISSION=1`, `ADDITION=0`, `MISSING=0` → Tổng lỗi `1/50` (**`2.0%`** — lưu trữ đối chứng tại `benchmark/manual_audit/before_fix/bangcusi_50_pairs.tsv`).
+  - **Sau hậu xử lý sửa lỗi mẫu:** `OK=50`, `OMISSION=0`, `ADDITION=0`, `MISSING=0` → Tổng lỗi `0/50` (**`0.0%`**). Đã chuyển 'Ông bèn đọc bài kệ.' từ bcs_d15a_giangsu sang bcs_d15b_ke3bai khớp với '士有偈曰：' (lỗi lệch ranh giới = 0; cụm '了事凡夫' do dịch giả gốc rút gọn khi chuyển thơ 5 chữ).
 
 ---
 

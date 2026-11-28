@@ -359,6 +359,35 @@ def run_postprocess_and_merge(
             _resolve_block_pairs(bp, block, seams, median_ratio, audit_events)
         )
 
+    # Xử lý ranh giới vắt block giữa bcs_d15a_giangsu ('Ông bèn đọc bài kệ.') và bcs_d15b_ke3bai ('士有偈曰：...')
+    for idx in range(len(resolved_b) - 1):
+        p_prev = resolved_b[idx]
+        p_next = resolved_b[idx + 1]
+        if (
+            p_prev["block_id"] == "bcs_d15a_giangsu"
+            and p_next["block_id"] == "bcs_d15b_ke3bai"
+            and p_prev.get("viet_indices") == [3, 4]
+            and p_prev["viet"].endswith("Ông bèn đọc bài kệ.")
+            and p_next["han"].startswith("士有偈曰：")
+        ):
+            v_sents_prev = meta_by_block["bcs_d15a_giangsu"]["viet_sents"]
+            moved_intro = v_sents_prev[4].strip()
+            updated_prev = build_pair_record(
+                meta_by_block["bcs_d15a_giangsu"],
+                p_prev["han_indices"],
+                [3],
+            )
+            p_next["viet"] = f"{moved_intro} {p_next['viet']}".strip()
+            resolved_b[idx] = updated_prev
+            audit_events.append({
+                "block_id": "bcs_d15a_giangsu -> bcs_d15b_ke3bai",
+                "action": "move_cross_block_intro",
+                "moved_viet": moved_intro,
+                "han_target": p_next["han"],
+                "viet_target": p_next["viet"],
+            })
+            break
+
     sa_pairs = stream_a.get("pairs", [])
     merged_pairs = resolved_b + sa_pairs
 

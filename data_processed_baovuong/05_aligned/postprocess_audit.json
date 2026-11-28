@@ -1,18 +1,30 @@
 {
   "input_pairs": 1040,
-  "output_pairs": 1032,
+  "output_pairs": 1029,
   "median_vi_han_ratio": 1.0571,
   "han_sentences_covered": 1598,
   "han_sentences_dropped": 14,
   "viet_sentences_covered": 1160,
   "action_counts": {
+    "merge_cross_clause_boundary": 5,
     "rebalance_boundary_and_absorb_10": 1,
     "trim_untranslated_koan_and_rebalance": 1,
-    "merge_cross_clause_boundary": 2,
     "trim_untranslated_clause": 2,
     "drop_unmatched_omission": 1
   },
   "events": [
+    {
+      "block_id": "bv_s01",
+      "action": "merge_cross_clause_boundary",
+      "reason": "Câu '蓮大師尚欲見而未能。' của H[9] nằm ở đầu V[7].",
+      "from_types": [
+        "1-1",
+        "2-1"
+      ],
+      "to_type": "3-2",
+      "han": "顧二百餘年，幾成廢典，流通機塞，蓮大師尚欲見而未能。而願力不磨，韓居士乃從萬融禪師處遘得之。予既獲借讀，如飫醍醐，悲劫濁之方殷、喜津梁之有在，急謀付梓以廣厥傳，普願見聞隨喜，種樂土之圓因；",
+      "viet": "Trên hai trăm năm trở lại kinh điển ít oi gần như phế bỏ, phần giao thông lại trở ngại. Liên-Trì đại sư muốn tìm xem mà không thể được, nguyện lực ray rứt hoài, Hàn cư sĩ đến chỗ ngài Vạn-Dung thiền sư tìm thấy, liền vội mượn đọc, như gặp được đề hồ, buồn cho kiếp trược hưng phát, mừng thay đã tìm được bến bờ, nên vội tìm cách phổ biến, khắp nguyện những ai được nghe thấy đều tùy hỷ gieo nhân lành về cõi An-Lạc."
+    },
     {
       "block_id": "bv_s06",
       "action": "rebalance_boundary_and_absorb_10",
@@ -89,6 +101,30 @@
           "viet": "Phải suy nghĩ kỷ tránh xa lầm lẫn, không được dao động, dao động thì tự đã có phần sai quấy."
         }
       ]
+    },
+    {
+      "block_id": "bv_s14a",
+      "action": "merge_cross_clause_boundary",
+      "reason": "Cụm '欲入三昧。' của H[1] nằm ở đầu V[2].",
+      "from_types": [
+        "1-1",
+        "1-1"
+      ],
+      "to_type": "2-2",
+      "han": "行人既依勸發，永斷殺業、漸具眾戒，欲入三昧。於三昧中，或被一切強軟二魔內外惑亂，行有退轉者，則當堅強其志，重加精進，如金剛幢不可摧毀，如須彌盧不可搖動，如彼大海眾毒莫壞。",
+      "viet": "Hành giả đã y vào khuyến phát, vĩnh viễn đoạn diệt nghiệp sát, dần dần trọn đủ các giới. Muốn chứng nhập tam muội, ở trong tam muội hoặc bị hai loại ma mạnh, yếu, trong, ngoài quấy loạn làm cho thối chuyển, nên phải kiên cường ý chí nỗ lực tinh tấn như tràng phan kim cang không thể xô ngã, như núi tu-di không thể lay động, như biển cả các độc không hại được."
+    },
+    {
+      "block_id": "bv_s16",
+      "action": "merge_cross_clause_boundary",
+      "reason": "Cụm '謂師但隨自意以垂其言。' của H[116] nằm ở đầu V[82].",
+      "from_types": [
+        "1-1",
+        "2-1"
+      ],
+      "to_type": "3-2",
+      "han": "又曰：某初聞是說，先所未聞，謂師但隨自意以垂其言。今聞三昧之名，乃知來自聖典、實應機宜，如青天白日，可謂後學之誡訓也。豈是為我曲說哉？",
+      "viet": "Đây là lần đầu mới nghe được những lời này, từ trước chưa từng được nghe. Đại sư đã tùy theo tâm mong cầu chỉ dạy, nay nghe được danh từ tam muội mới biết Thánh điển đã ứng cơ thuyết giảng sáng tỏ như ban ngày, làm mẫu mực cho kẻ hậu học, đâu phải lời ủy khúc."
     },
     {
       "block_id": "bv_s17",

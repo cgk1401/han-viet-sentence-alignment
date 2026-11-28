@@ -160,10 +160,13 @@ def _apply_verified_block_fixes(
             i += 6
             continue
 
-        # 3 & 5. Gộp 2 cặp vắt mệnh đề (bv_s17 H[53]/H[54], bv_s24a H[11]/H[12]) thành 2-2
+        # 3 & 5. Gộp các cặp vắt mệnh đề (bv_s01, bv_s14a, bv_s16, bv_s17, bv_s24a) thành 2-2 / 3-2
         if i + 1 < n:
             nxt = block_pairs[i + 1]
             cross_clause_specs = (
+                ("bv_s01", [9], [6], [10, 11], [7], "Câu '蓮大師尚欲見而未能。' của H[9] nằm ở đầu V[7]."),
+                ("bv_s14a", [1], [1], [2], [2], "Cụm '欲入三昧。' của H[1] nằm ở đầu V[2]."),
+                ("bv_s16", [116], [81], [117, 118], [82], "Cụm '謂師但隨自意以垂其言。' của H[116] nằm ở đầu V[82]."),
                 ("bv_s17", [53], [37], [54], [38], "Vế cuối '乃能遠破界之相也。' của H[53] nằm ở đầu V[38]."),
                 ("bv_s24a", [11], [11], [12], [12], "Vế cuối '五體投地胡跪合掌，志心奉勸。' của H[11] nằm ở đầu V[12]."),
             )

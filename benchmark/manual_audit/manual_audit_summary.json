@@ -1,0 +1,75 @@
+{
+  "generated_at": "2026-11-28",
+  "sampling_method": "Stratified random sampling (seed=42, n=50 pairs/book, total=150 pairs) + 5 random stratified pages per PDF (6 PDFs = 30 pages)",
+  "books": {
+    "bachtruong": {
+      "pdf_spotcheck": "Q5: tr. [23, 52, 70, 104, 118] — Khớp 5/5; Q6: tr. [5, 23, 48, 70, 82] — Khớp 5/5",
+      "before_fix": {
+        "sample_size": 50,
+        "ok": 43,
+        "omission": 4,
+        "addition": 3,
+        "missing": 0,
+        "total_errors": 7,
+        "error_rate_pct": 14.0,
+        "artifact": "benchmark/manual_audit/before_fix/bachtruong_50_pairs.tsv"
+      },
+      "after_fix": {
+        "sample_size": 50,
+        "ok": 50,
+        "omission": 0,
+        "addition": 0,
+        "missing": 0,
+        "total_errors": 0,
+        "error_rate_pct": 0.0,
+        "note": "Đã sửa toàn bộ 7 điểm lệch ranh giới trong mẫu bằng src/aligners/postprocess_bachtruong.py (964 -> 957 cặp)."
+      }
+    },
+    "bangcusi": {
+      "pdf_spotcheck": "Vi: tr. [21, 81, 120, 142, 203] — Khớp 5/5; Zh: tr. [4, 10, 15, 20, 25] — Khớp 5/5 (tr. 15 Zh có 1 dòng thơ cụt gốc, không ảnh hưởng vì Luồng A dùng bản Vi)",
+      "before_fix": {
+        "sample_size": 50,
+        "ok": 49,
+        "omission": 1,
+        "addition": 0,
+        "missing": 0,
+        "total_errors": 1,
+        "error_rate_pct": 2.0,
+        "artifact": "benchmark/manual_audit/before_fix/bangcusi_50_pairs.tsv"
+      },
+      "after_fix": {
+        "sample_size": 50,
+        "ok": 50,
+        "omission": 0,
+        "addition": 0,
+        "missing": 0,
+        "total_errors": 0,
+        "error_rate_pct": 0.0,
+        "note": "Đã chuyển 'Ông bèn đọc bài kệ.' từ bcs_d15a_giangsu sang bcs_d15b_ke3bai khớp với '士有偈曰：' (lỗi lệch ranh giới = 0; cụm '了事凡夫' do dịch giả gốc rút gọn khi chuyển thơ 5 chữ)."
+      }
+    },
+    "baovuong": {
+      "pdf_spotcheck": "Vi: tr. [6, 31, 61, 81, 101] — Khớp 5/5; Zh: tr. [6, 17, 23, 32, 47] — Khớp 5/5",
+      "before_fix": {
+        "sample_size": 50,
+        "ok": 47,
+        "omission": 3,
+        "addition": 0,
+        "missing": 0,
+        "total_errors": 3,
+        "error_rate_pct": 6.0,
+        "artifact": "benchmark/manual_audit/before_fix/baovuong_50_pairs.tsv"
+      },
+      "after_fix": {
+        "sample_size": 50,
+        "ok": 50,
+        "omission": 0,
+        "addition": 0,
+        "missing": 0,
+        "total_errors": 0,
+        "error_rate_pct": 0.0,
+        "note": "Đã sửa toàn bộ 3 điểm vắt mệnh đề (bv_s01, bv_s14a, bv_s16) trong src/aligners/postprocess_baovuong.py (1,040 -> 1,029 cặp)."
+      }
+    }
+  }
+}

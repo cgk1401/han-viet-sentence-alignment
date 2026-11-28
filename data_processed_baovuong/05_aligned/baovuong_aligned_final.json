@@ -1,7 +1,7 @@
 {
   "method": "BertAlign (LaBSE) + Postprocess",
   "elapsed_seconds": 130.778,
-  "total_pairs": 1032,
+  "total_pairs": 1029,
   "pairs": [
     {
       "block_id": "bv_s01",
@@ -76,30 +76,17 @@
       "volume": 1,
       "pages": "Vi:6-7|Zh:6",
       "han_indices": [
-        9
-      ],
-      "viet_indices": [
-        6
-      ],
-      "type": "1-1",
-      "han": "顧二百餘年，幾成廢典，流通機塞，蓮大師尚欲見而未能。",
-      "viet": "Trên hai trăm năm trở lại kinh điển ít oi gần như phế bỏ, phần giao thông lại trở ngại."
-    },
-    {
-      "block_id": "bv_s01",
-      "anchor_id": "s01",
-      "volume": 1,
-      "pages": "Vi:6-7|Zh:6",
-      "han_indices": [
+        9,
         10,
         11
       ],
       "viet_indices": [
+        6,
         7
       ],
-      "type": "2-1",
-      "han": "而願力不磨，韓居士乃從萬融禪師處遘得之。予既獲借讀，如飫醍醐，悲劫濁之方殷、喜津梁之有在，急謀付梓以廣厥傳，普願見聞隨喜，種樂土之圓因；",
-      "viet": "Liên-Trì đại sư muốn tìm xem mà không thể được, nguyện lực ray rứt hoài, Hàn cư sĩ đến chỗ ngài Vạn-Dung thiền sư tìm thấy, liền vội mượn đọc, như gặp được đề hồ, buồn cho kiếp trược hưng phát, mừng thay đã tìm được bến bờ, nên vội tìm cách phổ biến, khắp nguyện những ai được nghe thấy đều tùy hỷ gieo nhân lành về cõi An-Lạc."
+      "type": "3-2",
+      "han": "顧二百餘年，幾成廢典，流通機塞，蓮大師尚欲見而未能。而願力不磨，韓居士乃從萬融禪師處遘得之。予既獲借讀，如飫醍醐，悲劫濁之方殷、喜津梁之有在，急謀付梓以廣厥傳，普願見聞隨喜，種樂土之圓因；",
+      "viet": "Trên hai trăm năm trở lại kinh điển ít oi gần như phế bỏ, phần giao thông lại trở ngại. Liên-Trì đại sư muốn tìm xem mà không thể được, nguyện lực ray rứt hoài, Hàn cư sĩ đến chỗ ngài Vạn-Dung thiền sư tìm thấy, liền vội mượn đọc, như gặp được đề hồ, buồn cho kiếp trược hưng phát, mừng thay đã tìm được bến bờ, nên vội tìm cách phổ biến, khắp nguyện những ai được nghe thấy đều tùy hỷ gieo nhân lành về cõi An-Lạc."
     },
     {
       "block_id": "bv_s01",
@@ -7795,29 +7782,16 @@
       "volume": 2,
       "pages": "Vi:61-62|Zh:28",
       "han_indices": [
-        1
-      ],
-      "viet_indices": [
-        1
-      ],
-      "type": "1-1",
-      "han": "行人既依勸發，永斷殺業、漸具眾戒，欲入三昧。",
-      "viet": "Hành giả đã y vào khuyến phát, vĩnh viễn đoạn diệt nghiệp sát, dần dần trọn đủ các giới."
-    },
-    {
-      "block_id": "bv_s14a",
-      "anchor_id": "s14a",
-      "volume": 2,
-      "pages": "Vi:61-62|Zh:28",
-      "han_indices": [
+        1,
         2
       ],
       "viet_indices": [
+        1,
         2
       ],
-      "type": "1-1",
-      "han": "於三昧中，或被一切強軟二魔內外惑亂，行有退轉者，則當堅強其志，重加精進，如金剛幢不可摧毀，如須彌盧不可搖動，如彼大海眾毒莫壞。",
-      "viet": "Muốn chứng nhập tam muội, ở trong tam muội hoặc bị hai loại ma mạnh, yếu, trong, ngoài quấy loạn làm cho thối chuyển, nên phải kiên cường ý chí nỗ lực tinh tấn như tràng phan kim cang không thể xô ngã, như núi tu-di không thể lay động, như biển cả các độc không hại được."
+      "type": "2-2",
+      "han": "行人既依勸發，永斷殺業、漸具眾戒，欲入三昧。於三昧中，或被一切強軟二魔內外惑亂，行有退轉者，則當堅強其志，重加精進，如金剛幢不可摧毀，如須彌盧不可搖動，如彼大海眾毒莫壞。",
+      "viet": "Hành giả đã y vào khuyến phát, vĩnh viễn đoạn diệt nghiệp sát, dần dần trọn đủ các giới. Muốn chứng nhập tam muội, ở trong tam muội hoặc bị hai loại ma mạnh, yếu, trong, ngoài quấy loạn làm cho thối chuyển, nên phải kiên cường ý chí nỗ lực tinh tấn như tràng phan kim cang không thể xô ngã, như núi tu-di không thể lay động, như biển cả các độc không hại được."
     },
     {
       "block_id": "bv_s14a",
@@ -9656,30 +9630,17 @@
       "volume": 2,
       "pages": "Vi:68-75|Zh:30-32",
       "han_indices": [
-        116
-      ],
-      "viet_indices": [
-        81
-      ],
-      "type": "1-1",
-      "han": "又曰：某初聞是說，先所未聞，謂師但隨自意以垂其言。",
-      "viet": "Đây là lần đầu mới nghe được những lời này, từ trước chưa từng được nghe."
-    },
-    {
-      "block_id": "bv_s16",
-      "anchor_id": "s16",
-      "volume": 2,
-      "pages": "Vi:68-75|Zh:30-32",
-      "han_indices": [
+        116,
         117,
         118
       ],
       "viet_indices": [
+        81,
         82
       ],
-      "type": "2-1",
-      "han": "今聞三昧之名，乃知來自聖典、實應機宜，如青天白日，可謂後學之誡訓也。豈是為我曲說哉？",
-      "viet": "Đại sư đã tùy theo tâm mong cầu chỉ dạy, nay nghe được danh từ tam muội mới biết Thánh điển đã ứng cơ thuyết giảng sáng tỏ như ban ngày, làm mẫu mực cho kẻ hậu học, đâu phải lời ủy khúc."
+      "type": "3-2",
+      "han": "又曰：某初聞是說，先所未聞，謂師但隨自意以垂其言。今聞三昧之名，乃知來自聖典、實應機宜，如青天白日，可謂後學之誡訓也。豈是為我曲說哉？",
+      "viet": "Đây là lần đầu mới nghe được những lời này, từ trước chưa từng được nghe. Đại sư đã tùy theo tâm mong cầu chỉ dạy, nay nghe được danh từ tam muội mới biết Thánh điển đã ứng cơ thuyết giảng sáng tỏ như ban ngày, làm mẫu mực cho kẻ hậu học, đâu phải lời ủy khúc."
     },
     {
       "block_id": "bv_s16",
@@ -16183,16 +16144,16 @@
   "num_blocks": 30,
   "empty_pairs": 0,
   "pair_types": {
-    "1-1": 588,
+    "1-1": 584,
     "2-3": 4,
     "5-1": 12,
-    "2-1": 231,
+    "3-2": 13,
     "3-3": 1,
+    "2-1": 229,
     "1-2": 52,
-    "2-2": 40,
+    "2-2": 41,
     "4-1": 19,
     "3-1": 61,
-    "3-2": 11,
     "2-4": 1,
     "1-3": 3,
     "4-3": 1,

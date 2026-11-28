@@ -34,7 +34,7 @@ BOOK_EXPORT_PROFILES: Dict[str, Dict[str, str]] = {
         "decoded_dir": "data_processed/02_decoded_txt",
         "sections_dir": "data_processed/03_sections",
         "sentences_dir": "data_processed/04_sentences",
-        "aligned_file": "data_processed/05_aligned/bertalign_full.json",
+        "aligned_file": "data_processed/05_aligned/bachtruong_aligned_final.json",
         "submission_dir": "DELIVERABLES_SUBMISSION",
     },
     "bangcusi": {
@@ -267,6 +267,24 @@ def validate_deliverables(tsv_path: Path, xlsx_path: Path) -> Dict[str, Any]:
     }
 
 
+def _format_manual_audit_md(book_key: str) -> str:
+    summary_path = Path("benchmark/manual_audit/manual_audit_summary.json")
+    if not summary_path.exists():
+        return "- _Chưa có dữ liệu kiểm tra thủ công trong `benchmark/manual_audit/manual_audit_summary.json`._"
+    data = json.loads(summary_path.read_text(encoding="utf-8"))
+    info = data.get("books", {}).get(book_key)
+    if not info:
+        return ""
+    bf = info["before_fix"]
+    af = info["after_fix"]
+    return (
+        f"- **Đối chiếu tối thiểu 5 trang PDF gốc vs text sạch (`HUONG_DAN.docx`):** {info['pdf_spotcheck']}\n"
+        f"- **Chấm mẫu ngẫu nhiên phân tầng `{bf['sample_size']}` cặp (`Guideline.pdf` Mục 7–8):**\n"
+        f"  - **Trước hậu xử lý mẫu:** `OK={bf['ok']}`, `OMISSION={bf['omission']}`, `ADDITION={bf['addition']}`, `MISSING={bf['missing']}` → Tổng lỗi `{bf['total_errors']}/{bf['sample_size']}` (**`{bf['error_rate_pct']:.1f}%`** — lưu trữ đối chứng tại `{bf['artifact']}`).\n"
+        f"  - **Sau hậu xử lý sửa lỗi mẫu:** `OK={af['ok']}`, `OMISSION={af['omission']}`, `ADDITION={af['addition']}`, `MISSING={af['missing']}` → Tổng lỗi `{af['total_errors']}/{af['sample_size']}` (**`{af['error_rate_pct']:.1f}%`**). {af['note']}"
+    )
+
+
 def _build_report_md(
     pairs: List[Dict[str, Any]],
     aligned_payload: Dict[str, Any],
@@ -342,12 +360,8 @@ def _build_report_md(
 - File TSV (`{validation['tsv_pairs']:,}` dòng) và file XLSX (`{validation['xlsx_pairs']:,}` dòng, sheet `{validation['sheet_name']}`, cột `{validation['headers']}`) **khớp nhau 100% từng dòng**.
 - Không có ô trống, không chứa `\\t`/`\\n`, không gộp ô, không có công thức Excel.
 
-### 4.2. Kiểm tra Thủ công & Đánh giá Lỗi (Cập nhật trước khi nộp)
-- **Đối chiếu tối thiểu 5 trang PDF gốc vs text sạch (`HUONG_DAN.docx`):** _[Ghi rõ 5 số trang Q5/Q6 đã đối chiếu và xác nhận khớp]_
-- **Đánh giá mẫu cặp gióng hàng theo 3 nhãn `OMISSION` / `ADDITION` / `MISSING` (`Guideline.pdf` Mục 7–8):**
-  - Tổng số cặp kiểm tra mẫu: _[Điền số cặp đã kiểm tra]_
-  - Số cặp lỗi (`OMISSION` / `ADDITION` / `MISSING`): _[Điền số lỗi sau khi soát sửa]_
-  - Tỷ lệ lỗi thực tế: _[Mục tiêu <= 20%, ngưỡng đạt <= 30%]_
+### 4.2. Kiểm tra Thủ công & Đánh giá Lỗi (`Guideline.pdf` Mục 7–8)
+{_format_manual_audit_md("bachtruong")}
 
 ---
 
@@ -402,13 +416,22 @@ def _build_bangcusi_report_md(
     action_counts = post_audit.get("action_counts", {})
 
     bachtruong_tsv_lines = stats.get("bachtruong_tsv_lines")
+    baovuong_tsv_lines = stats.get("baovuong_tsv_lines")
     combined_note = ""
     if isinstance(bachtruong_tsv_lines, int) and bachtruong_tsv_lines > 0:
-        combined_total = bachtruong_tsv_lines + total_pairs
-        combined_note = (
-            f"\n- **Tổng hợp 2 tác phẩm (cùng repo):** `{bachtruong_tsv_lines:,}` cặp (*Sắc Tứ Bách Trượng Thanh Quy*) "
-            f"+ `{total_pairs:,}` cặp (*Bàng Cư Sĩ Ngữ Lục*) = **`{combined_total:,}` cặp**"
-        )
+        if isinstance(baovuong_tsv_lines, int) and baovuong_tsv_lines > 0:
+            combined_total = bachtruong_tsv_lines + total_pairs + baovuong_tsv_lines
+            combined_note = (
+                f"\n- **Tổng hợp 3 tác phẩm (toàn repo):** `{bachtruong_tsv_lines:,}` cặp (*Sắc Tứ Bách Trượng Thanh Quy*) "
+                f"+ `{total_pairs:,}` cặp (*Bàng Cư Sĩ Ngữ Lục*) "
+                f"+ `{baovuong_tsv_lines:,}` cặp (*Bảo Vương Tam Muội Niệm Phật Trực Chỉ*) = **`{combined_total:,}` cặp**"
+            )
+        else:
+            combined_total = bachtruong_tsv_lines + total_pairs
+            combined_note = (
+                f"\n- **Tổng hợp 2 tác phẩm (cùng repo):** `{bachtruong_tsv_lines:,}` cặp (*Sắc Tứ Bách Trượng Thanh Quy*) "
+                f"+ `{total_pairs:,}` cặp (*Bàng Cư Sĩ Ngữ Lục*) = **`{combined_total:,}` cặp**"
+            )
 
     post_rows = "\n".join(
         f"| `{act}` | {cnt:,} |"
@@ -457,14 +480,18 @@ def _build_bangcusi_report_md(
 |---|---:|
 {post_rows}
 
-*(Chi tiết: loại `2` cặp dính vết cụt dòng trên PDF Zh ở `bcs_d02_mato` trang 1 và `bcs_d09_daiduc` trang 5; loại `1` câu Hán `1-0` ở `bcs_d13_daidongphote` do bản Việt bỏ không dịch; vá cặp ngoặc `「」` tại `bcs_d05_bachlinh`; tách lại 2 cặp `1-1` tại `bcs_d14d_mucdong`; gộp câu nối tiếp tại `bcs_d16c_cusimat`.)*
+*(Chi tiết: loại `2` cặp dính vết cụt dòng trên PDF Zh ở `bcs_d02_mato` trang 1 và `bcs_d09_daiduc` trang 5; loại `1` câu Hán `1-0` ở `bcs_d13_daidongphote` do bản Việt bỏ không dịch; vá cặp ngoặc `「」` tại `bcs_d05_bachlinh`; tách lại 2 cặp `1-1` tại `bcs_d14d_mucdong`; gộp câu nối tiếp tại `bcs_d16c_cusimat`; chuyển câu dẫn `Ông bèn đọc bài kệ.` từ `bcs_d15a_giangsu` sang `bcs_d15b_ke3bai`.)*
 
 ---
 
-## 4. Kết quả Tự kiểm tra Kỹ thuật (`validate_deliverables`)
+## 4. Kết quả Tự kiểm tra Kỹ thuật & Chất lượng
+### 4.1. Kiểm định Định dạng (`validate_deliverables`)
 - **Trạng thái:** **`{validation['status']}`**
 - File TSV (`{validation['tsv_pairs']:,}` dòng) và file XLSX (`{validation['xlsx_pairs']:,}` dòng, sheet `{validation['sheet_name']}`, cột `{validation['headers']}`) **khớp nhau 100% từng dòng**.
 - Không có ô trống, không chứa `\\t`/`\\n`, không gộp ô, không có công thức Excel.
+
+### 4.2. Kiểm tra Thủ công & Đánh giá Lỗi (`Guideline.pdf` Mục 7–8)
+{_format_manual_audit_md("bangcusi")}
 
 ---
 
@@ -655,6 +682,7 @@ def _run_bangcusi_export(
     unmatched_audit_path = aligned_file.parent / "unmatched_audit.json"
     post_audit_path = aligned_file.parent / "postprocess_audit.json"
     bt_tsv_path = Path("DELIVERABLES_SUBMISSION/04_dong_hang/SACTUBACHTRUONGTHANHQUY_parallel.tsv")
+    bv_tsv_path = Path("DELIVERABLES_BAOVUONG/04_dong_hang/BAOVUONGTAMMUOI_parallel.tsv")
 
     trunc_info = json.loads(trunc_path.read_text(encoding="utf-8")) if trunc_path.exists() else {}
     diff_info = json.loads(diff_path.read_text(encoding="utf-8")) if diff_path.exists() else {}
@@ -663,6 +691,7 @@ def _run_bangcusi_export(
     unmatched_audit = json.loads(unmatched_audit_path.read_text(encoding="utf-8")) if unmatched_audit_path.exists() else {}
     post_audit = json.loads(post_audit_path.read_text(encoding="utf-8")) if post_audit_path.exists() else {}
     bt_tsv_lines = len(bt_tsv_path.read_text(encoding="utf-8").splitlines()) if bt_tsv_path.exists() else None
+    bv_tsv_lines = len(bv_tsv_path.read_text(encoding="utf-8").splitlines()) if bv_tsv_path.exists() else None
 
     mismatched_anchors = [
         str(b.get("main_anchor", b.get("block_id", "")))
@@ -698,6 +727,7 @@ def _run_bangcusi_export(
         "unmatched_audit": unmatched_audit,
         "postprocess_audit": post_audit,
         "bachtruong_tsv_lines": bt_tsv_lines,
+        "baovuong_tsv_lines": bv_tsv_lines,
     }
 
     report_path = submission_dir / "REPORT.md"
@@ -803,14 +833,18 @@ def _build_baovuong_report_md(
 |---|---:|
 {post_rows}
 
-*(Chi tiết: tái cân bằng ranh giới `H[71]` & thu nạp `1-0` `H[74]` tại `bv_s06`; chuyển `H[45]` về cặp dịch tương ứng & loại `10` câu công án Thiền khuyết dịch `H[47..56]` tại `bv_s09a`; gộp `2` cặp vắt mệnh đề thành `2-2` tại `bv_s17` và `bv_s24a`; loại câu Hán khuyết dịch `H[30]` tại `bv_s19`, `H[57,58]` và `H[72]` tại `bv_s25`.)*
+*(Chi tiết: tái cân bằng ranh giới `H[71]` & thu nạp `1-0` `H[74]` tại `bv_s06`; chuyển `H[45]` về cặp dịch tương ứng & loại `10` câu công án Thiền khuyết dịch `H[47..56]` tại `bv_s09a`; gộp `5` cặp vắt mệnh đề thành `2-2`/`3-2` tại `bv_s01`, `bv_s14a`, `bv_s16`, `bv_s17` và `bv_s24a`; loại câu Hán khuyết dịch `H[30]` tại `bv_s19`, `H[57,58]` và `H[72]` tại `bv_s25`.)*
 
 ---
 
-## 4. Kết quả Tự kiểm tra Kỹ thuật (`validate_deliverables`)
+## 4. Kết quả Tự kiểm tra Kỹ thuật & Chất lượng
+### 4.1. Kiểm định Định dạng (`validate_deliverables`)
 - **Trạng thái:** **`{validation['status']}`**
 - File TSV (`{validation['tsv_pairs']:,}` dòng) và file XLSX (`{validation['xlsx_pairs']:,}` dòng, sheet `{validation['sheet_name']}`, cột `{validation['headers']}`) **khớp nhau 100% từng dòng**.
 - Không có ô trống, không chứa `\\t`/`\\n`, không gộp ô, không có công thức Excel.
+
+### 4.2. Kiểm tra Thủ công & Đánh giá Lỗi (`Guideline.pdf` Mục 7–8)
+{_format_manual_audit_md("baovuong")}
 
 ---
 
