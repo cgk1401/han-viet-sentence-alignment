@@ -1,6 +1,6 @@
 # Báo cáo Nghiệm thu Đồ án Dóng hàng Hán – Việt
 **Tác phẩm:** *Sắc Tứ Bách Trượng Thanh Quy* (勅修百丈清規) — Quyển 5 & Quyển 6  
-**Ngày xuất báo cáo:** 2026-11-28 16:08:41
+**Ngày xuất báo cáo:** 2026-11-28 17:10:08
 
 ---
 
@@ -76,8 +76,9 @@
 ### 4.2. Kiểm tra Thủ công & Đánh giá Lỗi (`Guideline.pdf` Mục 7–8)
 - **Đối chiếu tối thiểu 5 trang PDF gốc vs text sạch (`HUONG_DAN.docx`):** Q5: tr. [23, 52, 70, 104, 118] — Khớp 5/5; Q6: tr. [5, 23, 48, 70, 82] — Khớp 5/5
 - **Chấm mẫu ngẫu nhiên phân tầng `50` cặp (`Guideline.pdf` Mục 7–8):**
-  - **Trước hậu xử lý mẫu:** `OK=43`, `OMISSION=4`, `ADDITION=3`, `MISSING=0` → Tổng lỗi `7/50` (**`14.0%`** — lưu trữ đối chứng tại `benchmark/manual_audit/before_fix/bachtruong_50_pairs.tsv`).
-  - **Sau hậu xử lý sửa lỗi mẫu:** `OK=50`, `OMISSION=0`, `ADDITION=0`, `MISSING=0` → Tổng lỗi `0/50` (**`0.0%`**). Đã sửa toàn bộ 7 điểm lệch ranh giới trong mẫu bằng src/aligners/postprocess_bachtruong.py (964 -> 957 cặp).
+  - **Trước hậu xử lý (mẫu `seed=42`):** `OK=43`, `OMISSION=4`, `ADDITION=3`, `MISSING=0` → Tổng lỗi `7/50` (**`14.0%`** — lưu trữ đối chứng tại `benchmark/manual_audit/before_fix/bachtruong_50_pairs.tsv`).
+  - **Xác nhận lại sau sửa trên mẫu `seed=42`:** `OK=50`, `OMISSION=0`, `ADDITION=0`, `MISSING=0` → Tổng lỗi `0/50` (**`0.0%`**). Đã sửa toàn bộ 7 điểm lệch ranh giới trong mẫu bằng src/aligners/postprocess_bachtruong.py (964 -> 957 cặp).
+  - **Đánh giá lại trên mẫu mới độc lập (`seed=2026`, `50` cặp sau hậu xử lý):** `OK=44`, `OMISSION=0`, `ADDITION=6`, `MISSING=0` → Tổng lỗi `6/50` (**`12.0%`** — lưu trữ tại `benchmark/manual_audit/independent_after_fix/bachtruong_50_pairs.tsv`).
 
 ---
 

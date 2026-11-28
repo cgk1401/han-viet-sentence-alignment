@@ -277,11 +277,20 @@ def _format_manual_audit_md(book_key: str) -> str:
         return ""
     bf = info["before_fix"]
     af = info["after_fix"]
+    ind = info.get("independent_after_fix")
+    ind_line = ""
+    if ind:
+        ind_line = (
+            f"\n  - **Đánh giá lại trên mẫu mới độc lập (`seed=2026`, `{ind['sample_size']}` cặp sau hậu xử lý):** "
+            f"`OK={ind['ok']}`, `OMISSION={ind['omission']}`, `ADDITION={ind['addition']}`, `MISSING={ind['missing']}` → "
+            f"Tổng lỗi `{ind['total_errors']}/{ind['sample_size']}` (**`{ind['error_rate_pct']:.1f}%`** — lưu trữ tại `{ind['artifact']}`)."
+        )
     return (
         f"- **Đối chiếu tối thiểu 5 trang PDF gốc vs text sạch (`HUONG_DAN.docx`):** {info['pdf_spotcheck']}\n"
         f"- **Chấm mẫu ngẫu nhiên phân tầng `{bf['sample_size']}` cặp (`Guideline.pdf` Mục 7–8):**\n"
-        f"  - **Trước hậu xử lý mẫu:** `OK={bf['ok']}`, `OMISSION={bf['omission']}`, `ADDITION={bf['addition']}`, `MISSING={bf['missing']}` → Tổng lỗi `{bf['total_errors']}/{bf['sample_size']}` (**`{bf['error_rate_pct']:.1f}%`** — lưu trữ đối chứng tại `{bf['artifact']}`).\n"
-        f"  - **Sau hậu xử lý sửa lỗi mẫu:** `OK={af['ok']}`, `OMISSION={af['omission']}`, `ADDITION={af['addition']}`, `MISSING={af['missing']}` → Tổng lỗi `{af['total_errors']}/{af['sample_size']}` (**`{af['error_rate_pct']:.1f}%`**). {af['note']}"
+        f"  - **Trước hậu xử lý (mẫu `seed=42`):** `OK={bf['ok']}`, `OMISSION={bf['omission']}`, `ADDITION={bf['addition']}`, `MISSING={bf['missing']}` → Tổng lỗi `{bf['total_errors']}/{bf['sample_size']}` (**`{bf['error_rate_pct']:.1f}%`** — lưu trữ đối chứng tại `{bf['artifact']}`).\n"
+        f"  - **Xác nhận lại sau sửa trên mẫu `seed=42`:** `OK={af['ok']}`, `OMISSION={af['omission']}`, `ADDITION={af['addition']}`, `MISSING={af['missing']}` → Tổng lỗi `{af['total_errors']}/{bf['sample_size']}` (**`{af['error_rate_pct']:.1f}%`**). {af['note']}"
+        f"{ind_line}"
     )
 
 

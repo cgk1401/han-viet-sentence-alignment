@@ -24,7 +24,7 @@ BOOK_CONFIGS = [
     {
         "key": "bachtruong",
         "title": "Sắc Tứ Bách Trượng Thanh Quy (Quyển 5 & Quyển 6)",
-        "aligned_json": "data_processed/05_aligned/bertalign_full.json",
+        "aligned_json": "data_processed/05_aligned/bachtruong_aligned_final.json",
         "tsv_path": "DELIVERABLES_SUBMISSION/04_dong_hang/SACTUBACHTRUONGTHANHQUY_parallel.tsv",
         "pdfs": [
             {

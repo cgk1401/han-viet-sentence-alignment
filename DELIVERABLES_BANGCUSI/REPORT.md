@@ -1,7 +1,7 @@
 # Báo cáo Nghiệm thu Dóng hàng Hán – Việt (Bàng Cư Sĩ Ngữ Lục — Toàn văn)
 **Tác phẩm:** *Bàng Cư Sĩ Ngữ Lục* (龐居士語錄 — X69n1336 / Bản dịch Dương Đình Hỷ)  
 **Phạm vi:** Toàn văn gồm **Luồng A** (`178` block thơ: `6` bài Mục 17 + `172` Bài Kệ) và **Luồng B** (`27` block đối thoại/tán văn `卷上` + Mục 17 `Cử:`)  
-**Ngày xuất báo cáo:** 2026-11-28 16:08:42
+**Ngày xuất báo cáo:** 2026-11-28 17:10:09
 
 ---
 
@@ -69,8 +69,9 @@
 ### 4.2. Kiểm tra Thủ công & Đánh giá Lỗi (`Guideline.pdf` Mục 7–8)
 - **Đối chiếu tối thiểu 5 trang PDF gốc vs text sạch (`HUONG_DAN.docx`):** Vi: tr. [21, 81, 120, 142, 203] — Khớp 5/5; Zh: tr. [4, 10, 15, 20, 25] — Khớp 5/5 (tr. 15 Zh có 1 dòng thơ cụt gốc, không ảnh hưởng vì Luồng A dùng bản Vi)
 - **Chấm mẫu ngẫu nhiên phân tầng `50` cặp (`Guideline.pdf` Mục 7–8):**
-  - **Trước hậu xử lý mẫu:** `OK=49`, `OMISSION=1`, `ADDITION=0`, `MISSING=0` → Tổng lỗi `1/50` (**`2.0%`** — lưu trữ đối chứng tại `benchmark/manual_audit/before_fix/bangcusi_50_pairs.tsv`).
-  - **Sau hậu xử lý sửa lỗi mẫu:** `OK=50`, `OMISSION=0`, `ADDITION=0`, `MISSING=0` → Tổng lỗi `0/50` (**`0.0%`**). Đã chuyển 'Ông bèn đọc bài kệ.' từ bcs_d15a_giangsu sang bcs_d15b_ke3bai khớp với '士有偈曰：' (lỗi lệch ranh giới = 0; cụm '了事凡夫' do dịch giả gốc rút gọn khi chuyển thơ 5 chữ).
+  - **Trước hậu xử lý (mẫu `seed=42`):** `OK=49`, `OMISSION=1`, `ADDITION=0`, `MISSING=0` → Tổng lỗi `1/50` (**`2.0%`** — lưu trữ đối chứng tại `benchmark/manual_audit/before_fix/bangcusi_50_pairs.tsv`).
+  - **Xác nhận lại sau sửa trên mẫu `seed=42`:** `OK=50`, `OMISSION=0`, `ADDITION=0`, `MISSING=0` → Tổng lỗi `0/50` (**`0.0%`**). Đã chuyển 'Ông bèn đọc bài kệ.' từ bcs_d15a_giangsu sang bcs_d15b_ke3bai khớp với '士有偈曰：' (lỗi lệch ranh giới = 0; cụm '了事凡夫' do dịch giả gốc rút gọn khi chuyển thơ 5 chữ).
+  - **Đánh giá lại trên mẫu mới độc lập (`seed=2026`, `50` cặp sau hậu xử lý):** `OK=47`, `OMISSION=2`, `ADDITION=1`, `MISSING=0` → Tổng lỗi `3/50` (**`6.0%`** — lưu trữ tại `benchmark/manual_audit/independent_after_fix/bangcusi_50_pairs.tsv`).
 
 ---
 

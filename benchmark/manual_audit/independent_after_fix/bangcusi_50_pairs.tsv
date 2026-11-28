@@ -1,0 +1,51 @@
+sample_id	tsv_row	block_id	pages	type	han	viet	label	note
+1	19	bcs_d02b_duocson	Vi:7-8|Zh:1	1-2	居士到藥山禪師，山問曰：「一乘中還著得這箇事麼？」	1. -Ông tới tham Dược Sơn. Dược Sơn hỏi: -Chuyện ấy có thể chứa trong nhất thừa không?	OK	Khớp nội dung và ranh giới hợp lý
+2	35	bcs_d03_tephong	Vi:8-9|Zh:1-2	1-1	士乃回顧兩邊，曰：「誰恁麼道？	Ông ngoảnh nhìn hai bên rồi hỏi: -Ai nói thế?	OK	Khớp nội dung và ranh giới hợp lý
+3	56	bcs_d03_tephong	Vi:8-9|Zh:1-2	1-1	士曰：「可畏峻硬，不得問著。」	-Dốc không thể nói.	OK	Khớp nội dung và ranh giới hợp lý
+4	76	bcs_d04_donha	Vi:9-12|Zh:2-3	1-1	更別有？」	Đơn Hà hỏi: -Chỉ là cái này hay còn gì nữa không?	ADDITION	Vế Việt dính thêm 'Đơn Hà hỏi: -Chỉ là cái này hay' thuộc câu trước (dòng 75).
+5	80	bcs_d04_donha	Vi:9-12|Zh:2-3	2-2	霞曰：「恁麼則瘂却天然口也。」士曰：「你瘂繇本分，累我亦瘂。」	-Nếu là vậy tôi đã bị á khẩu. -Ông bị á khẩu là do bản phận sự của ông, và bây giờ ông làm tôi bị lây.	OK	Khớp nội dung và ranh giới hợp lý
+6	117	bcs_d04_donha	Vi:9-12|Zh:2-3	1-1	霞曰：「昔時氣息爭忘得？」	-Làm sao tôi quên được tính khí xưa?	OK	Khớp nội dung và ranh giới hợp lý
+7	126	bcs_d04_donha	Vi:9-12|Zh:2-3	2-2	士以手指曰：「便與麼也還辦不出。」霞曰：「灼然是辦不出。」	ông chỉ ao cho Đơn Hà và nói: -Như thế đó không thể phân biệt được. -Dĩ nhiên là không.	OK	Khớp nội dung và ranh giới hợp lý
+8	143	bcs_d05_bachlinh	Vi:12-13|Zh:3	1-1	士曰：「師錯許人。」	-Ông khen lầm rồi!	OK	Khớp nội dung và ranh giới hợp lý
+9	160	bcs_d06_tungson	Vi:13-15|Zh:4-5	1-1	士曰：「阿兄為什麼却道得？」	-Vậy vì sao ông nói?	OK	Khớp nội dung và ranh giới hợp lý
+10	194	bcs_d06_tungson	Vi:13-15|Zh:4-5	1-1	一日，松山與居士話次，山驀拈起案上尺子云：「還見這箇麼？」	5. -Một hôm ông và Tùng Sơn đang nói chuyện, Tùng Sơn nhấc một cái thước trên bàn lên hỏi: -Ông có thấy cái này không?	OK	Khớp nội dung và ranh giới hợp lý
+11	201	bcs_d06_tungson	Vi:13-15|Zh:4-5	2-1	山曰：「不是翁今日還道不及。」士曰：「不及箇什麼？」	-Chẳng phải vậy, hôm nay chẳng phải là ông không nói được sao?	OMISSION	Vế Hán gồm cả câu hỏi của Cư sĩ '士曰：「不及箇什麼？」' nhưng không có trong vế Việt dòng 201.
+12	237	bcs_d10_tacxuyen	Vi:17-18|Zh:6	1-1	川曰：「二彼同時，又爭幾許？」	-Chúng ta đồng thời nên khắc biệt chẳng bao nhiêu.	OK	Khớp nội dung và ranh giới hợp lý
+13	251	bcs_d10_tacxuyen	Vi:17-18|Zh:6	1-3	川垂下一足，士便出三兩步却回，川却收足。	Tắc Xuyên thòng một chân xuống. Ông đi ra, đi được hai, ba bước quay lại nhìn. Tắc Xuyên lại kéo chân về.	OK	Khớp nội dung và ranh giới hợp lý
+14	272	bcs_d11_thachlam	Vi:18-19|Zh:6	1-1	士曰：「便請舉來。」	-Xin cứ hỏi.	OK	Khớp nội dung và ranh giới hợp lý
+15	281	bcs_d11_thachlam	Vi:18-19|Zh:6	1-1	士却回。	Ông quay lại.	OK	Khớp nội dung và ranh giới hợp lý
+16	312	bcs_d13_daidongphote	Vi:20-21|Zh:3-4	2-2	濟再舉前話，士曰：「什麼處去來？」濟又舉前話，士曰：「什麼處去來？」	Phổ Tế lập lại câu hỏi, ông hỏi lại: -Ông từ đâu đến? Phổ Tế lập lại câu hỏi nữa, ông cũng hỏi lại: -Ông từ đâu đến?	OK	Khớp nội dung và ranh giới hợp lý
+17	324	bcs_d13_daidongphote	Vi:20-21|Zh:3-4	1-2	居士一日去看普濟，濟見居士來，便掩却門曰：「多知老翁，莫與相見。」	4. -Một hôm ông đến thăm Phổ Tế. Thấy ông đến Phổ Tế đóng cửa lại nói: -Ông lão biết nhiều đừng đến thăm tôi.	OK	Khớp nội dung và ranh giới hợp lý
+18	339	bcs_d14_truongtu	Vi:21-22|Zh:4	1-1	髭少間却問士云：「適來這僧還喫棒否？」	Lát sau Trương Tư hỏi ông: -Ông tăng vừa rồi có ăn gậy không?	OK	Khớp nội dung và ranh giới hợp lý
+19	370	bcs_d16b_cusi_congai	Vi:24|Zh:7-8	1-1	元和中，居士北遊襄漢，隨處而居。	Năm Nguyên Hòa (806-820) Cư sĩ Bắc du tới Nhương Hán.	OMISSION	Cụm cuối '隨處而居。' (tùy chỗ mà ở) bị bản dịch gốc lược bỏ ở dòng 370.
+20	391	bcs_d17_cu1_mato	Vi:25-26|Zh:29	2-2	舉：「居士問馬大師：『不與萬法為侶者是什麼人？』大師云：『待汝一口吸盡西江水，却向汝道。』」	Cư sĩ hỏi Mã Đại sư: -Người không cùng vạn pháp làm bạn là ai? -Đợi ông hớp một ngụm cạn hết nước sông Tây Giang tôi sẽ bảo.	OK	Khớp nội dung và ranh giới hợp lý
+21	441	bcs_ke_006	30	1-1	處處蓮花開	Khắp chốn sen nở đầy	OK	Khớp nội dung và ranh giới hợp lý
+22	487	bcs_ke_017	36	1-1	落第在他鄉	Thi rớt tại tha hương.	OK	Khớp nội dung và ranh giới hợp lý
+23	527	bcs_ke_025	40-41	1-1	相勸學如如	Khuyên nên học như như	OK	Khớp nội dung và ranh giới hợp lý
+24	603	bcs_ke_037	48-49	1-1	何愁神不通	Đâu buồn thần không thông.	OK	Khớp nội dung và ranh giới hợp lý
+25	651	bcs_ke_043	54	1-1	心王應自知	Tâm vương tự mình hay.	OK	Khớp nội dung và ranh giới hợp lý
+26	726	bcs_ke_053	62-63	1-1	又度作護法	Lại độ làm hộ pháp	OK	Khớp nội dung và ranh giới hợp lý
+27	760	bcs_ke_057	66	1-1	富者你莫貪	Xin ông đừng tham phú	OK	Khớp nội dung và ranh giới hợp lý
+28	834	bcs_ke_066	74	1-1	病根不肯拔	Tìm chẳng ra căn bệnh	OK	Khớp nội dung và ranh giới hợp lý
+29	907	bcs_ke_075	81-82	1-1	免得生憂悒	Khỏi phải lo khổ buồn.	OK	Khớp nội dung và ranh giới hợp lý
+30	955	bcs_ke_081	87	1-1	圓八同金七	Tám viên cùng bẩy vàng.	OK	Khớp nội dung và ranh giới hợp lý
+31	1004	bcs_ke_087	92-93	1-1	五蘊若實有	Năm uẩn nếu thực có	OK	Khớp nội dung và ranh giới hợp lý
+32	1073	bcs_ke_093	99	1-1	輪轉劫恆沙	Luân hồi kiếp nào ra?	OK	Khớp nội dung và ranh giới hợp lý
+33	1117	bcs_ke_098	104-105	1-1	心生有執滯	Vô sinh chẳng thể mau	OK	Khớp nội dung và ranh giới hợp lý
+34	1195	bcs_ke_106	112-113	1-1	不須論地獄	Chẳng tu luận địa ngục	OK	Khớp nội dung và ranh giới hợp lý
+35	1258	bcs_ke_112	118-119	1-1	身著無相衣	Thân chẳng thấy áo mặc	OK	Khớp nội dung và ranh giới hợp lý
+36	1285	bcs_ke_114	120-121	1-1	是誰之過失	Là lỗi ai làm mất	OK	Khớp nội dung và ranh giới hợp lý
+37	1344	bcs_ke_119	126-128	1-1	語汝富貴人	Bảo cho người giầu có	OK	Khớp nội dung và ranh giới hợp lý
+38	1387	bcs_ke_123	131-132	1-1	晝夜用心功	Ngày đêm dụng tâm công	OK	Khớp nội dung và ranh giới hợp lý
+39	1450	bcs_ke_128	137-139	1-1	色蘊自消亡	Sắc uẩn tự tiêu vong	OK	Khớp nội dung và ranh giới hợp lý
+40	1543	bcs_ke_135	146-148	1-1	口中銜鐵片	Hàm thiếc vây quanh mồm	OK	Khớp nội dung và ranh giới hợp lý
+41	1565	bcs_ke_136	148-149	1-1	實是不求天	Chẳng cầu trời đó mà.	OK	Khớp nội dung và ranh giới hợp lý
+42	1605	bcs_ke_139	152-154	1-1	亡想圖名利	Vọng tưởng danh lợi đâu	OK	Khớp nội dung và ranh giới hợp lý
+43	1665	bcs_ke_143	159-161	1-1	煩惱還同住	Phiền não lại ở cùng	OK	Khớp nội dung và ranh giới hợp lý
+44	1729	bcs_ke_145	163-166	1-1	冥道不如然	Dốt đạo là dĩ nhiên	OK	Khớp nội dung và ranh giới hợp lý
+45	1819	bcs_ke_146	166-176	1-1	梁邊成地獄	Bên kèo là địa ngục	OK	Khớp nội dung và ranh giới hợp lý
+46	1892	bcs_ke_152	180-181	1-1	法王呵之如稻麻	Khi Pháp vương hét lúa gai à.	OK	Khớp nội dung và ranh giới hợp lý
+47	1931	bcs_ke_157	184-185	1-1	何慮菩提道不成	Sợ gì Bồ đề đạo chẳng thành.	OK	Khớp nội dung và ranh giới hợp lý
+48	1980	bcs_ke_163	190-191	1-1	自是我無心	Đều là tôi, vô tâm	OK	Khớp nội dung và ranh giới hợp lý
+49	2059	bcs_ke_169	198	1-1	今日還家作富兒	Ngày nay là phú nhi.	OK	Khớp nội dung và ranh giới hợp lý
+50	2099	bcs_ke_171	202-204	1-1	終日閑無事	Cả ngày nhàn vô sự	OK	Khớp nội dung và ranh giới hợp lý

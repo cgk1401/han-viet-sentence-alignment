@@ -1,7 +1,7 @@
 # Báo cáo Nghiệm thu Dóng hàng Hán – Việt (Bảo Vương Tam Muội Niệm Phật Trực Chỉ)
 **Tác phẩm:** *Bảo Vương Tam Muội Niệm Phật Trực Chỉ* (寶王三昧念佛直指 — CBETA `T47n1974` / Bản dịch Minh Chánh)  
 **Phạm vi:** Toàn bộ `25` mục song ngữ khớp tuyến tính (`S01`–`S25`, tách tinh thành `30` Section Blocks: `28` prose + `1` mantra + `1` gatha)  
-**Ngày xuất báo cáo:** 2026-11-28 16:08:41
+**Ngày xuất báo cáo:** 2026-11-28 17:10:08
 
 ---
 
@@ -76,8 +76,9 @@
 ### 4.2. Kiểm tra Thủ công & Đánh giá Lỗi (`Guideline.pdf` Mục 7–8)
 - **Đối chiếu tối thiểu 5 trang PDF gốc vs text sạch (`HUONG_DAN.docx`):** Vi: tr. [6, 31, 61, 81, 101] — Khớp 5/5; Zh: tr. [6, 17, 23, 32, 47] — Khớp 5/5
 - **Chấm mẫu ngẫu nhiên phân tầng `50` cặp (`Guideline.pdf` Mục 7–8):**
-  - **Trước hậu xử lý mẫu:** `OK=47`, `OMISSION=3`, `ADDITION=0`, `MISSING=0` → Tổng lỗi `3/50` (**`6.0%`** — lưu trữ đối chứng tại `benchmark/manual_audit/before_fix/baovuong_50_pairs.tsv`).
-  - **Sau hậu xử lý sửa lỗi mẫu:** `OK=50`, `OMISSION=0`, `ADDITION=0`, `MISSING=0` → Tổng lỗi `0/50` (**`0.0%`**). Đã sửa toàn bộ 3 điểm vắt mệnh đề (bv_s01, bv_s14a, bv_s16) trong src/aligners/postprocess_baovuong.py (1,040 -> 1,029 cặp).
+  - **Trước hậu xử lý (mẫu `seed=42`):** `OK=47`, `OMISSION=3`, `ADDITION=0`, `MISSING=0` → Tổng lỗi `3/50` (**`6.0%`** — lưu trữ đối chứng tại `benchmark/manual_audit/before_fix/baovuong_50_pairs.tsv`).
+  - **Xác nhận lại sau sửa trên mẫu `seed=42`:** `OK=50`, `OMISSION=0`, `ADDITION=0`, `MISSING=0` → Tổng lỗi `0/50` (**`0.0%`**). Đã sửa toàn bộ 3 điểm vắt mệnh đề (bv_s01, bv_s14a, bv_s16) trong src/aligners/postprocess_baovuong.py (1,040 -> 1,029 cặp).
+  - **Đánh giá lại trên mẫu mới độc lập (`seed=2026`, `50` cặp sau hậu xử lý):** `OK=47`, `OMISSION=1`, `ADDITION=2`, `MISSING=0` → Tổng lỗi `3/50` (**`6.0%`** — lưu trữ tại `benchmark/manual_audit/independent_after_fix/baovuong_50_pairs.tsv`).
 
 ---
 
